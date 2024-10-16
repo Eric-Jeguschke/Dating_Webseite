@@ -1,1 +1,1 @@
-lösch dich!
+Nein
