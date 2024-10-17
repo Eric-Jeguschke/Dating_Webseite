@@ -1,4 +1,4 @@
-Userstorie 1: \n
+Userstorie 1: /n
 	- Sophia ist 19, studiert ITD und ist neu in der Stadt und ohne Anbindung. \n
 	- Sie möchte neue Freunde außerhalb Ihres Studienganges kennenlernen. \n
 	- Außerdem legt viel wert auf Gespräche und weniger aufs Aussehen. \n
