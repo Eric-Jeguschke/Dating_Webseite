@@ -16,4 +16,4 @@ Userstorie 3:
 	- Eden ist 25 und arbeitet in Hamburg.
 	- Er kommt mit den Leuten in seiner Firma nicht so gut klar (großer Altersunterschied).
 	- Seine Freunde haben weniger Zeit (Kinder bekommen).
-Sucht Online-Bekanntschaften (Treffen optional) (Egal ob freundschaftlich oder romantisch) und möchte seine Zeit mit interessanten Gesprächen mit neuen Leuten verbringen. 
+    - Sucht Online-Bekanntschaften (Treffen optional) (Egal ob freundschaftlich oder romantisch) und möchte seine Zeit mit interessanten Gesprächen mit neuen Leuten verbringen. 
