@@ -25,18 +25,23 @@ Seine Freunde haben weniger Zeit (Kinder bekommen).
 Sucht Online-Bekanntschaften (Treffen optional) (Egal ob freundschaftlich oder romantisch) und möchte seine Zeit mit interessanten Gesprächen mit neuen Leuten verbringen.
 
 
+
 Userstory 1 verbessert:
+
 Als 19 jährige Studentin möchte ich interessante Gespräche mithilfe von Icebreakern über alle 
 mögliche Themen führen, um neue Freunde außerhalb meines Studiengangs zu finden und mich in der 
 neuen Stadt besser zu vernetzen.
 
 Userstory 2 verbessert:
+
 Als 18 jähriger Azubi in einer IT-Firma möchte ich eine App, bei der man mein Profilbild nicht 
 direkt sieht und ich dadurch intensivere Gespräche mit einer Chatpartnerin führen kann.
 
-Userstory 3 verbessert:
+Userstory 3 verbessert: 
+
 Als 33 jähriger Arbeitender in Hamburg möchte ich einen Chat nach Alter und Entfernung suchen, 
 um außerhalb meiner Arbeit neue Leute in meinem Alter in Hamburg kennenzulernen.
+
 
 
 
