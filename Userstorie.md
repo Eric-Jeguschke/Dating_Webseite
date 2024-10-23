@@ -11,6 +11,8 @@ Sie wünscht sich eine App in der es einfach ist ein Gespräch zu beginnen und
 intensiver mit dem Chatpartner ins Gespräch zu kommen. (Was)
 Um schnell neue Freunde außerhalb Ihres Studienganges finden. (Warum)
 
+Als 19-jährige Studentin möchte ich interessante Gespräche über alle möglichen Themen führen, um neue Freunde außerhalb meines Studiengangs zu finden und mich in der neuen Stadt besser zu vernetzen.
+
 Userstory 2:
 - Philipe  ist 18 und ein Azubi in einer IT-Firma. Er möchte gerne eine Freundin finden, aber von seinen 15 Arbeitskollegen gibt es nur 2 Mädchen in seinem Alter, die bereits einen Freund haben.
 - Er hat bereits schon Erfahrung mit Tinder gemacht. Dort hat er schon viele Girls geliked, aber dennoch kein Match bekommen.
