@@ -19,7 +19,7 @@ Er findet es an der WebSeite schön, dass seine Bilder nicht von jeder Person ge
 
 Userstory 3:
 
-Eden ist 33 und arbeitet in Hamburg.
+Eden ist 28 und arbeitet in Hamburg.
 Er kommt mit den Leuten in seiner Firma nicht so gut klar (großer Altersunterschied).
 Seine Freunde haben weniger Zeit (Kinder bekommen).
 Sucht Online-Bekanntschaften (Treffen optional) (Egal ob freundschaftlich oder romantisch) und möchte seine Zeit mit interessanten Gesprächen mit neuen Leuten verbringen.
@@ -39,7 +39,7 @@ direkt sieht und ich dadurch intensivere Gespräche mit einer Chatpartnerin füh
 
 Userstory 3 verbessert: 
 
-Als 33 jähriger Arbeitender in Hamburg möchte ich einen Chat nach Alter und Entfernung suchen, 
+Als 28 jähriger Arbeitender in Hamburg möchte ich einen Chat nach Alter und Entfernung suchen, 
 um außerhalb meiner Arbeit neue Leute in meinem Alter in Hamburg kennenzulernen.
 
 
