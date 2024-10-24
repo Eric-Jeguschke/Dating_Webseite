@@ -1,6 +1,4 @@
-## IceBreaker-Portal
-
-MVP Prinzip:
+## MVP Prinzip:
 1. Profil erstellen
 2. Filter einstellen  
 3. ein Match finden  
