@@ -1,4 +1,4 @@
-Übersicht Anforderungen:  
+## Übersicht Anforderungen:  
  - Login
  - Registrieren
  - Profilerstellung
@@ -9,7 +9,7 @@
     - Ein Button für neuen Chat und einen für Chat beenden
  - Langsame Nutzerbild-Enthüllung
 
-Im Hintergrund:
+## Im Hintergrund:
  - Match-Algorithmus
  - Nutzerbild-Enthüllungs-Algorithmus
  - Datenbank  
