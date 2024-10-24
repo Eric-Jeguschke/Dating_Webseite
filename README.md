@@ -1,4 +1,4 @@
-## IceBreaker-Portal
+# IceBreaker-Portal
 
 - Friend-Finder/Dating-Chatroom 
 - Wir sind besser als Tinder. 
@@ -16,12 +16,12 @@
 7. wenn Person nicht gefällt, dann Möglichkeit zu skippen  
    (Man kann nur mit einer Person schreiben)
 
-## Extra-Funktionen
+### Extra-Funktionen
 
 - Match mit jemandem der online ist.
 - Bild revealen (Blurr Filter, Immer mehr Pixel, Puzzel)
 
-## Portal-Anforderungen
+### Portal-Anforderungen
 
 - WebSeite und Server
 - JavaScript, CSS

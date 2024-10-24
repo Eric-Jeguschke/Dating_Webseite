@@ -1,4 +1,6 @@
 ## Übersicht Anforderungen:  
+
+### Benutzerinteraktion:
  - Login
  - Registrieren
  - Profilerstellung
@@ -9,7 +11,7 @@
     - Ein Button für neuen Chat und einen für Chat beenden
  - Langsame Nutzerbild-Enthüllung
 
-## Im Hintergrund:
+### Im Hintergrund:
  - Match-Algorithmus
  - Nutzerbild-Enthüllungs-Algorithmus
  - Datenbank  
@@ -32,8 +34,7 @@
     - IceBreaker-Fragen  
     - Chat 
 
-Aktivitätsdiagramm, wenn wir näher ins Detail gehen wollen in einem Punkt  
-
-Bei komplexen Sachen lohnt es sich, ein Anwendungsfall nieder zu schreiben
-
-Für Personas ein kleiner Steckbrief mit User Story
+### vllt überrbeiten
+- Aktivitätsdiagramm, wenn wir näher ins Detail gehen wollen in einem Punkt  
+- Bei komplexen Sachen lohnt es sich, ein Anwendungsfall nieder zu schreiben
+- Für Personas ein kleiner Steckbrief mit User Story
