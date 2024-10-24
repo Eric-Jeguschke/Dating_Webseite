@@ -1,34 +1,23 @@
-Name: IceBreaker
-
+## IceBreaker-Portal
 
 MVP Prinzip:
+1. Profil erstellen
+2. Filter einstellen  
+3. ein Match finden  
+4. Icebreaker-Frage beantworten
+5. chatten
+6. Zwischendrin Fragen, wenn länger keine Nachricht kam, oder man kann selbst auswählen, ob man neue Frage haben will  
+   (Die Zeit die man schreibt und das abwechseln der Nachrichten ist wichtig, um das Bild freizuschalten mit der Zeit.)
+7. wenn Person nicht gefällt, dann Möglichkeit zu skippen  
+   (Man kann nur mit einer Person schreiben)  
 
-Eckdaten über sich selbst eintragen
-Dating-Typ z.B. Gaming, Freunde finden
-…
-Filter einstellen
-Person zugeteilt und beide beantworten Fragen
-Zwischendrin Fragen, wenn länger keine Nachricht kam
-Oder man kann selbst auswählen, ob man neue Frage haben will
-Die Zeit die man schreibt und das abwechseln der Nachrichten ist wichtig, um das Bild freizuschalten mit der Zeit.
-Wenn Person nicht gefällt, dann Möglichkeit zu skippen
-Man kann nur mit einer Person schreiben
-Extra Funktionen
+## Extra-Funktionen
 
+- Match mit jemandem der online ist.
+- Bild revealen (Blurr Filter, Immer mehr Pixel, Puzzel)
 
+## Portal-Anforderungen
 
-Match mit jemandem der Live on ist.
-
-Bild revealen
-
-Blurr Filter
-Immer mehr Pixel
-Puzzel
-
-
-
-
-WebSeite und Server
-
-JavaScript, CSS
-Wenn Html dann WebComponents
+- WebSeite und Server
+- JavaScript, CSS
+- Wenn Html dann WebComponents
