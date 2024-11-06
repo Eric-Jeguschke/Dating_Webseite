@@ -95,6 +95,8 @@ User 1 hat ein Profil erstellt, in dem Daten über ihn stehen und die andere Ben
 #### Alternativablauf:
 1. Der Benutzer hat keine alternative, da man ohne Nutzerprofil nicht mit Anderen schreiben kann und damit auch in der App nicht weit kommt
 2. Der Benutzer kann unzulässige Zeichen eingeben
+   -> Meldung M3 wird angezeigt "Unzulässige Zeichen"
+   -> Profil wird nicht erstellt, bis der User dies ändert
 
 #### Qualitätsanforderung:
 Unzulässige Zeichen erkennen als folge die Erstellung nicht zulassen
