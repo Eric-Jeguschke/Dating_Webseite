@@ -32,3 +32,72 @@ User 1 und User 2 können miteinander chatten mit eingeblendeter IceBreaker-Frag
 
 #### Priorität: 2  (0 ist höchste Priorität)
 Höhere Priorität: Match zwischen zwei Usern, mit anderer Person chatten
+
+### Anwendungsfall 2:
+KAN-28 Match finden
+
+### Kurzbeschreibung:
+Algorithmus sucht ein Match für den Benutzer
+
+### Akteur:
+Benutzer in der Rolle User 1
+
+### Vorbedingung:
+User hat ein Profil erstellt und Filter eingestellt
+
+### Nachbedingung:
+Ein neuer Chat wird für den User erstellt
+
+### Normalverlauf:
+1. User klickt auf den Button "Match finden"
+2. System sucht nach anderen Usern im Status "Match finden"
+3. System findet User, die den Filtern von User 1 entsprechen
+4. System prüft, ob User 1 den Filtern der gefundenen User entspricht
+5. Bei der ersten Übereinstimmung hat das System ein Match gefunden
+6. User 1 und der gefundene User werden von System gematched
+
+### Alternativablauf:
+1. User klickt auf den Button "Match finden"
+2. System sucht nach anderen Usern im Status "Match finden"
+3. System findet keine User, die den Filtern von User 1 entsprechen
+4. Meldung M2 wird angezeigt: „Momentan gibt es keine passenden Matches für dich. Probiere es später
+erneut oder erweitere deine Filter.“
+
+### Qualitätsanforderung:
+Such-Algorithmus muss zuverlässig funktionieren
+möglichst geringe Laufzeit
+
+### Priorität: 0
+
+#### Anwendungsfall3:
+KAN-29 Profil Erstellen
+
+#### Kurzbeschreibung:
+User ist neu auf der Website und legt sich ein Steckbrief an mit persönlichen Daten, hobbys, etc., die andere User sehen können.
+
+#### Akteur:
+Benutzer in der Rolle User 1
+
+#### Vorbedingung:
+User 1 betritt die Website und drückt auf "Profil erstellen"
+
+#### Nachbedingung:
+User 1 hat ein Profil erstellt, in dem Daten über ihn stehen und die andere Benutzer einsehen können
+
+#### Normalverlauf:
+1. User 1 klickt auf "Profil erstellen"
+2. User 1 fügt ein Bild hinzu
+3. User 1 füllt den vorgegebenen pflicht Steckbrief aus (Bild/er, Alter, Geschlecht, Beziehungsart)
+4. User 1 kann die optionalen Felder ausfüllen (Hobbys, Interessen, Pronomen, Beruf, ...)
+5. sobald User 1 mit Schritt 3 und 4 fertig ist, drückt er auf "Erstellen" und hat damit sein Nutzerprofil erstellt
+
+#### Alternativablauf:
+1. Der Benutzer hat keine alternative, da man ohne Nutzerprofil nicht mit Anderen schreiben kann und damit auch in der App nicht weit kommt
+2. Der Benutzer kann unzulässige Zeichen eingeben
+
+#### Qualitätsanforderung:
+Unzulässige Zeichen erkennen als folge die Erstellung nicht zulassen
+
+
+#### Priorität: 1  (0 ist höchste Priorität)
+Höhere Priorität: Ohne Nutzerprofil ist kein matchen möglich.
