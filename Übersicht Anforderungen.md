@@ -31,8 +31,9 @@
         - Geschlecht  
         - Alter-Range  
         - Entfernungs-Range  
-    - IceBreaker-Fragen  
-    - Chat 
+    - Icebreaker-Fragen  
+    - Chat
+- Chat inklusive Icebreaker-Fragen
 
 ### vllt überarbeiten
 - Aktivitätsdiagramm, wenn wir näher ins Detail gehen wollen in einem Punkt  
