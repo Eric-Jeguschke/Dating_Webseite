@@ -36,5 +36,5 @@
 
 ### vllt überarbeiten
 - Aktivitätsdiagramm, wenn wir näher ins Detail gehen wollen in einem Punkt  
-- Bei komplexen Sachen lohnt es sich, ein Anwendungsfall nieder zu schreiben
+- Bei komplexen Sachen lohnt es sich, einen Anwendungsfall zu schreiben
 - Für Personas ein kleiner Steckbrief mit User Story
