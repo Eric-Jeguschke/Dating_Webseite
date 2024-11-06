@@ -1,4 +1,4 @@
-#### Anwendungsfall:
+### Anwendungsfall 1:
 KAN-25 neuer Chat
 
 #### Kurzbeschreibung:
@@ -32,3 +32,6 @@ User 1 und User 2 können miteinander chatten mit eingeblendeter IceBreaker-Frag
 
 #### Priorität: 2  (0 ist höchste Priorität)
 Höhere Priorität: Match zwischen zwei Usern, mit anderer Person chatten
+
+
+### Anwendungsfall 2:
