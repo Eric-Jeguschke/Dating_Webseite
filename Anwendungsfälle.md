@@ -68,13 +68,13 @@ Ein neuer Chat wird für den User erstellt
 Such-Algorithmus muss zuverlässig funktionieren
 möglichst geringe Laufzeit
 
-#### Priorität: 0
+#### Priorität: 2
 
 ### Anwendungsfall 3:
 KAN-29 Profil Erstellen
 
 #### Kurzbeschreibung:
-User ist neu auf der Website und legt sich ein Steckbrief an mit persönlichen Daten, hobbys, etc., die andere User sehen können.
+User ist neu auf der Website und legt sich ein Steckbrief an mit persönlichen Daten, Hobbys, etc., die andere User sehen können.
 
 #### Akteur:
 Benutzer in der Rolle User 1
@@ -89,19 +89,19 @@ User 1 hat ein Profil erstellt, in dem Daten über ihn stehen und die andere Ben
 1. User 1 klickt auf "Profil erstellen"
 2. User 1 füllt den vorgegebenen pflicht Steckbrief aus (Bild/er, Alter, Geschlecht, Beziehungsart)
 3. User 1 kann die optionalen Felder ausfüllen (Hobbys, Interessen, Pronomen, Beruf, ...)
-4. sobald User 1 mit Schritt 3 und 4 fertig ist, drückt er auf "Erstellen" und hat damit sein Nutzerprofil erstellt
+4. Sobald User 1 mit Schritt 3 und 4 fertig ist, drückt er auf "Erstellen" und hat damit sein Nutzerprofil erstellt
 
 #### Alternativablauf:
-1. Der Benutzer hat keine alternative, da man ohne Nutzerprofil nicht mit Anderen schreiben kann und damit auch in der App nicht weit kommt
+1. Der Benutzer hat keine Alternative, da man ohne Nutzerprofil nicht mit Anderen schreiben kann und damit auch in der App nicht weit kommt
 2. Der Benutzer kann unzulässige Zeichen eingeben
    -> Meldung M3 wird angezeigt "Unzulässige Zeichen"
    -> Profil wird nicht erstellt, bis der User dies ändert
 
 #### Qualitätsanforderung:
-Unzulässige Zeichen erkennen als folge die Erstellung nicht zulassen
+Unzulässige Zeichen erkennen, als Folge die Erstellung nicht zulassen
 
-#### Priorität: 1  (0 ist höchste Priorität)
-Höhere Priorität: Ohne Nutzerprofil ist kein matchen möglich.
+#### Priorität: 1
+Höhere Priorität: Ohne Nutzerprofil ist kein Matchen möglich.
 
 ### Anwendungsfall 4:
 KAN-29  Nutzerbildenthüllung
@@ -127,7 +127,7 @@ Bild von User 1 und User 2 ist besser erkennbar.
 2. Bilder verändern sich nicht.
 
 #### Qualitätsanforderung:
-- Bildänderung wird gleichzeitg bei beiden usern angezeigt. Zeitdifferenz < 5 Sekunden
+- Bildänderung wird gleichzeitg bei beiden Usern angezeigt. Zeitdifferenz < 5 Sekunden
 
 #### Priorität: 3  (0 ist höchste Priorität)
 
@@ -135,7 +135,7 @@ Bild von User 1 und User 2 ist besser erkennbar.
 KAN-27 Icebreaker Frage
 
 #### Kurzbeschreibung:
-Eine zufällige gesprächsanregende Frage taucht für beide Chatpartner auf. Verschiedene Antworten können gewählt werden
+Eine zufällige Gesprächsanregende Frage taucht für beide Chatpartner auf. Verschiedene Antworten können gewählt werden
 
 #### Akteur:
 Benutzer in der Rolle User1 und User2. Beides Chatpartner
@@ -155,7 +155,7 @@ IceBreaker-Frage mit Antworten beider Chatpartner erscheint am Ende des Chats (u
 
 4. User 2 wählt Antwortmöglichkeit aus und bestätigt ausgewählte Option
 
-5. IceBreaker-Frage und Antworten beider User erscheint als unterste Nachricht
+5. IceBreaker-Frage und Antworten beider User erscheint als erste Nachricht
 
 #### Alternativablauf:
 1. User 1 und User 2 wird eine IceBreaker-Frage mit Antwortmöglichkeiten gestellt
@@ -168,12 +168,11 @@ IceBreaker-Frage mit Antworten beider Chatpartner erscheint am Ende des Chats (u
 
 5. User 1 beendet den Chat
 
-6. Icebreakerfrage und Chat wird für User 2 beendet
+6. Icebreaker-Frage und Chat wird für User 2 beendet
 
 #### Qualitätsanforderung:
 - Anzeige der IceBreaker-Frage im Chat nach der Beantwortung von beiden Usern innerhalb von 5 Sekunden
 
 - IceBreaker-Fragen sind gesprächsanregend
 
-#### Priorität: 2  (0 ist höchste Priorität)
-Höhere Priorität: Match zwischen zwei Usern, mit anderer Person chatten
+#### Priorität: 2
