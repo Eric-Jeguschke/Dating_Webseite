@@ -87,10 +87,9 @@ User 1 hat ein Profil erstellt, in dem Daten über ihn stehen und die andere Ben
 
 #### Normalverlauf:
 1. User 1 klickt auf "Profil erstellen"
-2. User 1 fügt ein Bild hinzu
-3. User 1 füllt den vorgegebenen pflicht Steckbrief aus (Bild/er, Alter, Geschlecht, Beziehungsart)
-4. User 1 kann die optionalen Felder ausfüllen (Hobbys, Interessen, Pronomen, Beruf, ...)
-5. sobald User 1 mit Schritt 3 und 4 fertig ist, drückt er auf "Erstellen" und hat damit sein Nutzerprofil erstellt
+2. User 1 füllt den vorgegebenen pflicht Steckbrief aus (Bild/er, Alter, Geschlecht, Beziehungsart)
+3. User 1 kann die optionalen Felder ausfüllen (Hobbys, Interessen, Pronomen, Beruf, ...)
+4. sobald User 1 mit Schritt 3 und 4 fertig ist, drückt er auf "Erstellen" und hat damit sein Nutzerprofil erstellt
 
 #### Alternativablauf:
 1. Der Benutzer hat keine alternative, da man ohne Nutzerprofil nicht mit Anderen schreiben kann und damit auch in der App nicht weit kommt
