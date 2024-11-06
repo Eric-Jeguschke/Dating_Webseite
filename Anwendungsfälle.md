@@ -62,7 +62,7 @@ Ein neuer Chat wird für den User erstellt
 3. System findet keine User, die den Filtern von User 1 entsprechen
 4. Meldung M2 wird angezeigt: „Momentan gibt es keine passenden Matches für dich. Probiere es später  
    erneut oder erweitere deine Filter.“
-5. User 1 bleibt im Satus "Match finden" und kann die Suche manuell abbrechen
+5. User 1 bleibt im Status "Match finden" und kann die Suche manuell abbrechen
 
 #### Qualitätsanforderung:
 Such-Algorithmus muss zuverlässig funktionieren
