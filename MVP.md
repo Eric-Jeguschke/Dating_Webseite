@@ -13,7 +13,7 @@
 ### Extra-Funktionen
 
 - Match mit jemandem der online ist.
-- Bild revealen (Blurr Filter, Immer mehr Pixel, Puzzel)
+- Bild revealen (Blurr Filter, Immer mehr Pixel, Puzzle)
 
 ### Portal-Anforderungen
 
