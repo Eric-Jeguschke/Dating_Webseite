@@ -10,6 +10,10 @@ Außerdem legt viel wert auf Gespräche und weniger aufs Aussehen.
 Die App wurde ihr von anderen Freunden empfohlen, die jetzt woanders wohnen.  
 Sie ist etwas unkreativ und die IceBreaker helfen, um trotzdem interessante Gespräche zu führen.  
 
+##### Steckbrief zu Sophia:
+Name:   Sophia
+Role:   Student
+
 #### Userstory 2:  
 Philipe  ist 18 und ein Azubi in einer IT-Firma. Er möchte gerne eine Freundin finden,  
 aber von seinen 15 Arbeitskollegen gibt es nur 2 Mädchen in seinem Alter, die bereits einen Freund haben.  
