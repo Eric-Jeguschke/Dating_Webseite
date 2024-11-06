@@ -60,9 +60,12 @@ Ein neuer Chat wird für den User erstellt
 #### Alternativablauf:
 1. User klickt auf den Button "Match finden"
 2. System sucht nach anderen Usern im Status "Match finden"
-3. System findet User, die den Filtern von User 1 entsprechen
+3. System findet keine User, die den Filtern von User 1 entsprechen
+4. Meldung M2 wird angezeigt: „Momentan gibt es keine passenden Matches für dich. Probiere es später  
+   erneut oder erweitere deine Filter.“
 
 #### Qualitätsanforderung:
--
+- Such-Algorithmus muss zuverlässig funktionieren
+- möglichst geringe Laufzeit 
 
 #### Priorität: 0
