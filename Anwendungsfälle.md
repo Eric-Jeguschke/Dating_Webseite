@@ -1,4 +1,4 @@
-#### Anwendungsfall:
+### Anwendungsfall 1:
 KAN-25 neuer Chat
 
 #### Kurzbeschreibung:
@@ -36,19 +36,19 @@ Höhere Priorität: Match zwischen zwei Usern, mit anderer Person chatten
 ### Anwendungsfall 2:
 KAN-28 Match finden
 
-### Kurzbeschreibung:
+#### Kurzbeschreibung:
 Algorithmus sucht ein Match für den Benutzer
 
-### Akteur:
+#### Akteur:
 Benutzer in der Rolle User 1
 
-### Vorbedingung:
+#### Vorbedingung:
 User hat ein Profil erstellt und Filter eingestellt
 
-### Nachbedingung:
+#### Nachbedingung:
 Ein neuer Chat wird für den User erstellt
 
-### Normalverlauf:
+#### Normalverlauf:
 1. User klickt auf den Button "Match finden"
 2. System sucht nach anderen Usern im Status "Match finden"
 3. System findet User, die den Filtern von User 1 entsprechen
@@ -56,20 +56,20 @@ Ein neuer Chat wird für den User erstellt
 5. Bei der ersten Übereinstimmung hat das System ein Match gefunden
 6. User 1 und der gefundene User werden von System gematched
 
-### Alternativablauf:
+#### Alternativablauf:
 1. User klickt auf den Button "Match finden"
 2. System sucht nach anderen Usern im Status "Match finden"
 3. System findet keine User, die den Filtern von User 1 entsprechen
 4. Meldung M2 wird angezeigt: „Momentan gibt es keine passenden Matches für dich. Probiere es später
 erneut oder erweitere deine Filter.“
 
-### Qualitätsanforderung:
+#### Qualitätsanforderung:
 Such-Algorithmus muss zuverlässig funktionieren
 möglichst geringe Laufzeit
 
-### Priorität: 0
+#### Priorität: 0
 
-#### Anwendungsfall3:
+### Anwendungsfall 3:
 KAN-29 Profil Erstellen
 
 #### Kurzbeschreibung:
@@ -98,6 +98,80 @@ User 1 hat ein Profil erstellt, in dem Daten über ihn stehen und die andere Ben
 #### Qualitätsanforderung:
 Unzulässige Zeichen erkennen als folge die Erstellung nicht zulassen
 
-
 #### Priorität: 1  (0 ist höchste Priorität)
 Höhere Priorität: Ohne Nutzerprofil ist kein matchen möglich.
+
+### Anwendungsfall 4:
+KAN-29  Nutzerbildenthüllung
+
+#### Kurzbeschreibung:
+Im Laufe des Chats wird das Nutzerbild beider User enthüllt
+
+#### Akteur:
+Benutzer in der Rolle User 1 und Chatpartner in der Rolle User 2.
+
+#### Vorbedingung:
+User 1 und User 2 wurden von der App gematched.
+
+#### Nachbedingung:
+Bild von User 1 und User 2 ist besser erkennbar.
+
+#### Normalverlauf:
+1. User 1 und User 2 schreiben in den Chat.
+2. Bilder von beiden Usern werden succesive schärfer.
+
+#### Alternativablauf:
+1. Überwiegend User 1 (oder User 2) schreibt in den Chat
+2. Bilder verändern sich nicht.
+
+#### Qualitätsanforderung:
+- Bildänderung wird gleichzeitg bei beiden usern angezeigt. Zeitdifferenz < 5 Sekunden
+
+#### Priorität: 3  (0 ist höchste Priorität)
+
+### Anwendungsfall 5:
+KAN-27 Icebreaker Frage
+
+#### Kurzbeschreibung:
+Eine zufällige gesprächsanregende Frage taucht für beide Chatpartner auf. Verschiedene Antworten können gewählt werden
+
+#### Akteur:
+Benutzer in der Rolle User1 und User2. Beides Chatpartner
+
+#### Vorbedingung:
+User 1 und User 2 wurden von der App gematched.
+
+#### Nachbedingung:
+IceBreaker-Frage mit Antworten beider Chatpartner erscheint am Ende des Chats (unter der letzten Nachricht).
+
+#### Normalverlauf:
+1. User 1 und User 2 wird eine IceBreaker-Frage mit Antwortmöglichkeiten gestellt
+
+2. User 1 wählt Antwortmöglichkeit aus und bestätigt ausgewählte Option
+
+3. User 1 sieht den Chatverlauf, mit Anmerkung, dass auf Antwort von User 2 gewartet wird
+
+4. User 2 wählt Antwortmöglichkeit aus und bestätigt ausgewählte Option
+
+5. IceBreaker-Frage und Antworten beider User erscheint als unterste Nachricht
+
+#### Alternativablauf:
+1. User 1 und User 2 wird eine IceBreaker-Frage mit Antwortmöglichkeiten gestellt
+
+2. User 1 wählt Antwortmöglichkeit aus und bestätigt ausgewählte Option
+
+3. User 1 sieht den Chatverlauf, mit Anmerkung, dass auf Antwort von User 2 gewartet wird
+
+4. User 2 wählt keine Antwortmöglichkeit aus.
+
+5. User 1 beendet den Chat
+
+6. Icebreakerfrage und Chat wird für User 2 beendet
+
+#### Qualitätsanforderung:
+- Anzeige der IceBreaker-Frage im Chat nach der Beantwortung von beiden Usern innerhalb von 5 Sekunden
+
+- IceBreaker-Fragen sind gesprächsanregend
+
+#### Priorität: 2  (0 ist höchste Priorität)
+Höhere Priorität: Match zwischen zwei Usern, mit anderer Person chatten
