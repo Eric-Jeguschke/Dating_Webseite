@@ -1,17 +1,17 @@
-### Anwendungsfall 1:
+#### Anwendungsfall:
 KAN-25 neuer Chat
 
 #### Kurzbeschreibung:
 User startet neuen Chat mit einer anderen Person und beide beantworten die gleiche Icebreaker-Frage.
 
 #### Akteur:
-Benutzer in der Rolle User 1 und Chatpartner in der Rolle User 2
+Benutzer in der Rolle User 1 und Chatpartner in der Rolle User 2.
 
 #### Vorbedingung:
-User 1 und User 2 wurden von der App gematched
+User 1 und User 2 wurden von der App gematched.
 
 #### Nachbedingung:
-User 1 und User 2 können miteinander chatten mit eingeblendeter IceBreaker-Frage am Anfang des Chats
+User 1 und User 2 können miteinander chatten mit eingeblendeter IceBreaker-Frage am Anfang des Chats.
 
 #### Normalverlauf:
 1. User 1 und User 2 wird eine IceBreaker-Frage mit Antwortmöglichkeiten gestellt
@@ -30,26 +30,25 @@ User 1 und User 2 können miteinander chatten mit eingeblendeter IceBreaker-Frag
 - Anzeige der IceBreaker-Frage im Chat nach der Beantwortung von beiden Usern innerhalb von 5 Sekunden
 - IceBreaker-Fragen sind gesprächsanregend
 
-#### Priorität: 2 (0 ist höchste Priorität)
+#### Priorität: 2  (0 ist höchste Priorität)
 Höhere Priorität: Match zwischen zwei Usern, mit anderer Person chatten
-  
-  
+
 ### Anwendungsfall 2:
 KAN-28 Match finden
 
-#### Kurzbeschreibung:
+### Kurzbeschreibung:
 Algorithmus sucht ein Match für den Benutzer
 
-#### Akteur:
+### Akteur:
 Benutzer in der Rolle User 1
 
-#### Vorbedingung:
+### Vorbedingung:
 User hat ein Profil erstellt und Filter eingestellt
 
-#### Nachbedingung:
+### Nachbedingung:
 Ein neuer Chat wird für den User erstellt
 
-#### Normalverlauf:
+### Normalverlauf:
 1. User klickt auf den Button "Match finden"
 2. System sucht nach anderen Usern im Status "Match finden"
 3. System findet User, die den Filtern von User 1 entsprechen
@@ -57,15 +56,48 @@ Ein neuer Chat wird für den User erstellt
 5. Bei der ersten Übereinstimmung hat das System ein Match gefunden
 6. User 1 und der gefundene User werden von System gematched
 
-#### Alternativablauf:
+### Alternativablauf:
 1. User klickt auf den Button "Match finden"
 2. System sucht nach anderen Usern im Status "Match finden"
 3. System findet keine User, die den Filtern von User 1 entsprechen
-4. Meldung M2 wird angezeigt: „Momentan gibt es keine passenden Matches für dich. Probiere es später  
-   erneut oder erweitere deine Filter.“
+4. Meldung M2 wird angezeigt: „Momentan gibt es keine passenden Matches für dich. Probiere es später
+erneut oder erweitere deine Filter.“
+
+### Qualitätsanforderung:
+Such-Algorithmus muss zuverlässig funktionieren
+möglichst geringe Laufzeit
+
+### Priorität: 0
+
+#### Anwendungsfall3:
+KAN-29 Profil Erstellen
+
+#### Kurzbeschreibung:
+User ist neu auf der Website und legt sich ein Steckbrief an mit persönlichen Daten, hobbys, etc., die andere User sehen können.
+
+#### Akteur:
+Benutzer in der Rolle User 1
+
+#### Vorbedingung:
+User 1 betritt die Website und drückt auf "Profil erstellen"
+
+#### Nachbedingung:
+User 1 hat ein Profil erstellt, in dem Daten über ihn stehen und die andere Benutzer einsehen können
+
+#### Normalverlauf:
+1. User 1 klickt auf "Profil erstellen"
+2. User 1 fügt ein Bild hinzu
+3. User 1 füllt den vorgegebenen pflicht Steckbrief aus (Bild/er, Alter, Geschlecht, Beziehungsart)
+4. User 1 kann die optionalen Felder ausfüllen (Hobbys, Interessen, Pronomen, Beruf, ...)
+5. sobald User 1 mit Schritt 3 und 4 fertig ist, drückt er auf "Erstellen" und hat damit sein Nutzerprofil erstellt
+
+#### Alternativablauf:
+1. Der Benutzer hat keine alternative, da man ohne Nutzerprofil nicht mit Anderen schreiben kann und damit auch in der App nicht weit kommt
+2. Der Benutzer kann unzulässige Zeichen eingeben
 
 #### Qualitätsanforderung:
-- Such-Algorithmus muss zuverlässig funktionieren
-- möglichst geringe Laufzeit 
+Unzulässige Zeichen erkennen als folge die Erstellung nicht zulassen
 
-#### Priorität: 0
+
+#### Priorität: 1  (0 ist höchste Priorität)
+Höhere Priorität: Ohne Nutzerprofil ist kein matchen möglich.
