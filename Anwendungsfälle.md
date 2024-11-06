@@ -58,7 +58,9 @@ Ein neuer Chat wird für den User erstellt
 6. User 1 und der gefundene User werden von System gematched
 
 #### Alternativablauf:
-1. husbc
+1. User klickt auf den Button "Match finden"
+2. System sucht nach anderen Usern im Status "Match finden"
+3. System findet User, die den Filtern von User 1 entsprechen
 
 #### Qualitätsanforderung:
 -
