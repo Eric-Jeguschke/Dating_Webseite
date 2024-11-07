@@ -1,4 +1,4 @@
-### Anwendungsfall 1:
+## Anwendungsfall 1:
 KAN-25 neuer Chat
 
 #### Kurzbeschreibung:
@@ -33,7 +33,7 @@ User 1 und User 2 können miteinander chatten mit eingeblendeter IceBreaker-Frag
 #### Priorität: 2  (0 ist höchste Priorität)
 Höhere Priorität: Match zwischen zwei Usern, mit anderer Person chatten
 
-### Anwendungsfall 2:
+## Anwendungsfall 2:
 KAN-28 Match finden
 
 #### Kurzbeschreibung:
@@ -70,7 +70,7 @@ möglichst geringe Laufzeit
 
 #### Priorität: 2
 
-### Anwendungsfall 3:
+## Anwendungsfall 3:
 KAN-29 Profil Erstellen
 
 #### Kurzbeschreibung:
@@ -103,7 +103,7 @@ Unzulässige Zeichen erkennen, als Folge die Erstellung nicht zulassen
 #### Priorität: 1
 Höhere Priorität: Ohne Nutzerprofil ist kein Matchen möglich.
 
-### Anwendungsfall 4:
+## Anwendungsfall 4:
 KAN-29  Nutzerbildenthüllung
 
 #### Kurzbeschreibung:
@@ -131,7 +131,7 @@ Bild von User 1 und User 2 ist besser erkennbar.
 
 #### Priorität: 3  (0 ist höchste Priorität)
 
-### Anwendungsfall 5:
+## Anwendungsfall 5:
 KAN-27 Icebreaker Frage
 
 #### Kurzbeschreibung:
