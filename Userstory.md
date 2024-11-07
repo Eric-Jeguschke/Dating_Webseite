@@ -9,6 +9,9 @@ Sie möchte neue Freunde außerhalb Ihres Studienganges kennenlernen.
 Außerdem legt viel wert auf Gespräche und weniger aufs Aussehen.  
 Die App wurde ihr von anderen Freunden empfohlen, die jetzt woanders wohnen.  
 Sie ist etwas unkreativ und die IceBreaker helfen, um trotzdem interessante Gespräche zu führen.  
+- Akzeptanzkriterium:   
+  - Nutzerbilderenthüllung
+  - anregende Icebreaker-Fragen
 
 #### Userstory 1 verbessert:
 Als 19 jährige Studentin möchte ich interessante Gespräche mithilfe von Icebreakern über alle  
@@ -36,6 +39,8 @@ Er sucht im Browser nach einer App, die besser als Tinder ist und kommt auf eine
 In diesem wird die neu veröffentlichte IceBreaker-WebSeite vorgestellt.  
 Er findet es an der WebSeite schön, dass seine Bilder nicht von jeder Person gesehen werden kann,  
 sondern nur von Personen, die er schon besser kennt.
+- Akzeptanzkriterium:   
+  - Nutzerbildenthüllung
 
 #### Userstory 2 verbessert:
 Als 18 jähriger Azubi in einer IT-Firma möchte ich eine App, bei der man mein Profilbild nicht  
@@ -47,6 +52,9 @@ Er kommt mit den Leuten in seiner Firma nicht so gut klar (großer Altersuntersc
 Seine Freunde haben weniger Zeit (Kinder bekommen).  
 Sucht Online-Bekanntschaften (Treffen optional) (Egal ob freundschaftlich oder romantisch)   
 und möchte seine Zeit mit interessanten Gesprächen mit neuen Leuten verbringen.
+- Akzeptanzkriterium:
+  - Suche von verschiedenen Beziehungsarten (freundschaftlich, romantisch....)
+  - anregende Icebreaker-Fragen
 
 #### Userstory 3 verbessert:  
 Als 28 jähriger Arbeitender in Hamburg möchte ich einen Chat nach Alter und Entfernung suchen,  
