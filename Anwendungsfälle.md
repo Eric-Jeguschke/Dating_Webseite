@@ -37,7 +37,7 @@ Höhere Priorität: Match zwischen zwei Usern, mit anderer Person chatten
 KAN-28 Match finden
 
 #### Kurzbeschreibung:
-Algorithmus sucht ein Match für den Benutzer
+User sucht neues Match
 
 #### Akteur:
 Benutzer in der Rolle User 1
