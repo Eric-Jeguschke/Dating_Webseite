@@ -11,15 +11,15 @@ Die App wurde ihr von anderen Freunden empfohlen, die jetzt woanders wohnen.
 Sie ist etwas unkreativ und die IceBreaker helfen, um trotzdem interessante Gespräche zu führen.  
 
 ##### Steckbrief zu Sophia:
-Name:               Sophia
-Role:               Student
-Needs:              Vernetzung in der Stadt mit Personen außerhalb des Studiengangs
-Hopes:              langfristige Freunde finden
-Fears:              von Menschen auf das Äußere reduziert zu werden
-Opportunities:      gute Gespräche mit interessanten Leuten zu führen
-Headaches:          Keine Anbindung zu finden
-Positive Trends:    gesellschaftlich wird das Aussehen immer unwichtiger
-Negative Trends:    Dating-Erfahrung von anderen Seiten ist zu oberflächlich
+- Name:               Sophia
+- Role:               Student
+- Needs:              Vernetzung in der Stadt mit Personen außerhalb des Studiengangs
+- Hopes:              langfristige Freunde finden
+- Fears:              von Menschen auf das Äußere reduziert zu werden
+- Opportunities:      gute Gespräche mit interessanten Leuten zu führen
+- Headaches:          Keine Anbindung zu finden
+- Positive Trends:    gesellschaftlich wird das Aussehen immer unwichtiger
+- Negative Trends:    Dating-Erfahrung von anderen Seiten ist zu oberflächlich
 
 
 #### Userstory 2:  
