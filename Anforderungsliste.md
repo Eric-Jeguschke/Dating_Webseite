@@ -35,7 +35,7 @@
     - Chat
 - Chat inklusive Icebreaker-Fragen
 
-### vllt überarbeiten
+### Vllt überarbeiten
 - Aktivitätsdiagramm, wenn wir näher ins Detail gehen wollen in einem Punkt  
 - Bei komplexen Sachen lohnt es sich, einen Anwendungsfall zu schreiben
 - Für Personas ein kleiner Steckbrief mit User Story
