@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #1f1e24;
+}
+
+#Bilder{
+    display: flex;
+}
+
+#Logo {
+    position: absolute;
+    top: 3%;
+    left: 3%;
+    width: 10%;
+
+}
+
+#Profil {
+    position: absolute;
+    top: 3%;
+    right: 3%;
+    width: 10%;
+}
+
+#ChatButton {
+    display: flex;
+    position: relative;
+    margin-top: 10vw;
+    width: 50vw;
+    height: 8vw;
+    font-size: 3vw;
+    justify-content: center;
+    align-items: center;
+}
+
+#Filter {
+    margin-top: 2vw;
+    border: 3px solid red;
+    width: 50vw;
+    height: 20vw;
+    font-size: 2vw;
+    font-family: Bahnschrift, sans-serif;
+
+    h1 {
+        position: relative;
+        margin: 1.5vw;
+        padding-left: 0.5vw;
+    }
+
+    select {
+        font-family: Bahnschrift , sans-serif;
+        padding: 8px 12px;
+        border: 2px solid #cccccc;
+        border-radius: 8px;
+        background-color: white;
+        color: #333;
+        outline: none;
+        cursor: pointer;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+}
+
+
+/* Hover- und Fokus-Effekte */
+select:hover {
+    border-color: #007bff;
+}
+
+select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+#LabelB {
+    position: relative;
+    margin: 2vw;
+}
+
+#LabelG {
+    position: relative;
+    margin: 2vw;
+}
+
+#LabelE {
+    position: relative;
+    margin: 2vw;
+}
+
+#LabelA {
+    position: relative;
+    margin: 2vw;
+}
+
+
