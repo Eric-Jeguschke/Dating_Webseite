@@ -61,12 +61,12 @@ header {
 
 @keyframes box {
     0% {
-        box-shadow: #27272c;
+        box-shadow: 0 0 0 #27272c;
     }
     50% {
         box-shadow: 0 0 25px blue;
     }
     100% {
-        box-shadow: #27272c;
+        box-shadow: 0 0 0 #27272c;
     }
 }
