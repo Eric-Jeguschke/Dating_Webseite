@@ -28,17 +28,13 @@ header {
     height: auto;
 }
 
-div {
+#GrundDesign {
     display: flex;
     justify-content: space-between;
     width: 100%;
     height: 86vh;
 }
 
-#WerbungLinks {
-    width: 20%;
-}
-
-#WerbungRechts {
+#WerbungLinks, #WerbungRechts {
     width: 20%;
 }
