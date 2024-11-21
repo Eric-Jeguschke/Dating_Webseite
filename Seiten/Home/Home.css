@@ -1,6 +1,7 @@
 * {
     margin: 0;
     padding: 0;
+    z-index: 1;
 }
 
 body {
@@ -16,16 +17,12 @@ header {
     width: 100%;
 }
 
-#banner {
-    position: relative;
-    width: 100%;
-}
-
-#Profil {
+iframe {
     position: absolute;
-    right: 2vw;
-    width: 11%;
-    height: auto;
+    width: 100%;
+    height: 1000px;
+    border: none;
+    z-index: -1;
 }
 
 #ChatButton {
@@ -54,7 +51,7 @@ header {
     }
 
     & select {
-        font-family: Bahnschrift , sans-serif;
+        font-family: Bahnschrift, sans-serif;
         padding: 8px 12px;
         border: 2px solid #cccccc;
         border-radius: 8px;
