@@ -19,13 +19,12 @@ header {
 #banner {
     position: relative;
     width: 100%;
-    height: 20px;
 }
 
 #Profil {
     position: absolute;
-    right: 0;
-    width: 9%;
+    right: 2vw;
+    width: 11%;
     height: auto;
 }
 
