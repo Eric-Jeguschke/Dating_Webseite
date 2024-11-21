@@ -6,37 +6,36 @@
     <link rel="stylesheet" href="Home.css">
 </head>
 <body>
- <header>
-        <img id="banner" src="img/banner.jpeg" alt="Banner">
-        <img id="Profil" src="./img/Profil.png" alt="Profil">
- </header>
-    <button id="ChatButton"><span>Hier geht es zum chat</span></button>
-    <form action="Home.html" method="get">
-        <div id="Filter">
-            <h1 id="FilterText">Filter:</h1>
-            <label for="Beziehungstyp" id="LabelB">Beziehungstyp:</label>
-                <select id="Beziehungstyp">
-                    <option disabled selected>Bitte Auswählen...</option>
-                    <option value="Freunde">Freunde</option>
-                    <option value="Partner">Partner</option>
-                    <option value="Chatten">Chatten</option>
-                </select>
-            <br>
-            <label for="Geschlecht" id="LabelG">Geschlecht:</label>
-                <select id="Geschlecht">
-                    <option disabled selected>Bitte Auswählen...</option>
-                    <option value="Männlich">Männlich</option>
-                    <option value="Weiblich">Weiblich</option>
-                    <option value="Divers">Divers</option>
-                </select>
-            <br>
-            <label for="Entfernung" id="LabelE">Entfernung:</label>
-            <input type="range" id="Entfernung" min="0" max="500" step="1">
-            <br>
-            <label for="Alter" id="LabelA">Alter:</label>
-            <input type="range" id="Alter" min="18" max="100" step="1">
-        </div>
-        <input type="submit" id="MachtSuchen" value="Match Suchen">
-    </form>
+<header>
+    <iframe src="../grundDesign/GrundDesign.html" title="standardLayout"></iframe>
+</header>
+<button id="ChatButton"><span>Hier geht es zum chat</span></button>
+<form action="Home.html" method="get">
+    <div id="Filter">
+        <h1 id="FilterText">Filter:</h1>
+        <label for="Beziehungstyp" id="LabelB">Beziehungstyp:</label>
+        <select id="Beziehungstyp">
+            <option disabled selected>Bitte Auswählen...</option>
+            <option value="Freunde">Freunde</option>
+            <option value="Partner">Partner</option>
+            <option value="Chatten">Chatten</option>
+        </select>
+        <br>
+        <label for="Geschlecht" id="LabelG">Geschlecht:</label>
+        <select id="Geschlecht">
+            <option disabled selected>Bitte Auswählen...</option>
+            <option value="Männlich">Männlich</option>
+            <option value="Weiblich">Weiblich</option>
+            <option value="Divers">Divers</option>
+        </select>
+        <br>
+        <label for="Entfernung" id="LabelE">Entfernung:</label>
+        <input type="range" id="Entfernung" min="0" max="500" step="1">
+        <br>
+        <label for="Alter" id="LabelA">Alter:</label>
+        <input type="range" id="Alter" min="18" max="100" step="1">
+    </div>
+    <input type="submit" id="MachtSuchen" value="Match Suchen">
+</form>
 </body>
 </html>
