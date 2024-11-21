@@ -22,7 +22,7 @@ header {
     align-items: center;
     font-family: Avenir, Futura, sans-serif;
     font-weight: bold;
-    font-size: clamp(44px, 8vh, 100px);
+    font-size: clamp(44px, 8vh, 10000px);
     color: white;
 }
 
