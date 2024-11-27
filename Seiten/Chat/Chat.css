@@ -121,6 +121,8 @@ header {
 
 #Chat-fußzeile {
     display: flex;
+    /*position: fixed;
+    bottom: 5px;*/
     align-items: center;
     padding: 5px;
     gap: 10px;
