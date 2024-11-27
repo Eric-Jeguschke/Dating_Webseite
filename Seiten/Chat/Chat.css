@@ -1,3 +1,4 @@
+/* von Paul Kretzschmar */
 * {
     margin: 0;
     padding: 0;
@@ -58,6 +59,13 @@ header {
         flex-grow: 1;
         border-radius: 2%
     }
+}
+
+#Content {
+    color: white;
+    padding: 20px;
+    font-family: Avenir, Futura, sans-serif;
+    text-align: center;
 }
 
 @keyframes box {
