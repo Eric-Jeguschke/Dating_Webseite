@@ -64,13 +64,14 @@ header {
 
 #Content {
     display: table-row;
-    padding: 20px;
+    padding: 15px;
 }
 
 #Chat-kopfzeile {
     display: flex;
     align-items: center;
     gap: 10px;
+    padding: 5px;
 }
 
 #Zurück {
@@ -114,6 +115,7 @@ header {
 }
 
 #Nachrichten {
+    padding: 5px;
     height: 60vh;
 }
 
@@ -122,6 +124,7 @@ header {
     align-items: center;
     position: absolute;
     bottom: 5px;
+    padding: 5px;
     gap: 10px;
 }
 
