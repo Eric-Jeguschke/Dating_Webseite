@@ -121,11 +121,13 @@ header {
 
 #Chat-fußzeile {
     display: flex;
-    /*position: fixed;
-    bottom: 5px;*/
+    position: fixed;
+    bottom: 5px;
     align-items: center;
     padding: 5px;
     gap: 10px;
+    width: 100%;
+    max-width: 73%;
 }
 
 #IceBreaker {
