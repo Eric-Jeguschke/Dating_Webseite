@@ -1,67 +1,4 @@
 /* von Paul Kretzschmar */
-* {
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Avenir, Futura, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-image: url("../grundDesign/img/Hintergrund.jpeg");
-    background-size: cover;
-    overflow: hidden;
-}
-
-header {
-    display: flex;
-    width: 100%;
-    height: 12vh;
-    min-height: 60px;
-    justify-content: center;
-    align-items: center;
-    font-family: Avenir, Futura, sans-serif;
-    font-weight: bold;
-    font-size: clamp(44px, 8vh, 10000px);
-    color: white;
-}
-
-#banner {
-    position: relative;
-    width: 100%;
-}
-
-#Profil {
-    position: absolute;
-    right: 2vw;
-    top: 3vh;
-    width: 8%;
-    height: auto;
-    border-radius: 50%;
-}
-
-#Profil:hover {
-    color: white;
-    animation: box 3s infinite;
-}
-
-#GrundDesign {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    height: 100vh;
-    & span {
-        width: 12%;
-    }
-    & div {
-        background-color: rgba(0, 0, 0, 0.5);
-        flex-grow: 1;
-        border-radius: 2%
-    }
-}
-
 #Content {
     display: table-row;
     padding: 15px;
@@ -160,16 +97,4 @@ header {
     border: none;
     border-radius: 5px;
     cursor: pointer;
-}
-
-@keyframes box {
-    0% {
-        box-shadow: 0 0 0 black;
-    }
-    50% {
-        box-shadow: 0 0 25px black;
-    }
-    100% {
-        box-shadow: 0 0 0 black;
-    }
 }
