@@ -7,8 +7,11 @@
 #Chat-kopfzeile {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
     padding: 5px;
+    width: 100%;
+    max-width: 99%;
 }
 
 #Zurück {
@@ -30,7 +33,7 @@
 
 #blurredProfil {
     display: flex;
-    width: 5%;
+    width: 8%;
     height: auto;
     border-radius: 50%;
 }
