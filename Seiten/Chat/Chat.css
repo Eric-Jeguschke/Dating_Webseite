@@ -53,7 +53,7 @@
 
 #Nachrichten {
     padding: 5px;
-    height: 60vh;
+    height: auto;
 }
 
 #Chat-fußzeile {
