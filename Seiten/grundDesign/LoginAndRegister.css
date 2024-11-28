@@ -10,9 +10,22 @@ label{
 
 }
 
-div {
+div #Content {
     margin-top: 20px;
 
+
+}
+.mb-3{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.input-group{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rebeccapurple;
 }
 
 button{
