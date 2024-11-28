@@ -1,39 +1,14 @@
-* {
-    margin: 0;
-    padding: 0;
-    z-index: 1;
-}
-
-body {
+#Content {
     display: flex;
+    justify-content: center;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    background: #1f1e24;
-}
-
-header {
-    display: flex;
-    width: 100%;
-}
-
-iframe {
-    position: absolute;
-    width: 100%;
-    height: 1000px;
-    border: none;
-    z-index: -1;
 }
 
 #ChatButton {
-    display: flex;
-    position: relative;
-    margin-top: 10vw;
     width: 50vw;
     height: 8vw;
     font-size: 3vw;
-    justify-content: center;
-    align-items: center;
 }
 
 #Filter {
@@ -43,6 +18,7 @@ iframe {
     height: 20vw;
     font-size: 2vw;
     font-family: Bahnschrift, sans-serif;
+    color: white;
 
     & h1 {
         position: relative;
@@ -53,7 +29,6 @@ iframe {
     & select {
         font-family: Bahnschrift, sans-serif;
         padding: 8px 12px;
-        border: 2px solid #cccccc;
         border-radius: 8px;
         background-color: white;
         color: #333;
@@ -63,6 +38,19 @@ iframe {
     }
 }
 
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#MachtSuchen {
+    width: 30vw;
+    height: 5vw;
+    font-size: 2vw;
+    margin: 5vh;
+}
 
 /* Hover- und Fokus-Effekte */
 select:hover {
