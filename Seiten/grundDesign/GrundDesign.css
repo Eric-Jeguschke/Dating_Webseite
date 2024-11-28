@@ -53,7 +53,7 @@ header {
     & span {
         width: 12%;
     }
-    & div {
+    & #Content {
         background-color: rgba(0, 0, 0, 0.5);
         flex-grow: 1;
         border-radius: 2%
