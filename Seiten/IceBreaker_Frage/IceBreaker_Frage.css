@@ -1,0 +1,42 @@
+/* Made by Eric Jeguschke */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.3s;
+}
+
+#popupMatchFound:target {
+    visibility: visible;
+    opacity: 1;
+}
+
+.popupMatchFound {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 100%;
+}
+
+.popupMatchFound h2 {
+    margin: 0 0 30px;
+}
+
+.popupMatchFound a {
+    display: inline-block;
+    padding: 10px 20px;
+    background: dodgerblue;
+    color: white;
+    border-radius: 5px;
+}
+
+.popupMatchFound a:hover {
+    background: blue;
+}
