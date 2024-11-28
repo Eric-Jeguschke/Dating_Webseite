@@ -17,12 +17,13 @@
 #Partnerprofil {
     display: flex;
     align-items: center;
+    width: 70%;
     gap: 10px;
 }
 
 #blurredProfil {
     display: flex;
-    width: 8%;
+    width: 6%;
     height: auto;
     border-radius: 50%;
 }
