@@ -8,24 +8,40 @@ label{
 #GrundDesign span{
     width: 30vw;
 
-}
-
-div #Content {
-    margin-top: 20px;
-
 
 }
+
+label{
+    font-family: Avenir, Futura, sans-serif;
+    color: white;
+}
+
+
+
 .mb-3{
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    font-family: Avenir, Futura, sans-serif;
+    font-size: 16px;
+
+}
+.form-control{
+
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    box-sizing: border-box;
 }
 .input-group{
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid rebeccapurple;
+
+    font-size: 16px;
+
 }
 
 button{
