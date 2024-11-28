@@ -5,8 +5,14 @@ label{
     color: white;
 }
 
+#GrundDesign span{
+    width: 30vw;
+
+}
+
 div {
     margin-top: 20px;
+
 }
 
 button{
