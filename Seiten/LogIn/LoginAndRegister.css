@@ -14,7 +14,15 @@ label{
     color: white;
 }
 
+.form-label{
+    margin-top: 2vw;
+    margin-bottom: 0.5vw;
+    font-size: 3vw;
+
+}
+
 .mb-3{
+    margin-top: 2vw;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -40,5 +48,5 @@ label{
 }
 
 button{
-    margin-top: 20px;
+    margin-top: 2vw
 }
