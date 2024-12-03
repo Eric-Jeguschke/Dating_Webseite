@@ -21,6 +21,9 @@
 ul{
     color: white;
 }
+li{
+    list-style-type: none;
+}
 
 label{
     font-family: Avenir, Futura, sans-serif;
