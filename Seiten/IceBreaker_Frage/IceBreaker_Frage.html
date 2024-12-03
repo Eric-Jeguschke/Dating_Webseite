@@ -4,14 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <title>IceBreaker_Frage</title>
+    <link rel="stylesheet" href="../grundDesign/GrundDesign.css">
     <link rel="stylesheet" href="IceBreaker_Frage.css">
 </head>
+<header>
+    <span>IceBreaker</span>
+    <img id="Profil" src="../grundDesign/img/Profil.png" alt="Profil">
+</header>
 <body>
-<a href="#popupMatchFound">Pop Up</a>
+<div id="GrundDesign">
+    <span></span>
+    <div id="Content">
+        <a href="#popupMatchFound">Pop Up</a>
+    </div>
+    <span></span>
+</div>
+
 <div id="popupMatchFound" class="overlay">
     <div class="popupMatchFound">
         <h2>Neues Match gefunden!</h2>
-        <a href="#">Weiter</a>
+        <a href="#popUpIceBreaker-Frage">Weiter</a>
+    </div>
+</div>
+
+<div id="popUpIceBreaker-Frage" class="overlay">
+    <div class="popUpIceBreaker-Frage">
+        <h1>IceBreaker</h1>
+
+        <a href="#">Bestätigen</a>
     </div>
 </div>
 </body>
