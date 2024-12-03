@@ -15,24 +15,26 @@
 <div id="GrundDesign">
     <span></span>
     <div id="Content">
-        <a href="#popupMatchFound">Pop Up</a>
+        <a href="#popupMatchFound" class="button">Pop Up</a>
+
+        <div id="popupMatchFound" class="hiddenpopup">
+            <h1>Neues Match gefunden!</h1>
+            <a href="#popUpIceBreaker-Frage" class="button">Weiter</a>
+        </div>
+
+        <div id="popUpIceBreaker-Frage" class="hiddenpopup">
+            <h1>Welchen Artikel für Nutella?</h1>
+            <select id="IceBreaker-Frage">
+                <option disabled selected>Bitte auswählen...</option>
+                <option value="Der">Der</option>
+                <option value="Das">Das</option>
+                <option value="Der">Der</option>
+            </select>
+            <a href="#" class="button">Bestätigen</a>
+        </div>
+
     </div>
     <span></span>
-</div>
-
-<div id="popupMatchFound" class="overlay">
-    <div class="popupMatchFound">
-        <h2>Neues Match gefunden!</h2>
-        <a href="#popUpIceBreaker-Frage">Weiter</a>
-    </div>
-</div>
-
-<div id="popUpIceBreaker-Frage" class="overlay">
-    <div class="popUpIceBreaker-Frage">
-        <h1>IceBreaker</h1>
-
-        <a href="#">Bestätigen</a>
-    </div>
 </div>
 </body>
 </html>
