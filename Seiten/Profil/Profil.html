@@ -21,64 +21,69 @@
     <div id="Content">
         <div id="Kopfzeile">
             <button> Zurück</button>
-            <h1 id="FilterText">Profil:</h1>
-            <h2></h2>
         </div>
+        <label for="ProfilContainer">Persönliche Informationen:</label>
 
+        <div id=C1>
 
-        <h2>Persönliche Informationen</h2>
-        <div id="ProfilContainer">
+            <div id="Profilangaben">
 
-            <div class="linke-Spalte">
+                <div class="linke-Spalte">
 
-                <ul>
-                    <li>Vorname</li>
-                    <li>Nachname</li>
-                    <li>Alter</li>
-                    <li>Beziehungstyp</li>
-                    <li>Geschlecht</li>
-                    <li>Hobbies</li>
+                    <ul>
+                        <li>Vorname</li>
+                        <li>Nachname</li>
+                        <li>Alter</li>
+                        <li>Beziehungstyp</li>
+                        <li>Geschlecht</li>
+                        <li>Hobbies</li>
 
-                </ul>
-            </div>
+                    </ul>
+                </div>
 
-            <div class="rechte-Spalte">
-                <div class="mb-3">
-                    <div class="input-group">
-                        <input type="text" class="form-control" id="vorname" placeholder="Gib deinen Vornamen ein">
+                <div class="rechte-Spalte">
+                    <div class="mb-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="vorname" placeholder="Gib deinen Vornamen ein">
+                        </div>
+
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="nachname"
+                                   placeholder="Gib deinen Nachnamen ein">
+                        </div>
+
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="alter" placeholder="Gib dein Alter ein">
+                        </div>
+
+                        <form action="Home.html" method="get">
+                            <select id="Beziehungstyp">
+                                <option disabled selected>Bitte Auswählen...</option>
+                                <option value="Freunde">Freunde</option>
+                                <option value="Partner">Partner</option>
+                                <option value="Chatten">Chatten</option>
+                            </select>
+
+                            <select id="Geschlecht">
+                                <option disabled selected>Bitte Auswählen...</option>
+                                <option value="Männlich">Männlich</option>
+                                <option value="Weiblich">Weiblich</option>
+                                <option value="Divers">Divers</option>
+                            </select>
+                        </form>
+
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="hobby" placeholder="Gib deine Hobbies ein">
+                        </div>
                     </div>
 
-                    <div class="input-group">
-                        <input type="text" class="form-control" id="nachname" placeholder="Gib deinen Nachnamen ein">
-                    </div>
 
-                    <div class="input-group">
-                        <input type="text" class="form-control" id="alter" placeholder="Gib dein Alter ein">
-                    </div>
-
-                    <form action="Home.html" method="get">
-                        <select id="Beziehungstyp">
-                            <option disabled selected>Bitte Auswählen...</option>
-                            <option value="Freunde">Freunde</option>
-                            <option value="Partner">Partner</option>
-                            <option value="Chatten">Chatten</option>
-                        </select>
-
-                        <select id="Geschlecht">
-                            <option disabled selected>Bitte Auswählen...</option>
-                            <option value="Männlich">Männlich</option>
-                            <option value="Weiblich">Weiblich</option>
-                            <option value="Divers">Divers</option>
-                        </select>
-                    </form>
-
-                    <div class="input-group">
-                        <input type="text" class="form-control" id="hobby" placeholder="Gib deine Hobbies ein">
-                    </div>
                 </div>
 
 
             </div>
+
+            <img src="../grundDesign/img/Profil.png" alt="Profil">
 
 
         </div>

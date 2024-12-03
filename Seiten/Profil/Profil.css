@@ -10,17 +10,13 @@
     padding: 5px;
     width: 100%;
     max-width: 99%;
+    margin-bottom: 1vw;
 }
 
-#ProfilContainer {
 
-    display: flex;
-    justify-content: space-between;
-    width: 50%;
-}
 
 .rechte-Spalte, .linke-Spalte{
-    width: 50%;
+    width: 49%;
 
 }
 .linke-Spalte{
@@ -92,6 +88,27 @@ select {
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
     margin-top: 1vw;
     border: none;
+}
+h2{
+    margin-top: 1vw;
+    padding-left: 20px;
+}
+img{
+    margin-left: auto;
+    margin-top: auto;
+    display: block;
+    margin-right: auto;
+}
+
+#Profilangaben {
+
+    display: flex;
+    justify-content: space-between;
+    background-color: rgba(0,0,0,0.5);
+    width: 49%;
+}
+#C1{
+    display: flex;
 }
 
 
