@@ -2,6 +2,7 @@
     display: table-row;
     padding: 15px;
 }
+
 #Kopfzeile {
     display: flex;
     align-items: center;
@@ -13,25 +14,15 @@
     margin-bottom: 1vw;
 }
 
-
-
-.rechte-Spalte, .linke-Spalte{
+.rechte-Spalte, .linke-Spalte {
     width: 49%;
-
 }
-.linke-Spalte{
-
-}
-
 
 ul {
     color: white;
     font-family: Avenir, Futura, sans-serif;
     font-size: 16px;
-margin-top: 5px;
-
-
-
+    margin-top: 5px;
 }
 
 li {
@@ -44,9 +35,7 @@ label {
     color: white;
 }
 
-
 .mb-3 {
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -54,8 +43,6 @@ label {
     font-family: Avenir, Futura, sans-serif;
     font-size: 16px;
 }
-
-
 
 .form-control {
     display: flex;
@@ -89,11 +76,13 @@ select {
     margin-top: 1vw;
     border: none;
 }
-h2{
+
+h2 {
     margin-top: 1vw;
     padding-left: 20px;
 }
-img{
+
+img {
     margin-left: auto;
     margin-top: auto;
     display: block;
@@ -101,13 +90,13 @@ img{
 }
 
 #Profilangaben {
-
     display: flex;
     justify-content: space-between;
-    background-color: rgba(0,0,0,0.5);
+    background-color: rgba(0, 0, 0, 0.5);
     width: 49%;
 }
-#C1{
+
+#C1 {
     display: flex;
 }
 
