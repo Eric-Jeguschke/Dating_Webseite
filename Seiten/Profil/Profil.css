@@ -1,32 +1,46 @@
-
+#Content {
+    display: table-row;
+    padding: 15px;
+}
 #Kopfzeile {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    gap: 24vw;
+    justify-content: space-between;
+    gap: 10px;
     padding: 5px;
     width: 100%;
     max-width: 99%;
 }
 
-#Labelcontainer {
-    background-color: rgba(0, 0, 0, 0.5);
+#ProfilContainer {
+
     display: flex;
     justify-content: space-between;
-    margin-bottom: 10px;
     width: 50%;
 }
 
 .rechte-Spalte, .linke-Spalte{
-    width: 47%;
+    width: 50%;
+
 }
+.linke-Spalte{
+
+}
+
 
 ul {
     color: white;
+    font-family: Avenir, Futura, sans-serif;
+    font-size: 16px;
+margin-top: 5px;
+
+
+
 }
 
 li {
     list-style-type: none;
+    padding: 17px 20px;
 }
 
 label {
@@ -36,7 +50,7 @@ label {
 
 
 .mb-3 {
-    margin-top: 2vw;
+
     display: flex;
     align-items: center;
     justify-content: center;
@@ -45,13 +59,10 @@ label {
     font-size: 16px;
 }
 
-.form-label {
-    margin-top: 1vw;
-    margin-bottom: 0.5vw;
-    font-size: 1vw;
-}
+
 
 .form-control {
+    display: flex;
     font-size: 16px;
     padding: 10px 20px;
     border: none;
@@ -64,8 +75,23 @@ label {
     align-items: center;
     justify-content: center;
     font-size: 16px;
+    margin-top: 1vw;
 }
 
-button {
-    margin-top: 2vw
+select {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    padding: 10px 41px;
+    border-radius: 5px;
+    background-color: white;
+    color: #333;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 1vw;
+    border: none;
 }
+
+

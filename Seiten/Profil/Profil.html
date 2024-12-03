@@ -5,9 +5,8 @@
 
 
 <head>
-    <title>Icebreaker: Profil</title>
+    <title>Profil</title>
     <link rel="stylesheet" href="../grundDesign/GrundDesign.css">
-
     <link rel="stylesheet" href="Profil.css">
 </head>
 
@@ -23,11 +22,12 @@
         <div id="Kopfzeile">
             <button> Zurück</button>
             <h1 id="FilterText">Profil:</h1>
+            <h2></h2>
         </div>
 
 
         <h2>Persönliche Informationen</h2>
-        <div id="Labelcontainer">
+        <div id="ProfilContainer">
 
             <div class="linke-Spalte">
 
@@ -55,23 +55,23 @@
                     <div class="input-group">
                         <input type="text" class="form-control" id="alter" placeholder="Gib dein Alter ein">
                     </div>
-                </div>
-                <form action="Home.html" method="get">
-                    <select id="Beziehungstyp">
-                        <option disabled selected>Bitte Auswählen...</option>
-                        <option value="Freunde">Freunde</option>
-                        <option value="Partner">Partner</option>
-                        <option value="Chatten">Chatten</option>
-                    </select>
 
-                    <select id="Geschlecht">
-                        <option disabled selected>Bitte Auswählen...</option>
-                        <option value="Männlich">Männlich</option>
-                        <option value="Weiblich">Weiblich</option>
-                        <option value="Divers">Divers</option>
-                    </select>
-                </form>
-                <div class="mb-3">
+                    <form action="Home.html" method="get">
+                        <select id="Beziehungstyp">
+                            <option disabled selected>Bitte Auswählen...</option>
+                            <option value="Freunde">Freunde</option>
+                            <option value="Partner">Partner</option>
+                            <option value="Chatten">Chatten</option>
+                        </select>
+
+                        <select id="Geschlecht">
+                            <option disabled selected>Bitte Auswählen...</option>
+                            <option value="Männlich">Männlich</option>
+                            <option value="Weiblich">Weiblich</option>
+                            <option value="Divers">Divers</option>
+                        </select>
+                    </form>
+
                     <div class="input-group">
                         <input type="text" class="form-control" id="hobby" placeholder="Gib deine Hobbies ein">
                     </div>
