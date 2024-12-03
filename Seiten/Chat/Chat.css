@@ -26,6 +26,7 @@
     width: 6%;
     height: auto;
     border-radius: 50%;
+    cursor: pointer;
 }
 
 #Name {
