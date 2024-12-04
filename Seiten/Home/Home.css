@@ -17,7 +17,7 @@
     width: 50vw;
     height: 20vw;
     font-size: 2vw;
-    font-family: Bahnschrift, sans-serif;
+    font-family: Avenir, Futura, sans-serif;
     color: white;
 
     & h1 {
@@ -27,7 +27,7 @@
     }
 
     & select {
-        font-family: Bahnschrift, sans-serif;
+        font-family: Avenir, Futura, sans-serif;
         padding: 8px 12px;
         border-radius: 8px;
         background-color: white;
