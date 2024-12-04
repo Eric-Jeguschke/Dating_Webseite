@@ -32,7 +32,9 @@ li {
 
 label {
     font-family: Avenir, Futura, sans-serif;
+    font-size: 20px;
     color: white;
+    padding-left: 20px;
 }
 
 .mb-3 {
@@ -92,7 +94,6 @@ img {
 #Profilangaben {
     display: flex;
     justify-content: space-between;
-    background-color: rgba(0, 0, 0, 0.5);
     width: 49%;
 }
 
