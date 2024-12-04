@@ -1,6 +1,6 @@
 <!-- Made by Eric Jeguschke -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
     <title>IceBreaker_Frage</title>
@@ -15,11 +15,15 @@
 <div id="GrundDesign">
     <span></span>
     <div id="Content">
-        <a href="#popupMatchFound" class="button">Pop Up</a>
+        <a href="#popupMatchFound">
+            <button class="button">Pop Up</button>
+        </a>
 
         <div id="popupMatchFound" class="hiddenpopup">
             <h1>Neues Match gefunden!</h1>
-            <a href="#popUpIceBreaker-Frage" class="button">Weiter</a>
+            <a href="#popUpIceBreaker-Frage">
+                <button class="button">Weiter</button>
+            </a>
         </div>
 
         <div id="popUpIceBreaker-Frage" class="hiddenpopup">
@@ -30,7 +34,9 @@
                 <option value="Das">Das</option>
                 <option value="Der">Der</option>
             </select>
-            <a href="#" class="button">Bestätigen</a>
+            <a href="../Chat/Chat.html">
+                <button class="button">Bestätigen</button>
+            </a>
         </div>
 
     </div>
