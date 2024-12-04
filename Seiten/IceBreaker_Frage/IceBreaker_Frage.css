@@ -28,7 +28,7 @@
 }
 
 #popupMatchFound, #popUpIceBreaker-Frage {
-    background: white;
+    background: rgba(0, 0, 0, 0.5);
     padding: 20px;
     text-align: center;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -39,23 +39,23 @@
 h1 {
     margin: 0 0 20px;
     font-family: Avenir, Futura, sans-serif;
-    color: black;
+    color: #ffffff;
 }
 
 .button {
-    background: dodgerblue;
-    color: white;
+    background: #ffffff;
+    color: #000000;
 }
 
 .button:hover {
-    background: blue;
+    background: #ffffff;
 }
 
 
 /* Ab hier fängt Code für IceBreakerFrage-PopUp an*/
 
 select {
-    font-family: Bahnschrift, sans-serif;
+    font-family: Avenir, Futura, sans-serif;
     padding: 8px 12px;
     border-radius: 8px;
     background-color: white;
@@ -66,10 +66,10 @@ select {
     margin: 0 20px 20px;
 }
 select:hover {
-    border-color: #007bff;
+    border-color: #ffffff;
 }
 
 select:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    border-color: #ffffff;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
 }
