@@ -16,11 +16,11 @@
 <div id="GrundDesign">
     <span></span>
     <div id="Content">
-        <button id="ChatButton" onload="getChat()"><span>Hier geht es zum chat</span></button>
+        <a href="../Chat/Chat.html"><button id="ChatButton" onload="getChat()"><span>Hier geht es zum chat</span></button></a>
         <form action="Home.html" method="get" name="Filter">
             <div id="Filter">
-                <h1 id="FilterText">Filter:</h1>
-                <label for="Beziehungstyp" id="LabelB">Beziehungstyp:</label>
+                <h1 id="FilterText">Filter</h1>
+                <label for="Beziehungstyp" id="LabelB">Beziehungstyp</label>
                 <select id="Beziehungstyp">
                     <option disabled selected>Bitte Auswählen...</option>
                     <option value="Freunde">Freunde</option>
@@ -28,7 +28,7 @@
                     <option value="Chatten">Chatten</option>
                 </select>
                 <br>
-                <label for="Geschlecht" id="LabelG">Geschlecht:</label>
+                <label for="Geschlecht" id="LabelG">Geschlecht</label>
                 <select id="Geschlecht">
                     <option disabled selected>Bitte Auswählen...</option>
                     <option value="Männlich">Männlich</option>
@@ -36,11 +36,11 @@
                     <option value="Divers">Divers</option>
                 </select>
                 <br>
-                <label for="Entfernung" id="LabelE">Entfernung:</label>
+                <label for="Entfernung" id="LabelE">Entfernung</label>
                 <input type="range" id="Entfernung" min="0" value="20" max="500" step="1" onchange="updateSlider('Entfernung', 'Entfernungswert', ' km')">
                 <span id="Entfernungswert">20 km</span>
                 <br>
-                <label for="Alter" id="LabelA">Alter:</label>
+                <label for="Alter" id="LabelA">Alter</label>
                 <input type="range" id="Alter" min="18" max="100" step="1" onchange="updateSlider('Alter', 'Alterwert', ' Jahre')">
                 <span id="Alterwert">50 Jahre</span>
             </div>

@@ -38,6 +38,20 @@
     }
 }
 
+#Geschlecht {
+    margin-left: 3.2vw;
+}
+
+#Entfernung {
+    margin-left: 3.9vw;
+    margin-right: 1vw;
+}
+
+#Alter {
+    margin-left: 9.4vw;
+    margin-right: 1vw;
+}
+
 form {
     display: flex;
     justify-content: center;
