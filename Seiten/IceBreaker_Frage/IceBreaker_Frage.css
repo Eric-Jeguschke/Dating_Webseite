@@ -28,11 +28,11 @@
 }
 
 #popupMatchFound, #popUpIceBreaker-Frage {
-    background: rgba(0, 0, 0, 0.5);
+    background: rgb(0, 0, 0);
     padding: 20px;
     text-align: center;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    max-width: fit-content;
+    max-width: 71%;
     max-height: fit-content;
 }
 
