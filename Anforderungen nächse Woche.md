@@ -1,0 +1,12 @@
+
+Enumeration bei Nutzer
+Nutzer zu interface machen
+Login Daten als Interface
+Pipeline Datenbank interface
+Feldernamen einheitlich
+Filterklasse für BildReavealStatus
+Wie mit Interfaces die Struktur machen, dass wir seperat arbeiten können
+Verteilungsarchitektur -> Servicebasiert
+Sequenzdiagramm
+technische Architektur
+Kontextsicht (Umgebungsdiagramm), falls mehrere Persona vorliegen
