@@ -17,15 +17,19 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
+}
+
+#popUpIceBreaker-Frage:target {
+    visibility: visible;
+    opacity: 1;
+}
+
+#popUpIceBreaker-Frage {
     visibility: hidden;
     opacity: 0;
     transition: visibility 0s, opacity 0.3s;
 }
 
-#popupMatchFound:target, #popUpIceBreaker-Frage:target {
-    visibility: visible;
-    opacity: 1;
-}
 
 #popupMatchFound, #popUpIceBreaker-Frage {
     background: rgb(0, 0, 0);
@@ -51,8 +55,6 @@ h1 {
     background: #ffffff;
 }
 
-
-/* Ab hier fängt Code für IceBreakerFrage-PopUp an*/
 
 select {
     font-family: Avenir, Futura, sans-serif;
