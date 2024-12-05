@@ -10,3 +10,4 @@ Verteilungsarchitektur -> Servicebasiert
 Sequenzdiagramm
 technische Architektur
 Kontextsicht (Umgebungsdiagramm), falls mehrere Persona vorliegen
+    - Alle Personen die Mit dem System agieren (20-30 min arbeitsaufwand)
