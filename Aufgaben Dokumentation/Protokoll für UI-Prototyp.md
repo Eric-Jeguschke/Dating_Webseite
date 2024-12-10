@@ -6,7 +6,7 @@
 ##### Eric:
 - Html und Css für IceBreaker_Frage
 
-##### Phillip:
+##### Philip:
 - Html und Css für grundDesign und Home
 
 ##### Fabian:
