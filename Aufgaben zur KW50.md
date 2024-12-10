@@ -4,11 +4,11 @@
 - [x] Pipeline Datenbank interface
 - [x] Feldernamen einheitlich
 - [x] Filterklasse für BildReavealStatus
-- [ ] Wie mit Interfaces die Struktur machen, dass wir seperat arbeiten können
-- [ ] Verteilungsarchitektur -> Servicebasiert
-- [ ] Sequenzdiagramm
-- [ ] technische Architektur
-- [ ] Kontextsicht (Umgebungsdiagramm), falls mehrere Persona vorliegen
+- [x] Wie mit Interfaces die Struktur machen, dass wir seperat arbeiten können
+- [x] Verteilungsarchitektur -> Servicebasiert
+- [x] Sequenzdiagramm
+- [x] technische Architektur
+- [x] Kontextsicht (Umgebungsdiagramm), falls mehrere Persona vorliegen
 =======
 Enumeration bei Nutzer
 Nutzer zu interface machen
