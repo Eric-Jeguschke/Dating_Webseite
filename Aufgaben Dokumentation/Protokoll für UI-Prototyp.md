@@ -1,4 +1,4 @@
-### Erledigte Aufgaben vom UI-Prototypen:
+### Erledigte Aufgaben vom UI-Prototypen (KW49):
 
 ##### Paul:
 - Html und Css für Chat
