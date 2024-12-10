@@ -1,15 +1,13 @@
-Datum: 06.12.2024
+### Erledigte Aufgaben vom UI-Prototypen:
 
-Erledigte Aufgaben vom UI-Prototypen:
-
-Paul:
+##### Paul:
 - Html und Css für Chat
 
-Eric:
+##### Eric:
 - Html und Css für IceBreaker_Frage
 
-Phillip:
+##### Phillip:
 - Html und Css für grundDesign und Home
 
-Fabian:
+##### Fabian:
 - Html und Css für Login, Registrierung und Profil
