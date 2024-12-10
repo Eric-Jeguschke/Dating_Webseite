@@ -7,5 +7,8 @@
 ##### Fabian:
 - Klassendiagramm überarbeitet
 
+##### Paul:
+- grobes Flussdiagramm erstellt
+
 ##### Eric:
 - Programm zur Erstellung von Diagrammen rausgesucht
