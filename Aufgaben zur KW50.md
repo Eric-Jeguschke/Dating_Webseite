@@ -1,0 +1,25 @@
+- [x] Enumeration bei Nutzer
+- [x] Nutzer zu interface machen
+- [x] Login Daten als Interface
+- [x] Pipeline Datenbank interface
+- [x] Feldernamen einheitlich
+- [x] Filterklasse für BildReavealStatus
+- [x] Wie mit Interfaces die Struktur machen, dass wir seperat arbeiten können
+- [x] Verteilungsarchitektur -> Servicebasiert
+- [x] Sequenzdiagramm
+- [x] technische Architektur
+- [x] Kontextsicht (Umgebungsdiagramm), falls mehrere Persona vorliegen
+=======
+Enumeration bei Nutzer
+Nutzer zu interface machen
+Login Daten als Interface
+Pipeline Datenbank interface
+Feldernamen einheitlich
+Filterklasse für BildReavealStatus
+Wie mit Interfaces die Struktur machen, dass wir seperat arbeiten können
+Verteilungsarchitektur -> Servicebasiert
+Sequenzdiagramm
+technische Architektur
+Kontextsicht (Umgebungsdiagramm), falls mehrere Persona vorliegen
+    - Alle Personen die Mit dem System agieren (20-30 min arbeitsaufwand)
+
