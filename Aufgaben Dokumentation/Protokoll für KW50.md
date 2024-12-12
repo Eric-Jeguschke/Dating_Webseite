@@ -12,3 +12,6 @@
 
 ##### Eric:
 - Programm zur Erstellung von Diagrammen rausgesucht
+
+##### Philip
+- ER-Diagramm
