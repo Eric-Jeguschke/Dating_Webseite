@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<!--created by Fabian Düsterhöft -->
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+
+<head>
+    <title>Profil</title>
+    <link rel="stylesheet" href="../static/GrundDesign.css">
+    <link rel="stylesheet" href="../static/Profil.css">
+</head>
+
+<body>
+
+<header>
+    <span>IceBreaker</span>
+    <img id="Profil" src="../../../../Images/Profil.png" alt="Profil">
+</header>
+<div id="GrundDesign">
+    <span></span>
+    <div id="Content">
+        <div id="Kopfzeile">
+            <a href="Home.html">
+                <button> Zurück</button>
+            </a>
+        </div>
+        <label for="Profilangaben">Persönliche Informationen</label>
+
+        <div id=C1>
+
+            <div id="Profilangaben">
+
+                <div class="linke-Spalte">
+
+                    <ul>
+                        <li>Vorname</li>
+                        <li>Nachname</li>
+                        <li>Alter</li>
+                        <li>Beziehungstyp</li>
+                        <li>Geschlecht</li>
+                        <li>Hobbies</li>
+
+                    </ul>
+                </div>
+
+                <div class="rechte-Spalte">
+                    <div class="mb-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="vorname" placeholder="Gib deinen Vornamen ein">
+                        </div>
+
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="nachname"
+                                   placeholder="Gib deinen Nachnamen ein">
+                        </div>
+
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="alter" placeholder="Gib dein Alter ein">
+                        </div>
+
+                        <form action="Home.html" method="get">
+                            <select id="Beziehungstyp">
+                                <option disabled selected>Bitte Auswählen...</option>
+                                <option value="Freunde">Freunde</option>
+                                <option value="Partner">Partner</option>
+                                <option value="Chatten">Chatten</option>
+                            </select>
+
+                            <select id="Geschlecht">
+                                <option disabled selected>Bitte Auswählen...</option>
+                                <option value="Männlich">Männlich</option>
+                                <option value="Weiblich">Weiblich</option>
+                                <option value="Divers">Divers</option>
+                            </select>
+                        </form>
+
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="hobby" placeholder="Gib deine Hobbies ein">
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+            <img src="../../../../Images/Profil.png" alt="Profil">
+
+
+        </div>
+    </div>
+    <span></span>
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+/* Autor: Philip Neugebauer */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image: url("../../../../Images/Hintergrund.jpeg");
+    background-size: cover;
+    overflow: hidden;
+}
+
+header {
+    display: flex;
+    width: 100%;
+    height: 12vh;
+    min-height: 60px;
+    justify-content: center;
+    align-items: center;
+    font-family: Avenir, Futura, sans-serif;
+    font-weight: bold;
+    font-size: clamp(44px, 8vh, 10000px);
+    color: white;
+}
+
+#Profil {
+    position: absolute;
+    right: 2vw;
+    top: 3vh;
+    width: 8%;
+    height: auto;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#Profil:hover {
+    color: black;
+    animation: box 3s infinite;
+}
+
+#GrundDesign {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 100vh;
+    & span {
+        width: 12%;
+    }
+    & #Content {
+        background-color: rgba(0, 0, 0, 0.5);
+        flex-grow: 1;
+        border-radius: 2%
+    }
+}
+
+#Content {
+    max-height: 88%;
+}
+
+Button, .button{
+    font-family: Avenir, Futura, sans-serif;
+    font-size: 16px;
+    padding: 10px 20px;
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@keyframes box {
+    0% {
+        box-shadow: 0 0 0 black;
+    }
+    50% {
+        box-shadow: 0 0 25px black;
+    }
+    100% {
+        box-shadow: 0 0 0 black;
+    }
+}
+
+h1, h2, h3, h4, h5, h6{
+    color: white;
+}
+
+p{
+    color: white;
+}
