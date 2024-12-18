@@ -1,6 +1,6 @@
-package datenbanken.inerfaces;
+package IceBreakerFrage;
 
-import datenbanken.klassen.IceBreakerFrage;
+import IceBreakerFrage.IceBreakerFrage;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

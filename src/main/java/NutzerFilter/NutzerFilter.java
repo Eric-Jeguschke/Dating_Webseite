@@ -1,10 +1,11 @@
-package datenbanken.klassen;
+package NutzerFilter;
 
+import NutzerProfil.NutzerProfil;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "Filter")
-public class Filter {
+public class NutzerFilter {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int filterID;
@@ -17,7 +18,7 @@ public class Filter {
     @JoinColumn(name = "nutzer_fk")
     private NutzerProfil nutzer;
 
-    public Filter() {}
+    public NutzerFilter() {}
 
     public String getGeschlecht() {
         return geschlecht;
@@ -60,8 +61,8 @@ public class Filter {
                 "Nutzer: %s", filterID, geschlecht, alterRange, entfernugn, nutzer);
     }
 
-    public static Filter filter(String geschlecht, String alterRange, int entfernung, NutzerProfil nutzer) {
-        Filter filter = new Filter();
+    public static NutzerFilter filter(String geschlecht, String alterRange, int entfernung, NutzerProfil nutzer) {
+        NutzerFilter filter = new NutzerFilter();
         filter.setGeschlecht(geschlecht);
         filter.setAlterRange(alterRange);
         filter.setEntfernugn(entfernung);

@@ -1,12 +1,13 @@
-package datenbanken.klassen;
+package ChatNachricht;
 
+import Chat.Chat;
 import jakarta.persistence.*;
 
 import java.sql.Date;
 
 @Entity
 @Table(name = "ChatNachrichten")
-public class Chatnachrichten {
+public class ChatNachricht {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,9 +21,9 @@ public class Chatnachrichten {
     @JoinColumn(name = "chatID_fk")
     private Chat chat;
 
-    public Chatnachrichten() {}
+    public ChatNachricht() {}
 
-    public Chatnachrichten(Date zeitstempel, String nachricht, String sender, Chat chat) {
+    public ChatNachricht(Date zeitstempel, String nachricht, String sender, Chat chat) {
 
     }
 
@@ -67,8 +68,8 @@ public class Chatnachrichten {
                 "Chat: %s", nachrichtID, zeitstempel, nachricht, sender, chat);
     }
 
-    public static Chatnachrichten chatnachrichten(Date zeitstempel, String nachricht, String sender, Chat chat) {
-        Chatnachrichten chatnachrichten = new Chatnachrichten();
+    public static ChatNachricht chatnachrichten(Date zeitstempel, String nachricht, String sender, Chat chat) {
+        ChatNachricht chatnachrichten = new ChatNachricht();
         chatnachrichten.setZeitstempel(zeitstempel);
         chatnachrichten.setNachricht(nachricht);
         chatnachrichten.setSender(sender);

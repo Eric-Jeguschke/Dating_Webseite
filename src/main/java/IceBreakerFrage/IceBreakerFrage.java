@@ -1,5 +1,6 @@
-package datenbanken.klassen;
+package IceBreakerFrage;
 
+import ChatNachricht.ChatNachricht;
 import jakarta.persistence.*;
 
 @Entity
@@ -14,7 +15,7 @@ public class IceBreakerFrage {
     private String antwort;
 
     @ManyToOne
-    private Chatnachrichten chatnachrichten;
+    private ChatNachricht chatnachrichten;
 
     public IceBreakerFrage() {}
 
@@ -34,11 +35,11 @@ public class IceBreakerFrage {
         this.antwort = antwort;
     }
 
-    public Chatnachrichten getChatnachrichten() {
+    public ChatNachricht getChatnachrichten() {
         return chatnachrichten;
     }
 
-    public void setChatnachrichten(Chatnachrichten chatnachrichten) {
+    public void setChatnachrichten(ChatNachricht chatnachrichten) {
         this.chatnachrichten = chatnachrichten;
     }
 
@@ -50,7 +51,7 @@ public class IceBreakerFrage {
                 "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort, chatnachrichten);
     }
 
-    public static IceBreakerFrage iceBreakerFrage(String frage, String antwort, Chatnachrichten chatnachrichten) {
+    public static IceBreakerFrage iceBreakerFrage(String frage, String antwort, ChatNachricht chatnachrichten) {
         IceBreakerFrage iceBreakerFrage = new IceBreakerFrage();
         iceBreakerFrage.setFrage(frage);
         iceBreakerFrage.setAntwort(antwort);

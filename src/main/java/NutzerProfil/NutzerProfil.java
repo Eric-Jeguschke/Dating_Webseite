@@ -1,5 +1,6 @@
-package datenbanken.klassen;
+package NutzerProfil;
 
+import LogIn.LoginDaten;
 import jakarta.persistence.*;
 
 @Entity

@@ -1,6 +1,5 @@
-package datenbanken.inerfaces;
+package NutzerBild;
 
-import datenbanken.klassen.NutzerBild;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

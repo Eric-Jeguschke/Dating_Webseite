@@ -1,6 +1,5 @@
-package datenbanken.inerfaces;
+package NutzerProfil;
 
-import datenbanken.klassen.NutzerProfil;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

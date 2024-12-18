@@ -1,6 +1,6 @@
-package datenbanken.inerfaces;
+package Chat;
 
-import datenbanken.klassen.Chat;
+import Chat.Chat;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

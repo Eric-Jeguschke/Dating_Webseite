@@ -1,4 +1,4 @@
-package datenbanken.klassen;
+package Chat;
 
 import jakarta.persistence.*;
 

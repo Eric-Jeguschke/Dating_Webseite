@@ -1,4 +1,4 @@
-package datenbanken.klassen;
+package LogIn;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

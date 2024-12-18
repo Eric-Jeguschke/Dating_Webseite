@@ -1,10 +1,7 @@
-package datenbanken.inerfaces;
+package LogIn;
 
-import datenbanken.klassen.LoginDaten;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
-
-import java.util.Optional;
 
 @Repository
 public interface LoginDatenRepository extends CrudRepository<LoginDaten, String> {

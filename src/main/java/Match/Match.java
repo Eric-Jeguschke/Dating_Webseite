@@ -1,10 +1,12 @@
-package datenbanken.klassen;
+package Match;
 
+import Chat.Chat;
+import NutzerProfil.NutzerProfil;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "Matches")
-public class Matches {
+public class Match {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,7 +24,7 @@ public class Matches {
     @JoinColumn(name = "nutzer_fk")
     private NutzerProfil nutzer;
 
-    public Matches() {}
+    public Match() {}
 
     public int getNutzerID1() {
         return nutzerID1;
@@ -74,8 +76,8 @@ public class Matches {
                 "Nutzer: %s", matchID, nutzerID1, nutzerID2, bildenthüllungsStatus, chat, nutzer);
     }
 
-    public static Matches match(int nutzerID1, int nutzerID2, int bildenthüllungsStatus, Chat chat, NutzerProfil nutzer) {
-        Matches match = new Matches();
+    public static Match match(int nutzerID1, int nutzerID2, int bildenthüllungsStatus, Chat chat, NutzerProfil nutzer) {
+        Match match = new Match();
         match.setNutzerID1(nutzerID1);
         match.setNutzerID2(nutzerID2);
         match.setBildenthüllungsStatus(bildenthüllungsStatus);
