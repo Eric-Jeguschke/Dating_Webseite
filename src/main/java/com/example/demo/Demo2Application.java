@@ -12,17 +12,11 @@ public class Demo2Application {
 	public static void main(String[] args) {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(Demo2Application.class, args);
 
-        Login david = new Login();
-        david.seteMail("Beispiele@rp.de");
-        david.setPasswort("123");
+        LoginDaten david = LoginDaten.loginDaten("Beispiele@rp.de", "123");
 
-        Login manuel = new Login();
-        manuel.seteMail("Mustermann@gmail.com");
-        manuel.setPasswort("1234");
+        LoginDaten manuel = LoginDaten.loginDaten("Mustermann@gmail.com", "1234");
 
-
-
-        LoginRepository login_datenRepository = applicationContext.getBean(LoginRepository.class);
+        LoginDatenRepository login_datenRepository = applicationContext.getBean(LoginDatenRepository.class);
 
         login_datenRepository.save(david);
         login_datenRepository.save(manuel);
