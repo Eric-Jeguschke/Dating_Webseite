@@ -7,12 +7,12 @@
  - Filter einstellen 
  - Icebreaker-Frage  
     - Button um Icebreaker-Frage beanzutragen
- - Chat  
-    - Ein Button für neuen Chat und einen für Chat beenden
+ - com.example.demo.Chat  
+    - Ein Button für neuen com.example.demo.Chat und einen für com.example.demo.Chat beenden
  - Langsame Nutzerbild-Enthüllung
 
 ### Im Hintergrund:
- - Match-Algorithmus
+ - com.example.demo.Match-Algorithmus
  - Nutzerbild-Enthüllungs-Algorithmus
  - Datenbank  
    - Login  
@@ -32,8 +32,8 @@
         - Alter-Range  
         - Entfernungs-Range  
     - Icebreaker-Fragen  
-    - Chat
-- Chat inklusive Icebreaker-Fragen
+    - com.example.demo.Chat
+- com.example.demo.Chat inklusive Icebreaker-Fragen
 
 ### Vllt überarbeiten
 - Aktivitätsdiagramm, wenn wir näher ins Detail gehen wollen in einem Punkt  

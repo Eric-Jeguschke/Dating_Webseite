@@ -18,29 +18,29 @@ CREATE SCHEMA IF NOT EXISTS `mydb` DEFAULT CHARACTER SET utf8 ;
 USE `mydb` ;
 
 -- -----------------------------------------------------
--- Table `mydb`.`Chat`
+-- Table `mydb`.`com.example.demo.Chat`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `mydb`.`Chat` (
-  `Chat` INT NOT NULL,
-  PRIMARY KEY (`Chat`))
+CREATE TABLE IF NOT EXISTS `mydb`.`com.example.demo.Chat` (
+  `com.example.demo.Chat` INT NOT NULL,
+  PRIMARY KEY (`com.example.demo.Chat`))
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`Chat-Nachrichten`
+-- Table `mydb`.`com.example.demo.Chat-Nachrichten`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `mydb`.`Chat-Nachrichten` (
-  `Chat ID` INT NOT NULL,
+CREATE TABLE IF NOT EXISTS `mydb`.`com.example.demo.Chat-Nachrichten` (
+  `com.example.demo.Chat ID` INT NOT NULL,
   `Zeitstempel` VARCHAR(45) NULL,
   `Nachricht` VARCHAR(45) NULL,
-  `Chat-Nachrichtencol` VARCHAR(45) NULL,
+  `com.example.demo.Chat-Nachrichtencol` VARCHAR(45) NULL,
   `Sender` VARCHAR(45) NOT NULL,
   `table1_Chat` INT NOT NULL,
-  PRIMARY KEY (`Chat ID`),
+  PRIMARY KEY (`com.example.demo.Chat ID`),
   INDEX `fk_Chat-Nachrichten_table11_idx` (`table1_Chat` ASC) VISIBLE,
   CONSTRAINT `fk_Chat-Nachrichten_table11`
     FOREIGN KEY (`table1_Chat`)
-    REFERENCES `mydb`.`Chat` (`Chat`)
+    REFERENCES `mydb`.`com.example.demo.Chat` (`com.example.demo.Chat`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
@@ -79,9 +79,9 @@ ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`Match`
+-- Table `mydb`.`com.example.demo.Match`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `mydb`.`Match` (
+CREATE TABLE IF NOT EXISTS `mydb`.`com.example.demo.Match` (
   `Nutzer ID1` INT NOT NULL,
   `Nutzer ID2` INT NOT NULL,
   `Bildenthüllungstatus` VARCHAR(45) NULL,
@@ -90,7 +90,7 @@ CREATE TABLE IF NOT EXISTS `mydb`.`Match` (
   INDEX `fk_Match_table11_idx` (`table1_Chat` ASC) VISIBLE,
   CONSTRAINT `fk_Match_table11`
     FOREIGN KEY (`table1_Chat`)
-    REFERENCES `mydb`.`Chat` (`Chat`)
+    REFERENCES `mydb`.`com.example.demo.Chat` (`com.example.demo.Chat`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
@@ -133,7 +133,7 @@ CREATE TABLE IF NOT EXISTS `mydb`.`Nutzerprofil` (
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_Nutzerprofil_Match1`
     FOREIGN KEY (`Match_Nutzer ID1` , `Match_Nutzer ID2`)
-    REFERENCES `mydb`.`Match` (`Nutzer ID1` , `Nutzer ID2`)
+    REFERENCES `mydb`.`com.example.demo.Match` (`Nutzer ID1` , `Nutzer ID2`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
@@ -146,12 +146,12 @@ CREATE TABLE IF NOT EXISTS `mydb`.`IceBreaker-Frage` (
   `IceBreaker-Frage ID` INT NOT NULL,
   `Frage` VARCHAR(45) NOT NULL,
   `Antworten` VARCHAR(45) NOT NULL,
-  `Chat-Nachrichten_Chat ID` INT NOT NULL,
+  `com.example.demo.Chat-Nachrichten_Chat ID` INT NOT NULL,
   PRIMARY KEY (`IceBreaker-Frage ID`),
-  INDEX `fk_IceBreaker-Frage_Chat-Nachrichten1_idx` (`Chat-Nachrichten_Chat ID` ASC) VISIBLE,
+  INDEX `fk_IceBreaker-Frage_Chat-Nachrichten1_idx` (`com.example.demo.Chat-Nachrichten_Chat ID` ASC) VISIBLE,
   CONSTRAINT `fk_IceBreaker-Frage_Chat-Nachrichten1`
-    FOREIGN KEY (`Chat-Nachrichten_Chat ID`)
-    REFERENCES `mydb`.`Chat-Nachrichten` (`Chat ID`)
+    FOREIGN KEY (`com.example.demo.Chat-Nachrichten_Chat ID`)
+    REFERENCES `mydb`.`com.example.demo.Chat-Nachrichten` (`com.example.demo.Chat ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;

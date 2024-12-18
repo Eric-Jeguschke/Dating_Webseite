@@ -33,7 +33,7 @@ neuen Stadt besser zu vernetzen.
 ### Userstory 2:  
 Philipe  ist 18 und ein Azubi in einer IT-Firma. Er möchte gerne eine Freundin finden,  
 aber von seinen 15 Arbeitskollegen gibt es nur 2 Mädchen in seinem Alter, die bereits einen Freund haben.  
-Er hat bereits schon Erfahrung mit Tinder gemacht. Dort hat er schon viele Girls geliked, aber dennoch kein Match bekommen.  
+Er hat bereits schon Erfahrung mit Tinder gemacht. Dort hat er schon viele Girls geliked, aber dennoch kein com.example.demo.Match bekommen.  
 Deswegen sucht er eine neue App, die weniger oberflächlich ist.  
 Er sucht im Browser nach einer App, die besser als Tinder ist und kommt auf einen Artikel von der Bild.  
 In diesem wird die neu veröffentlichte IceBreaker-WebSeite vorgestellt.  
@@ -57,5 +57,5 @@ und möchte seine Zeit mit interessanten Gesprächen mit neuen Leuten verbringen
   - anregende Icebreaker-Fragen
 
 #### Userstory 3 verbessert:  
-Als 28 jähriger Arbeitender in Hamburg möchte ich einen Chat nach Alter und Entfernung suchen,  
+Als 28 jähriger Arbeitender in Hamburg möchte ich einen com.example.demo.Chat nach Alter und Entfernung suchen,  
 um außerhalb meiner Arbeit neue Leute in meinem Alter in Hamburg kennenzulernen.

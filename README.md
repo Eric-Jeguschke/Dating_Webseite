@@ -7,7 +7,7 @@
 ## MVP Prinzip:
 1. Profil erstellen
 2. Filter einstellen
-3. ein Match finden
+3. ein com.example.demo.Match finden
 4. Icebreaker-Frage beantworten
 5. chatten
 6. Zwischendrin Fragen, wenn länger keine Nachricht kam,  
@@ -18,7 +18,7 @@
 
 ### Extra-Funktionen
 
-- Match mit jemandem der online ist.
+- com.example.demo.Match mit jemandem der online ist.
 - Bild revealen (Blurr Filter, Immer mehr Pixel, Puzzle)
 
 ### Portal-Anforderungen

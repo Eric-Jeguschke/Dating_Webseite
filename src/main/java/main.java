@@ -1,5 +1,5 @@
-import LogIn.LoginDaten;
-import LogIn.LoginDatenRepository;
+import com.example.demo.LogIn.LoginDaten;
+import com.example.demo.LogIn.LoginDatenRepository;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
