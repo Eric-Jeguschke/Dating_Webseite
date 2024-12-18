@@ -1,7 +1,6 @@
 package datenbanken.inerfaces;
 
-import com.example.demo2.datenbanken.klassen.Filter;
-import com.example.demo2.datenbanken.klassen.LoginDaten;
+import datenbanken.klassen.Filter;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

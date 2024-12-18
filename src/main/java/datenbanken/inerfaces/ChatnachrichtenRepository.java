@@ -1,7 +1,6 @@
 package datenbanken.inerfaces;
 
-import com.example.demo2.datenbanken.klassen.Chatnachrichten;
-import com.example.demo2.datenbanken.klassen.LoginDaten;
+import datenbanken.klassen.Chatnachrichten;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

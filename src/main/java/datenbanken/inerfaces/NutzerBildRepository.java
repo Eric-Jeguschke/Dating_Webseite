@@ -1,7 +1,6 @@
 package datenbanken.inerfaces;
 
-import com.example.demo2.datenbanken.klassen.LoginDaten;
-import com.example.demo2.datenbanken.klassen.NutzerBild;
+import datenbanken.klassen.NutzerBild;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
