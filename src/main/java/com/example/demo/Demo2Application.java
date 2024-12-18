@@ -24,6 +24,9 @@ public class Demo2Application {
 
         LoginDatenRepository login_datenRepository = applicationContext.getBean(LoginDatenRepository.class);
 
+        login_datenRepository.save(david);
+        login_datenRepository.save(manuel);
+
         System.out.println(login_datenRepository.findById("Beispiele@rp.de").get());
 	}
 
