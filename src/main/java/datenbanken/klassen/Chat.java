@@ -1,0 +1,23 @@
+package datenbanken.klassen;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "Chat")
+public class Chat {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int chatID;
+
+    public Chat() {}
+
+    public int getChatID() {
+        return chatID;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%d", chatID);
+    }
+}
