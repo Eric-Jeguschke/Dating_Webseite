@@ -1,5 +1,7 @@
 package com.example.demo.ChatNachricht;
 
+//Autor: Philip Neugebauer
+
 import com.example.demo.Chat.Chat;
 import jakarta.persistence.*;
 

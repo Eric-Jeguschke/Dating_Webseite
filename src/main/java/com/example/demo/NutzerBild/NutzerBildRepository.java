@@ -1,5 +1,7 @@
 package com.example.demo.NutzerBild;
 
+//Autor: Philip Neugebauer
+
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

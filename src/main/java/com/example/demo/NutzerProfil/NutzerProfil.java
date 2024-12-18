@@ -1,5 +1,7 @@
 package com.example.demo.NutzerProfil;
 
+//Autor: Philip Neugebauer
+
 import com.example.demo.LogIn.LoginDaten;
 import jakarta.persistence.*;
 

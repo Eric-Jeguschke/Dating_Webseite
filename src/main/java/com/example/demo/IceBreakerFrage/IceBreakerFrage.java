@@ -1,5 +1,7 @@
 package com.example.demo.IceBreakerFrage;
 
+//Autor: Philip Neugebauer
+
 import com.example.demo.ChatNachricht.ChatNachricht;
 import jakarta.persistence.*;
 

@@ -1,5 +1,7 @@
 package com.example.demo.NutzerFilter;
 
+//Autor: Philip Neugebauer
+
 import com.example.demo.NutzerProfil.NutzerProfil;
 import jakarta.persistence.*;
 

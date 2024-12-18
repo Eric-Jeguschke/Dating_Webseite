@@ -1,5 +1,7 @@
 package com.example.demo.LogIn;
 
+//Autor: Philip Neugebauer
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;

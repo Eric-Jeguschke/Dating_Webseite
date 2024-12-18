@@ -1,5 +1,7 @@
 package com.example.demo.Chat;
 
+//Autor: Philip Neugebauer
+
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

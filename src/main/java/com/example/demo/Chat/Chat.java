@@ -1,5 +1,7 @@
 package com.example.demo.Chat;
 
+//Autor: Philip Neugebauer
+
 import jakarta.persistence.*;
 
 @Entity
