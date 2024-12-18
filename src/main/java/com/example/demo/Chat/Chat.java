@@ -5,7 +5,7 @@ package com.example.demo.Chat;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "com.example.demo.Chat")
+@Table(name = "chat")
 public class Chat {
 
     @Id
