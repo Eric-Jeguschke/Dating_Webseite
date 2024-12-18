@@ -2,7 +2,7 @@ package com.example.demo.NutzerProfil;
 
 //Autor: Philip Neugebauer
 
-import com.example.demo.LogIn.LoginDaten;
+import com.example.demo.LogIn.Login;
 import jakarta.persistence.*;
 
 @Entity
@@ -21,7 +21,7 @@ public class NutzerProfil {
 
     @OneToOne
     @JoinColumn(name = "eMail_fk")
-    private LoginDaten eMail;
+    private Login eMail;
 
     public NutzerProfil() {}
 
@@ -65,11 +65,11 @@ public class NutzerProfil {
         this.wohnort = wohnort;
     }
 
-    public LoginDaten geteMail() {
+    public Login geteMail() {
         return eMail;
     }
 
-    public void seteMail(LoginDaten eMail) {
+    public void seteMail(Login eMail) {
         this.eMail = eMail;
     }
 
@@ -84,7 +84,7 @@ public class NutzerProfil {
                 "eMail: %s \n ", nutzerID, vorname, name, alterNutzer, geschlecht, wohnort, eMail);
     }
 
-    public static NutzerProfil nutzerProfil(String vorname, String name, int alter, String geschlecht, String wohnort, LoginDaten eMail) {
+    public static NutzerProfil nutzerProfil(String vorname, String name, int alter, String geschlecht, String wohnort, Login eMail) {
         NutzerProfil nutzerProfil = new NutzerProfil();
         nutzerProfil.setVorname(vorname);
         nutzerProfil.setName(name);

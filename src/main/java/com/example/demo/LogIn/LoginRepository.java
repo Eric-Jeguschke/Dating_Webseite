@@ -6,6 +6,6 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface LoginDatenRepository extends CrudRepository<LoginDaten, String> {
+public interface LoginRepository extends CrudRepository<Login, String> {
     //Optional<LoginDaten> findByEMail(String eMail);
 }

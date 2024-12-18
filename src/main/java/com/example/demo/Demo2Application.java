@@ -1,7 +1,7 @@
 package com.example.demo;
 
-import com.example.demo.LogIn.LoginDaten;
-import com.example.demo.LogIn.LoginDatenRepository;
+import com.example.demo.LogIn.Login;
+import com.example.demo.LogIn.LoginRepository;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -12,17 +12,17 @@ public class Demo2Application {
 	public static void main(String[] args) {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(Demo2Application.class, args);
 
-        LoginDaten david = new LoginDaten();
+        Login david = new Login();
         david.seteMail("Beispiele@rp.de");
         david.setPasswort("123");
 
-        LoginDaten manuel = new LoginDaten();
+        Login manuel = new Login();
         manuel.seteMail("Mustermann@gmail.com");
         manuel.setPasswort("1234");
 
 
 
-        LoginDatenRepository login_datenRepository = applicationContext.getBean(LoginDatenRepository.class);
+        LoginRepository login_datenRepository = applicationContext.getBean(LoginRepository.class);
 
         login_datenRepository.save(david);
         login_datenRepository.save(manuel);

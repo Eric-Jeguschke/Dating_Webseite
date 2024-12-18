@@ -8,14 +8,14 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "Login_Daten")
-public class LoginDaten {
+public class Login {
 
     @Id
     private String eMail;
 
     private String passwort;
 
-    public LoginDaten() {}
+    public Login() {}
 
     public String geteMail() {
         return eMail;
@@ -39,8 +39,8 @@ public class LoginDaten {
                 "Passwort: %s", eMail, passwort);
     }
 
-    public static LoginDaten loginDaten(String eMail, String passwort) {
-        LoginDaten loginDaten = new LoginDaten();
+    public static Login loginDaten(String eMail, String passwort) {
+        Login loginDaten = new Login();
         loginDaten.seteMail(eMail);
         loginDaten.setPasswort(passwort);
         return loginDaten;
