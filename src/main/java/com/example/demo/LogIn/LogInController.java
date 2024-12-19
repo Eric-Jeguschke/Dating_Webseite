@@ -1,13 +1,14 @@
 package com.example.demo.LogIn;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class LogInController {
 
-    @GetMapping("/login")
-    public String getLogIn() {
+    @GetMapping("/")
+    public String getLogIn(Model model) {
         return "LogIn";
     }
 }
