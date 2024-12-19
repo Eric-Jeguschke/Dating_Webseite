@@ -7,10 +7,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
 @SpringBootApplication
-public class Demo2Application {
-
+public class main {
 	public static void main(String[] args) {
-        ConfigurableApplicationContext applicationContext = SpringApplication.run(Demo2Application.class, args);
+        ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
 
         Login david = Login.loginDaten("Beispiele@rp.de", "123");
 
@@ -23,5 +22,4 @@ public class Demo2Application {
 
         System.out.println(login_datenRepository.findById("Beispiele@rp.de").get());
 	}
-
 }
