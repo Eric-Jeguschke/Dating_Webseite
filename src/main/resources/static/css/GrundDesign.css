@@ -9,7 +9,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-image: url("images/Hintergrund.jpeg");
+    background-image: url("../images/Hintergrund.jpeg");
     background-size: cover;
     overflow: hidden;
 }
