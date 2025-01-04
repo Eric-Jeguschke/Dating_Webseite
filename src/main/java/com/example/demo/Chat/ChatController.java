@@ -1,13 +1,25 @@
 package com.example.demo.Chat;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+
+// von Paul Kretzschmar
 
 @Controller
 public class ChatController {
 
+    private final ChatService service;
+
+    public ChatController(ChatService chatService) {
+        this.service = chatService;
+    }
+
     @GetMapping("/chat")
-    public String getChat() {
+    public String getChat(Model model) {
+        model.addAttribute("chatpartner", service.getPartner());
+        model.addAttribute("nachrichten", service.getNachrichten());
+        model.addAttribute("IceBreakerFragen", service.getFragen());
         return "Chat";
     }
 }
