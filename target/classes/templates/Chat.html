@@ -4,37 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <title>com.example.demo.Chat</title>
-    <link rel="stylesheet" href="../static/css/GrundDesign.css">
-    <link rel="stylesheet" href="../static/css/Chat.css">
-    <script src="../static/javascript/Chat.js" defer></script>
+    <link rel="stylesheet" href="../static/css/GrundDesign.css" th:href="@{/css/GrundDesign.css}">
+    <link rel="stylesheet" href="../static/css/Chat.css" th:href="@{/css/Chat.css}">
+    <script src="../static/javascript/Chat.js" defer th:src="@{/javascript/Chat.js}"></script>
 </head>
 <body>
 <header>
     <span>IceBreaker</span>
-    <a href = "Profil.html">
-        <img id="Profil" src="../static/images/Profil.png" alt="Profil">
+    <a href = "Profil.html" th:href="@{/Profil}">
+        <img id="Profil" src="../static/images/Profil.png" alt="Profil" th:src="@{/images/Profil.png}">
     </a>
 </header>
 <div id="GrundDesign">
     <span></span>
     <div id="Content">
         <div id="Chat-kopfzeile">
-            <a href = "Home.html">
+            <a href = "Home.html" th:href="@{/Home}">
                 <button>Zurück</button>
             </a>
             <div id="Partnerprofil">
-                <img id="blurredProfil" src="../static/images/Profil.png" alt="Profil">
-                <p id="Name">Name, Alter...</p>
+                <img id="blurredProfil" th:src="${partnerbild != null ? partnerbild : '/images/Profil.png'}" alt="Profil">
+                <p id="Name" th:text="${chatpartner.name} + ', ' + ${chatpartner.alterNutzer}">Name, Alter...</p>
             </div>
-            <a href = "Home.html">
+            <a href = "Home.html" th:href="@{/Home}">
                 <button>Match auflösen</button>
             </a>
         </div>
-        <div id="Nachrichten"></div>
+        <div id="Nachrichten">
+            <div th:each="nachricht : ${nachrichten}">
+                <p th:text="${nachricht}">Nachrichtentext</p>
+            </div>
+        </div>
         <div id="Chat-fußzeile">
             <button>IceBreaker</button>
             <label for="Textfeld"></label>
-            <input type="text" id="Textfeld" placeholder="Text eingeben...">
+            <input id="Textfeld" placeholder="Text eingeben..." th:placeholder="Text eingeben..." type="text">
             <button>Senden</button>
         </div>
     </div>
