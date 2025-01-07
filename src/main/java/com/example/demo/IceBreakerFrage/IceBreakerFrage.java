@@ -16,10 +16,17 @@ public class IceBreakerFrage {
     private String frage;
     private String antwort;
 
-    @ManyToOne
-    private ChatNachricht chatnachrichten;
+    //@ManyToOne
+    //private ChatNachricht chatnachrichten;
 
-    public IceBreakerFrage() {}
+    public IceBreakerFrage () {
+
+    }
+
+    public IceBreakerFrage(String frag, String antw) {
+        this.frage = frag;
+        this.antwort = antw;
+    }
 
     public String getFrage() {
         return frage;
@@ -37,27 +44,26 @@ public class IceBreakerFrage {
         this.antwort = antwort;
     }
 
-    public ChatNachricht getChatnachrichten() {
-        return chatnachrichten;
-    }
+  //  public ChatNachricht getChatnachrichten() {
+  //      return chatnachrichten;
+  //  }
 
-    public void setChatnachrichten(ChatNachricht chatnachrichten) {
-        this.chatnachrichten = chatnachrichten;
-    }
+  //  public void setChatnachrichten(ChatNachricht chatnachrichten) {
+  //      this.chatnachrichten = chatnachrichten;
+  //  }
 
     @Override
     public String toString() {
         return String.format("ID: %d \n" +
                 "Frage: %s \n" +
                 "Antwort: %s \n" +
-                "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort, chatnachrichten);
+                "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort);
     }
 
-    public static IceBreakerFrage iceBreakerFrage(String frage, String antwort, ChatNachricht chatnachrichten) {
+    public static IceBreakerFrage iceBreakerFrage(String frage, String antwort) {
         IceBreakerFrage iceBreakerFrage = new IceBreakerFrage();
         iceBreakerFrage.setFrage(frage);
         iceBreakerFrage.setAntwort(antwort);
-        iceBreakerFrage.setChatnachrichten(chatnachrichten);
         return iceBreakerFrage;
     }
 }
