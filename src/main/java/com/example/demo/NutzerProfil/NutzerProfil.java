@@ -88,6 +88,7 @@ public class NutzerProfil {
         NutzerProfil nutzerProfil = new NutzerProfil();
         nutzerProfil.setVorname(vorname);
         nutzerProfil.setName(name);
+        nutzerProfil.setAlterNutzer(alter);
         nutzerProfil.setGeschlecht(geschlecht);
         nutzerProfil.setWohnort(wohnort);
         nutzerProfil.seteMail(eMail);

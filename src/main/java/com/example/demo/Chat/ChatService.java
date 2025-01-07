@@ -1,6 +1,7 @@
 package com.example.demo.Chat;
 
 import com.example.demo.ChatNachricht.ChatNachricht;
+import com.example.demo.LogIn.Login;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import org.springframework.stereotype.Service;
 
@@ -19,12 +20,11 @@ public class ChatService {
     }
 
     public NutzerProfil getPartner() {
-        return null;
+        return NutzerProfil.nutzerProfil("filip", "neugebauer", 20, "männlich", "lübeck", Login.loginDaten("dummy", "dummy"));
     }
 
     public List<ChatNachricht> getNachrichten() {
         List<ChatNachricht> nachrichten = new ArrayList<>();
-
         return nachrichten;
     }
 }
