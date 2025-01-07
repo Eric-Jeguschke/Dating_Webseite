@@ -11,7 +11,7 @@ import java.util.List;
 @Configuration
 public class IceBreakerFragePoolConfig {
 
-    @Bean
+            @Bean(name = "IceBreakerFrage")
     CommandLineRunner commandLineRunner(IceBreakerFragePoolRepository repository) {
         return args -> {
             IceBreakerFragePool erste = new IceBreakerFragePool("Der, der oder der Nutella?");

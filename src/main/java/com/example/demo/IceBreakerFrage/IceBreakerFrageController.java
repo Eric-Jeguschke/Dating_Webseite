@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping(path = "IceBreakerFrage")
+@RequestMapping("/icebreaker_frage")
 public class IceBreakerFrageController {
 
     IceBreakerFrageService service;
@@ -23,12 +23,12 @@ public class IceBreakerFrageController {
     }
 
 
-    @GetMapping("/icebreaker_frage")
+    @GetMapping("/new")
     public String createNewIceBreaker() {
         return service.getNewIceBreakerFrage();
     }
 
-    @PostMapping
+    @PostMapping("/get")
     public void getAllIceBreakers(@RequestBody int id) {
         service.getAnswers(id);
     }

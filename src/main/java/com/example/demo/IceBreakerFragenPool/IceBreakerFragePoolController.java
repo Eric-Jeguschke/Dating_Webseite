@@ -7,7 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping(path = "IceBreakerFragenPoll")
+@RequestMapping("/icebreaker_fragePool")
 public class IceBreakerFragePoolController {
 
     private final IceBreakerFragePoolService service;
@@ -17,17 +17,17 @@ public class IceBreakerFragePoolController {
         this.service = service;
     }
 
-    @PostMapping
+    @PostMapping("/add")
     public void addNewIceBreakereFrage(@RequestBody IceBreakerFragePool frage) {
         service.addNewIceBreakereFrage(frage);
     }
 
-    @GetMapping
+    @GetMapping("/get")
     public String getIceBreakerFrage() {
         return service.getIceBreakerFrageFromPool();
     }
 
-    @DeleteMapping(path = "{iceBreakerFragePollID}")
+    @DeleteMapping(path = "/{iceBreakerFragePoolID}")
     public void deleteIceBreakerFrage(@PathVariable int id) {
         service.deleteIceBreakerFrage(id);
     }
