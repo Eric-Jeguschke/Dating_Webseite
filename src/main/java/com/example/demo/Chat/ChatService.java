@@ -1,12 +1,14 @@
 package com.example.demo.Chat;
 
 import com.example.demo.ChatNachricht.ChatNachricht;
-import com.example.demo.IceBreakerFrage.IceBreakerFrage;
+import com.example.demo.LogIn.Login;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+
+// von Paul Kretzschmar
 
 @Service
 public class ChatService {
@@ -18,14 +20,11 @@ public class ChatService {
     }
 
     public NutzerProfil getPartner() {
-        return null;
+        return NutzerProfil.nutzerProfil("filip", "neugebauer", 20, "männlich", "lübeck", Login.loginDaten("dummy", "dummy"));
     }
 
     public List<ChatNachricht> getNachrichten() {
-        return new ArrayList<>();
-    }
-
-    public List<IceBreakerFrage> getFragen() {
-        return new ArrayList<>();
+        List<ChatNachricht> nachrichten = new ArrayList<>();
+        return nachrichten;
     }
 }
