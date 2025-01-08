@@ -35,8 +35,30 @@
 }
 
 #Nachrichten {
+    display: flex;
+    flex-direction: column;
     padding: 5px;
-    height: auto;
+}
+
+.nachricht-left {
+    align-self: flex-start;
+    background-color: rebeccapurple;
+    color: white;
+    max-width: 60%;
+}
+
+.nachricht-right {
+    align-self: flex-end;
+    background-color: purple;
+    color: white;
+    max-width: 60%;
+}
+
+.nachricht-center {
+    align-self: center;
+    background-color: mediumpurple;
+    color: white;
+    max-width: 90%;
 }
 
 #Chat-fußzeile {
