@@ -1,11 +1,10 @@
 package com.example.demo.ChatNachricht;
 
-//Autor: Philip Neugebauer
-
-import com.example.demo.Chat.Chat;
+import com.example.demo.Nachricht.Nachricht;
 import jakarta.persistence.*;
 
-import java.sql.Date;
+import java.util.Date;
+
 
 @Entity
 @Table(name = "ChatNachrichten")
@@ -13,70 +12,43 @@ public class ChatNachricht {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int nachrichtID;
+    private int chatNachrichtID;
 
-    private Date zeitstempel;
-    private String nachricht;
-    private int sender;
+    private String text;
 
-    @ManyToOne
-    @JoinColumn(name = "chatID_fk")
-    private Chat chat;
+    @OneToOne
+    private Nachricht nachricht;
 
     public ChatNachricht() {}
 
-    public ChatNachricht(Date zeitstempel, String nachricht, int sender, Chat chat) {
-
+    public void setText(String text) {
+        this.text = text;
     }
 
-    public Date getZeitstempel() {
-        return zeitstempel;
+    public String getText() {
+        return text;
     }
 
-    public void setZeitstempel(Date zeitstempel) {
-        this.zeitstempel = zeitstempel;
-    }
-
-    public String getNachricht() {
+    public Nachricht getNachricht() {
         return nachricht;
     }
 
-    public void setNachricht(String nachricht) {
+    public void setNachricht(Nachricht nachricht) {
         this.nachricht = nachricht;
     }
 
-    public int getSender() {
-        return sender;
-    }
-
-    public void setSender(int sender) {
-        this.sender = sender;
-    }
-
-    public Chat getChat() {
-        return chat;
-    }
-
-    public void setChat(Chat chat) {
-        this.chat = chat;
-    }
 
     @Override
     public String toString() {
-        return String.format("ID: %d \n" +
-                "Zeitstempel: %s \n" +
-                "Nachricht: %s \n" +
-                "Sender: %s \n" +
-                "com.example.demo.Chat: %s", nachrichtID, zeitstempel, nachricht, sender, chat);
+        return String.format("ID: %s \n" +
+                "Text: %s \n" +
+                "Nachricht: %s \n", chatNachrichtID, text, nachricht);
     }
 
-    public static ChatNachricht chatnachrichten(Date zeitstempel, String nachricht, int sender, Chat chat) {
-        ChatNachricht chatnachrichten = new ChatNachricht();
-        chatnachrichten.setZeitstempel(zeitstempel);
-        chatnachrichten.setNachricht(nachricht);
-        chatnachrichten.setSender(sender);
-        chatnachrichten.setChat(chat);
-        return chatnachrichten;
+    public ChatNachricht chatNachricht(String text, Nachricht nachricht) {
+        ChatNachricht chatNachricht = new ChatNachricht();
+        chatNachricht.setNachricht(nachricht);
+        chatNachricht.setText(text);
+        return chatNachricht;
     }
-
 }

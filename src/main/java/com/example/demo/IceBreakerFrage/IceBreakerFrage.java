@@ -2,7 +2,7 @@ package com.example.demo.IceBreakerFrage;
 
 //Autor: Philip Neugebauer
 
-import com.example.demo.ChatNachricht.ChatNachricht;
+import com.example.demo.Nachricht.Nachricht;
 import jakarta.persistence.*;
 
 @Entity
@@ -15,9 +15,10 @@ public class IceBreakerFrage {
 
     private String frage;
     private String antwort;
+    private String antwort2;
 
-    //@ManyToOne
-    //private ChatNachricht chatnachrichten;
+    @OneToOne
+    private Nachricht chatnachrichten;
 
     public IceBreakerFrage () {
 
@@ -26,6 +27,14 @@ public class IceBreakerFrage {
     public IceBreakerFrage(String frag, String antw) {
         this.frage = frag;
         this.antwort = antw;
+    }
+
+    public String getAntwort2() {
+        return antwort2;
+    }
+
+    public void setAntwort2(String antwort2) {
+        this.antwort2 = antwort2;
     }
 
     public String getFrage() {
@@ -44,20 +53,21 @@ public class IceBreakerFrage {
         this.antwort = antwort;
     }
 
-  //  public ChatNachricht getChatnachrichten() {
-  //      return chatnachrichten;
-  //  }
+    public Nachricht getChatnachrichten() {
+        return chatnachrichten;
+    }
 
-  //  public void setChatnachrichten(ChatNachricht chatnachrichten) {
-  //      this.chatnachrichten = chatnachrichten;
-  //  }
+    public void setChatnachrichten(Nachricht chatnachrichten) {
+        this.chatnachrichten = chatnachrichten;
+    }
 
     @Override
     public String toString() {
         return String.format("ID: %d \n" +
                 "Frage: %s \n" +
                 "Antwort: %s \n" +
-                "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort);
+                "Antwort2: %s \n" +
+                "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort, antwort2, chatnachrichten);
     }
 
     public static IceBreakerFrage iceBreakerFrage(String frage, String antwort) {
