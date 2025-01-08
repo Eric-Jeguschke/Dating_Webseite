@@ -18,7 +18,7 @@ public class Nachricht {
 
     private Date datum;
     private Time zeitstempel;
-    private String sender;
+    private int senderID;
 
     @ManyToOne
     @JoinColumn(name = "chatID_fk")
@@ -42,12 +42,12 @@ public class Nachricht {
         this.zeitstempel = zeitstempel;
     }
 
-    public String getSender() {
-        return sender;
+    public int getSender() {
+        return senderID;
     }
 
-    public void setSender(String sender) {
-        this.sender = sender;
+    public void setSender(int sender) {
+        this.senderID = sender;
     }
 
     public Chat getChat() {
@@ -64,10 +64,10 @@ public class Nachricht {
                 "Zeitstempel: %s \n" +
                 "Datum: %s \n" +
                 "Sender: %s \n" +
-                "com.example.demo.Chat: %s", nachrichtID, zeitstempel, datum, sender, chat);
+                "com.example.demo.Chat: %s", nachrichtID, zeitstempel, datum, senderID, chat);
     }
 
-    public static Nachricht chatnachrichten(Time zeitstempel, Date datum, String sender, Chat chat) {
+    public static Nachricht chatnachrichten(Time zeitstempel, Date datum, int sender, Chat chat) {
         Nachricht chatnachrichten = new Nachricht();
         chatnachrichten.setZeitstempel(zeitstempel);
         chatnachrichten.setDatum(datum);
