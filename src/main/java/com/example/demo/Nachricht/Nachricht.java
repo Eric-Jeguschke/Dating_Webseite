@@ -3,6 +3,8 @@ package com.example.demo.Nachricht;
 //Autor: Philip Neugebauer
 
 import com.example.demo.Chat.Chat;
+import com.example.demo.ChatNachricht.ChatNachricht;
+import com.example.demo.IceBreakerFrage.IceBreakerFrage;
 import jakarta.persistence.*;
 
 import java.sql.Date;
@@ -23,6 +25,12 @@ public class Nachricht {
     @ManyToOne
     @JoinColumn(name = "chatID_fk")
     private Chat chat;
+
+    @OneToOne
+    private ChatNachricht chatnachricht;
+
+    @OneToOne
+    private IceBreakerFrage icebreaker;
 
     public Nachricht() {}
 
