@@ -2,11 +2,11 @@ package com.example.demo.IceBreakerFrage;
 
 //Autor: Philip Neugebauer
 
-import com.example.demo.Nachricht.Nachricht;
+import com.example.demo.ChatNachricht.ChatNachricht;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "IceBreakerFrage")
+@Table(name = "icebreaker_frage")
 public class IceBreakerFrage {
 
     @Id
@@ -15,19 +15,17 @@ public class IceBreakerFrage {
 
     private String frage;
     private String antwort;
-    private String antwort2;
 
-    @OneToOne
-    private Nachricht chatnachrichten;
+    //@ManyToOne
+    //private ChatNachricht chatnachrichten;
 
-    public IceBreakerFrage() {}
+    public IceBreakerFrage () {
 
-    public String getAntwort2() {
-        return antwort2;
     }
 
-    public void setAntwort2(String antwort2) {
-        this.antwort2 = antwort2;
+    public IceBreakerFrage(String frag, String antw) {
+        this.frage = frag;
+        this.antwort = antw;
     }
 
     public String getFrage() {
@@ -46,29 +44,26 @@ public class IceBreakerFrage {
         this.antwort = antwort;
     }
 
-    public Nachricht getChatnachrichten() {
-        return chatnachrichten;
-    }
+  //  public ChatNachricht getChatnachrichten() {
+  //      return chatnachrichten;
+  //  }
 
-    public void setChatnachrichten(Nachricht chatnachrichten) {
-        this.chatnachrichten = chatnachrichten;
-    }
+  //  public void setChatnachrichten(ChatNachricht chatnachrichten) {
+  //      this.chatnachrichten = chatnachrichten;
+  //  }
 
     @Override
     public String toString() {
         return String.format("ID: %d \n" +
                 "Frage: %s \n" +
                 "Antwort: %s \n" +
-                "Antwort2: %s \n" +
-                "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort, antwort2, chatnachrichten);
+                "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort);
     }
 
-    public static IceBreakerFrage iceBreakerFrage(String frage, String antwort, String antwort2, Nachricht chatnachrichten) {
+    public static IceBreakerFrage iceBreakerFrage(String frage, String antwort) {
         IceBreakerFrage iceBreakerFrage = new IceBreakerFrage();
         iceBreakerFrage.setFrage(frage);
         iceBreakerFrage.setAntwort(antwort);
-        iceBreakerFrage.setAntwort2(antwort2);
-        iceBreakerFrage.setChatnachrichten(chatnachrichten);
         return iceBreakerFrage;
     }
 }

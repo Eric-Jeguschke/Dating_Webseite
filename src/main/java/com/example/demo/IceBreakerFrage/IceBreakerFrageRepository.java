@@ -1,10 +1,10 @@
 package com.example.demo.IceBreakerFrage;
 
-//Autor: Philip Neugebauer
+//Autor: Eric Jeguschke
 
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface IcebreakerFrageRepository extends CrudRepository<IceBreakerFrage, String> {
+public interface IceBreakerFrageRepository extends CrudRepository<IceBreakerFrage, String> {
 }
