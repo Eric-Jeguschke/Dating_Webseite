@@ -66,6 +66,22 @@ public class Nachricht {
         this.chat = chat;
     }
 
+    public IceBreakerFrage getIcebreaker() {
+        return icebreaker;
+    }
+
+    public ChatNachricht getChatnachricht() {
+        return chatnachricht;
+    }
+
+    public void setChatnachricht(ChatNachricht chatnachricht) {
+        this.chatnachricht = chatnachricht;
+    }
+
+    public void setIcebreaker(IceBreakerFrage icebreaker) {
+        this.icebreaker = icebreaker;
+    }
+
     @Override
     public String toString() {
         return String.format("ID: %d \n" +
