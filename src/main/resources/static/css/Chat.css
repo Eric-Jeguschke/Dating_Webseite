@@ -37,28 +37,42 @@
 #Nachrichten {
     display: flex;
     flex-direction: column;
-    padding: 5px;
+    justify-content: flex-end;
+    overflow-y: auto;
+    padding: 10px;
+    gap: 5px;
 }
 
 .nachricht-left {
     align-self: flex-start;
-    background-color: rebeccapurple;
+    background-color: rgba(0, 0, 0, 0.5);
+    font-family: Avenir, Futura, sans-serif;
     color: white;
+    padding: 5px;
+    border-radius: 5px;
     max-width: 60%;
 }
 
 .nachricht-right {
     align-self: flex-end;
-    background-color: purple;
+    background-color: rgba(0, 0, 0, 0.5);
+    font-family: Avenir, Futura, sans-serif;
     color: white;
+    padding: 5px;
+    border-radius: 5px;
     max-width: 60%;
 }
 
 .nachricht-center {
     align-self: center;
-    background-color: mediumpurple;
-    color: white;
-    max-width: 90%;
+    background-color: white;
+    font-family: Avenir, Futura, sans-serif;
+    color: black;
+    padding: 5px;
+    border-radius: 5px;
+    width: 80%;
+    max-width: 80%;
+    text-align: center;
 }
 
 #Chat-fußzeile {
