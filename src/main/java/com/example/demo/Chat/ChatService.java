@@ -34,14 +34,14 @@ public class ChatService {
         Nachricht nachricht1 = Nachricht.chatnachrichten(
                 Time.valueOf("10:15:00"),
                 Date.valueOf("2025-01-08"),
-                "Filip",
+                1,
                 null // Chat-Objekt kann hier null sein, wenn nicht benötigt
         );
 
         Nachricht nachricht2 = Nachricht.chatnachrichten(
                 Time.valueOf("10:20:00"),
                 Date.valueOf("2025-01-08"),
-                "Paul",
+                2,
                 null
         );
 
