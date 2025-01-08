@@ -2,7 +2,7 @@ package com.example.demo.IceBreakerFrage;
 
 //Autor: Philip Neugebauer
 
-import com.example.demo.ChatNachricht.ChatNachricht;
+import com.example.demo.Nachricht.Nachricht;
 import jakarta.persistence.*;
 
 @Entity
@@ -15,11 +15,20 @@ public class IceBreakerFrage {
 
     private String frage;
     private String antwort;
+    private String antwort2;
 
-    @ManyToOne
-    private ChatNachricht chatnachrichten;
+    @OneToOne
+    private Nachricht chatnachrichten;
 
     public IceBreakerFrage() {}
+
+    public String getAntwort2() {
+        return antwort2;
+    }
+
+    public void setAntwort2(String antwort2) {
+        this.antwort2 = antwort2;
+    }
 
     public String getFrage() {
         return frage;
@@ -37,11 +46,11 @@ public class IceBreakerFrage {
         this.antwort = antwort;
     }
 
-    public ChatNachricht getChatnachrichten() {
+    public Nachricht getChatnachrichten() {
         return chatnachrichten;
     }
 
-    public void setChatnachrichten(ChatNachricht chatnachrichten) {
+    public void setChatnachrichten(Nachricht chatnachrichten) {
         this.chatnachrichten = chatnachrichten;
     }
 
@@ -50,13 +59,15 @@ public class IceBreakerFrage {
         return String.format("ID: %d \n" +
                 "Frage: %s \n" +
                 "Antwort: %s \n" +
-                "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort, chatnachrichten);
+                "Antwort2: %s \n" +
+                "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort, antwort2, chatnachrichten);
     }
 
-    public static IceBreakerFrage iceBreakerFrage(String frage, String antwort, ChatNachricht chatnachrichten) {
+    public static IceBreakerFrage iceBreakerFrage(String frage, String antwort, String antwort2, Nachricht chatnachrichten) {
         IceBreakerFrage iceBreakerFrage = new IceBreakerFrage();
         iceBreakerFrage.setFrage(frage);
         iceBreakerFrage.setAntwort(antwort);
+        iceBreakerFrage.setAntwort2(antwort2);
         iceBreakerFrage.setChatnachrichten(chatnachrichten);
         return iceBreakerFrage;
     }
