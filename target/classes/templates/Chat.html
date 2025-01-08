@@ -31,7 +31,8 @@
             </a>
         </div>
         <div id="Nachrichten">
-            <div th:each="nachricht : ${nachrichten}">
+            <div th:each="nachricht : ${nachrichten}"
+                th:classappend="${nachricht.sender} == '1' ? 'nachricht-right' : (${nachricht.sender} == '2' ? 'nachricht-left' : 'nachricht-center')">
                 <p th:text="${nachricht}">Nachrichtentext</p>
             </div>
         </div>
