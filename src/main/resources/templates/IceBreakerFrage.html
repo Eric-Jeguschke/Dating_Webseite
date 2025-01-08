@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <title>IceBreaker_Frage</title>
-    <link rel="stylesheet" href="../static/css/GrundDesign.css">
-    <link rel="stylesheet" href="../static/css/IceBreakerFrage.css">
-    <script src="../static/javascript/IceBreakerFrage.js" defer></script>
+    <link rel="stylesheet" href="../static/css/GrundDesign.css" th:href="@{/css/GrundDesign.css}">
+    <link rel="stylesheet" href="../static/css/IceBreakerFrage.css" th:href="@{/css/IceBreakerFrage.css}">
+    <script src="../static/javascript/IceBreakerFrage.js" defer th:src="@{/javascript/IceBreakerFrage.js}"></script>
 </head>
 <header>
     <span>IceBreaker</span>
-    <a href = "Profil.html">
-        <img id="Profil" src="../static/images/Profil.png" alt="Profil">
+    <a href = "Profil.html" th:href="@{/Profil}">
+        <img id="Profil" src="../static/images/Profil.png" alt="Profil" th:src="@{/images/Profil.png}">
     </a>
 </header>
 <body>
@@ -19,21 +19,21 @@
     <span></span>
     <div id="Content">
         <div id="popupMatchFound" class="hiddenpopup">
-            <h1>com.example.demo.Match gefunden</h1>
+            <h1>Match gefunden</h1>
             <a href="#popUpIceBreaker-Frage">
                 <button class="button">Weiter</button>
             </a>
         </div>
 
         <div id="popUpIceBreaker-Frage" class="hiddenpopup">
-            <h1>Welchen Artikel benutzt du für Nutella?</h1>
+            <h1 th:text="${iceBreakerFrage}">Default Frage, falls keine vorhanden</h1>
             <select id="IceBreaker-Frage">
                 <option disabled selected>Bitte auswählen...</option>
                 <option value="Das">Das</option>
                 <option value="Der">Der</option>
                 <option value="Der">Der</option>
             </select>
-            <a href="Chat.html">
+            <a href="Chat.html" th:href="@{/Chat}">
                 <button class="button">Bestätigen</button>
             </a>
         </div>
