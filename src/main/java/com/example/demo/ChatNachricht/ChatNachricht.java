@@ -45,6 +45,10 @@ public class ChatNachricht {
                 "Nachricht: %s \n", chatNachrichtID, text, nachricht);
     }
 
+    public String showInChat() {
+        return String.format("%s", text);
+    }
+
     public ChatNachricht chatNachricht(String text, Nachricht nachricht) {
         ChatNachricht chatNachricht = new ChatNachricht();
         chatNachricht.setNachricht(nachricht);

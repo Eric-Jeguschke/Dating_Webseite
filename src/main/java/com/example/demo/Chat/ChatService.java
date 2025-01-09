@@ -1,10 +1,14 @@
 package com.example.demo.Chat;
 
 import com.example.demo.ChatNachricht.ChatNachricht;
+import com.example.demo.IceBreakerFrage.IceBreakerFrage;
 import com.example.demo.LogIn.Login;
+import com.example.demo.Nachricht.Nachricht;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import org.springframework.stereotype.Service;
 
+import java.sql.Date;
+import java.sql.Time;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,8 +27,34 @@ public class ChatService {
         return NutzerProfil.nutzerProfil("filip", "neugebauer", 20, "männlich", "lübeck", Login.loginDaten("dummy", "dummy"));
     }
 
-    public List<ChatNachricht> getNachrichten() {
-        List<ChatNachricht> nachrichten = new ArrayList<>();
+    public List<Nachricht> getNachrichten() {
+        List<Nachricht> nachrichten = new ArrayList<>();
+
+        // nur zu testzwecken
+        ChatNachricht chatNachricht1 = new ChatNachricht();
+        chatNachricht1.setText("hey philip, hast du dich beim namen vertippt?");
+        ChatNachricht chatNachricht2 = new ChatNachricht();
+        chatNachricht2.setText("ne, ich möchte mich jetzt mit f schreiben?");
+        IceBreakerFrage iceBreaker = IceBreakerFrage.iceBreakerFrage(
+                "hier könnte erics frage stehen",
+                "eric ist aber alkoholiker"
+        );
+        iceBreaker.setAntwort2("er selbst verneint es aber");
+
+        Nachricht nachricht0 = Nachricht.chatnachrichten(
+                Time.valueOf("10:10:00"), Date.valueOf("2025-01-08"),
+                0, null, null, iceBreaker);
+        Nachricht nachricht1 = Nachricht.chatnachrichten(
+                Time.valueOf("10:15:00"), Date.valueOf("2025-01-08"),
+                1, null, chatNachricht1, null);
+        Nachricht nachricht2 = Nachricht.chatnachrichten(
+                Time.valueOf("10:20:00"), Date.valueOf("2025-01-08"),
+                2, null, chatNachricht2, null);
+
+        nachrichten.add(nachricht0);
+        nachrichten.add(nachricht1);
+        nachrichten.add(nachricht2);
+
         return nachrichten;
     }
 }

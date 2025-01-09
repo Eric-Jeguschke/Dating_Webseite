@@ -3,6 +3,8 @@ package com.example.demo.Nachricht;
 //Autor: Philip Neugebauer
 
 import com.example.demo.Chat.Chat;
+import com.example.demo.ChatNachricht.ChatNachricht;
+import com.example.demo.IceBreakerFrage.IceBreakerFrage;
 import jakarta.persistence.*;
 
 import java.sql.Date;
@@ -18,11 +20,17 @@ public class Nachricht {
 
     private Date datum;
     private Time zeitstempel;
-    private String sender;
+    private int senderID;
 
     @ManyToOne
     @JoinColumn(name = "chatID_fk")
     private Chat chat;
+
+    @OneToOne
+    private ChatNachricht chatnachricht;
+
+    @OneToOne
+    private IceBreakerFrage icebreaker;
 
     public Nachricht() {}
 
@@ -42,12 +50,12 @@ public class Nachricht {
         this.zeitstempel = zeitstempel;
     }
 
-    public String getSender() {
-        return sender;
+    public int getSender() {
+        return senderID;
     }
 
-    public void setSender(String sender) {
-        this.sender = sender;
+    public void setSender(int sender) {
+        this.senderID = sender;
     }
 
     public Chat getChat() {
@@ -58,21 +66,48 @@ public class Nachricht {
         this.chat = chat;
     }
 
+    public IceBreakerFrage getIcebreaker() {
+        return icebreaker;
+    }
+
+    public ChatNachricht getChatnachricht() {
+        return chatnachricht;
+    }
+
+    public void setChatnachricht(ChatNachricht chatnachricht) {
+        this.chatnachricht = chatnachricht;
+    }
+
+    public void setIcebreaker(IceBreakerFrage icebreaker) {
+        this.icebreaker = icebreaker;
+    }
+
     @Override
     public String toString() {
         return String.format("ID: %d \n" +
                 "Zeitstempel: %s \n" +
                 "Datum: %s \n" +
                 "Sender: %s \n" +
-                "com.example.demo.Chat: %s", nachrichtID, zeitstempel, datum, sender, chat);
+                "com.example.demo.Chat: %s", nachrichtID, zeitstempel, datum, senderID, chat);
     }
 
-    public static Nachricht chatnachrichten(Time zeitstempel, Date datum, String sender, Chat chat) {
+    public String show() {
+        if (chatnachricht != null) {
+            return chatnachricht.showInChat();
+        } else if (icebreaker != null) {
+            return icebreaker.showInChat();
+        }
+        return "hier ist irgendwas falsch gelaufen";
+    }
+
+    public static Nachricht chatnachrichten(Time zeitstempel, Date datum, int sender, Chat chat, ChatNachricht chatnachricht, IceBreakerFrage icebreaker) {
         Nachricht chatnachrichten = new Nachricht();
         chatnachrichten.setZeitstempel(zeitstempel);
         chatnachrichten.setDatum(datum);
         chatnachrichten.setSender(sender);
         chatnachrichten.setChat(chat);
+        chatnachrichten.setChatnachricht(chatnachricht);
+        chatnachrichten.setIcebreaker(icebreaker);
         return chatnachrichten;
     }
 
