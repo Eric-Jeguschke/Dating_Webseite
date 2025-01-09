@@ -7,15 +7,18 @@
 <head>
 
     <title>com.example.demo.LogIn</title>
-    <link rel="stylesheet" href="../static/css/GrundDesign.css">
-    <link rel="stylesheet" href="../static/css/LoginAndRegister.css">
-    <script src="../static/javascript/LoginAndRegister.js" defer></script>
+    <link rel="stylesheet" href="../static/css/GrundDesign.css" th:href="@{/css/GrundDesign.css}">
+    <link rel="stylesheet" href="../static/css/LoginAndRegister.css" th:href="@{/css/LoginAndRegister.css}">
+    <script src="../static/javascript/LoginAndRegister.js" defer th:src="@{/javascript/LoginAndRegister.js}"></script>
 </head>
 
 
 <body>
 <header>
     <span>IceBreaker</span>
+    <a href = "Profil.html" th:href="@{/nutzer_profil}">
+        <img id="Profil" src="../static/images/Profil.png" alt="Profil" th:src="@{/images/Profil.png}">
+    </a>
 </header>
 
 <div id="GrundDesign">
@@ -34,11 +37,13 @@
 
                 <input type="password" class="form-control" id="password" placeholder="Gib dein Passwort ein">
             </div>
-            <a href = "Home.html">
-            <button type="button" class="btn">einloggen</button>
+            <a href = "Home.html" th:href="@{/home}">
+            <button type="button" class="btn">Einloggen</button>
             </a>
 
-            <a href = "Register.html">hier registrieren</a>
+            <a href = "Register.html" th:href="@{/}">
+                <br>Registrieren</br>
+            </a>
 
         </div>
     </div>

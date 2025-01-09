@@ -14,10 +14,11 @@ public class IceBreakerFragePoolConfig {
             @Bean(name = "IceBreakerFrage")
     CommandLineRunner commandLineRunner(IceBreakerFragePoolRepository repository) {
         return args -> {
-            IceBreakerFragePool erste = new IceBreakerFragePool("Der, der oder der Nutella?");
-            IceBreakerFragePool zweite = new IceBreakerFragePool("Der, die oder das Nutella?");
 
-            repository.saveAll(List.of(erste, zweite));
+            repository.saveAll(List.of(
+                    new IceBreakerFragePool("Der, der oder der Nutella?"),
+                    new IceBreakerFragePool("Der, die oder das Nutella?")
+            ));
         };
     }
 }

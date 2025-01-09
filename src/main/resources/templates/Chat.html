@@ -11,7 +11,7 @@
 <body>
 <header>
     <span>IceBreaker</span>
-    <a href = "Profil.html" th:href="@{/Profil}">
+    <a href = "Profil.html" th:href="@{/nutzer_profil}">
         <img id="Profil" src="../static/images/Profil.png" alt="Profil" th:src="@{/images/Profil.png}">
     </a>
 </header>
@@ -19,7 +19,7 @@
     <span></span>
     <div id="Content">
         <div id="Chat-kopfzeile">
-            <a href = "Home.html" th:href="@{/Home}">
+            <a href = "Home.html" th:href="@{/home}">
                 <button>Zurück</button>
             </a>
             <div id="Partnerprofil">
@@ -27,7 +27,7 @@
                 <p id="Name" th:text="${chatpartner.getVorname()} + ', ' + ${chatpartner.getAlterNutzer()} + ', ' +
                                                         ${chatpartner.getGeschlecht()}">Name, Alter, Geschlecht</p>
             </div>
-            <a href = "Home.html" th:href="@{/Home}">
+            <a href = "Home.html" th:href="@{/home}">
                 <button>Match auflösen</button>
             </a>
         </div>
@@ -39,7 +39,9 @@
             </div>
         </div>
         <div id="Chat-fußzeile">
+            <a href = "IcebreakerFrage.html" th:href="@{/iceBreakerFrage/new}">
             <button>IceBreaker</button>
+            </a>
             <label for="Textfeld"></label>
             <input id="Textfeld" placeholder="Text eingeben..." th:placeholder="'Text eingeben...'" type="text">
             <button>Senden</button>

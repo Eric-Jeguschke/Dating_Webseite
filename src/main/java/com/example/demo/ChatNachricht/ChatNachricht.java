@@ -7,7 +7,7 @@ import java.util.Date;
 
 
 @Entity
-@Table(name = "ChatNachrichten")
+@Table(name = "chatNachrichten")
 public class ChatNachricht {
 
     @Id
