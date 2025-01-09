@@ -33,7 +33,7 @@
         <div id="Nachrichten">
             <div th:each="nachricht : ${nachrichten}"
                 th:classappend="${nachricht.sender} == '1' ? 'nachricht-right' : (${nachricht.sender} == '2' ? 'nachricht-left' : 'nachricht-center')">
-                <p th:text="${nachricht}">Nachrichtentext</p>
+                <p th:text="${nachricht.show()}">Nachrichtentext</p>
             </div>
         </div>
         <div id="Chat-fußzeile">
