@@ -7,9 +7,9 @@
 <head>
 
     <title>com.example.demo.LogIn</title>
-    <link rel="stylesheet" href="../static/css/GrundDesign.css">
-    <link rel="stylesheet" href="../static/css/LoginAndRegister.css">
-    <script src="../static/javascript/LoginAndRegister.js" defer></script>
+    <link rel="stylesheet" href="../static/css/GrundDesign.css" th:href="@{/css/GrundDesign.css}">
+    <link rel="stylesheet" href="../static/css/LoginAndRegister.css" th:href="@{/css/LogIn.css}">
+    <script src="../static/javascript/LoginAndRegister.js" defer th:src="@{/javascript/LogIn.js}"></script>
 </head>
 
 
@@ -34,7 +34,7 @@
 
                 <input type="password" class="form-control" id="password" placeholder="Gib dein Passwort ein">
             </div>
-            <a href = "Home.html">
+            <a href = "Home.html" th:href="@{/home}">
             <button type="button" class="btn">einloggen</button>
             </a>
 

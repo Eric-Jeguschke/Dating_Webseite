@@ -6,7 +6,7 @@ import com.example.demo.Nachricht.Nachricht;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "icebreaker_frage")
+@Table(name = "iceBreakerFrage")
 public class IceBreakerFrage {
 
     @Id

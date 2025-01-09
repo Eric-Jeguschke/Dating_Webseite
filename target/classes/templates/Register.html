@@ -7,9 +7,9 @@
 <head>
 
     <title>Registrierung</title>
-    <link rel="stylesheet" href="../static/css/GrundDesign.css">
-    <link rel="stylesheet" href="../static/css/LoginAndRegister.css">
-    <script src="../static/javascript/LoginAndRegister.js" defer></script>
+    <link rel="stylesheet" href="../static/css/GrundDesign.css" th:href="@{/css/GrundDesign.css}">
+    <link rel="stylesheet" href="../static/css/LoginAndRegister.css" th:href="@{/css/Register.css}">
+    <script src="../static/javascript/LoginAndRegister.js" defer th:src="@{/javascript/Register.js}"></script>
 </head>
 
 
@@ -40,7 +40,7 @@
 
                 <input type="password" class="form-control" id="password_2" placeholder="Bestätige dein Passwort">
             </div>
-            <a href = "LogIn.html">
+            <a href = "LogIn.html" th:href="@{/logIn}">
                 <button type="button" class="btn">registrieren</button>
             </a>
         </div>

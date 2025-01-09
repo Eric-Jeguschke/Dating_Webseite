@@ -10,7 +10,7 @@
 </head>
 <header>
     <span>IceBreaker</span>
-    <a href = "Profil.html" th:href="@{/Profil}">
+    <a href = "Profil.html" th:href="@{/nutzer_profil}">
         <img id="Profil" src="../static/images/Profil.png" alt="Profil" th:src="@{/images/Profil.png}">
     </a>
 </header>
@@ -29,7 +29,7 @@
             <h1 th:text="${iceBreakerFrage}">Kein IceBreaker gefunden</h1>
             <input type="text" class="form-control" id="icebreakerAntwort"
                    placeholder="Gib deine Antwort ein">
-            <a href="Chat.html" th:href="@{/Chat}">
+            <a href="Chat.html" th:href="@{/chat}">
                 <button class="button">Bestätigen</button>
             </a>
         </div>

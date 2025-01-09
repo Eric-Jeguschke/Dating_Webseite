@@ -6,9 +6,9 @@
 
 <head>
     <title>Profil</title>
-    <link rel="stylesheet" href="../static/css/GrundDesign.css">
-    <link rel="stylesheet" href="../static/css/Profil.css">
-    <script src="../static/javascript/Profil.js" defer></script>
+    <link rel="stylesheet" href="../static/css/GrundDesign.css" th:href="@{/css/GrundDesign.css}">
+    <link rel="stylesheet" href="../static/css/Profil.css" th:href="@{/css/Profil.css}">
+    <script src="../static/javascript/Profil.js" defer th:src="@{/javascript/Profil.js}"></script>
 </head>
 
 <body>
@@ -21,7 +21,7 @@
     <span></span>
     <div id="Content">
         <div id="Kopfzeile">
-            <a href="Home.html">
+            <a href="Home.html" th:href="@{/home}">
                 <button> Zurück</button>
             </a>
         </div>

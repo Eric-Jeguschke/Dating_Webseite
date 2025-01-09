@@ -7,7 +7,7 @@ import com.example.demo.NutzerProfil.NutzerProfil;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "Matches")
+@Table(name = "matches")
 public class Match {
 
     @Id

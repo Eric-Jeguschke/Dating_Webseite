@@ -5,7 +5,7 @@ package com.example.demo.IceBreakerFragenPool;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "icebreaker_fragePool")
+@Table(name = "iceBreakerFragePool")
 public class IceBreakerFragePool {
 
     @Id

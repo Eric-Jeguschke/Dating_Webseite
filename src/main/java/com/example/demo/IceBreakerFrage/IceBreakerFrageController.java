@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping("/icebreaker_frage")
+@RequestMapping("/iceBreakerFrage")
 public class IceBreakerFrageController {
 
     IceBreakerFrageService service;

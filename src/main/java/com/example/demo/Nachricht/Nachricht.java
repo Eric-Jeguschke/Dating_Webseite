@@ -11,7 +11,7 @@ import java.sql.Date;
 import java.sql.Time;
 
 @Entity
-@Table(name = "Nachrichten")
+@Table(name = "nachrichten")
 public class Nachricht {
 
     @Id

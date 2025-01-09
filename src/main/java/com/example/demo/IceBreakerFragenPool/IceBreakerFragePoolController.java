@@ -7,7 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/icebreaker_fragePool")
+@RequestMapping("/iceBreakerFragePool")
 public class IceBreakerFragePoolController {
 
     private final IceBreakerFragePoolService service;

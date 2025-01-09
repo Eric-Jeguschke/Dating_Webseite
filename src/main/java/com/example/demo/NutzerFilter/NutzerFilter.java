@@ -6,7 +6,7 @@ import com.example.demo.NutzerProfil.NutzerProfil;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "Filter")
+@Table(name = "filter")
 public class NutzerFilter {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
