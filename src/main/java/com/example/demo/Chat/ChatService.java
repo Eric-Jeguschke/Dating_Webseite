@@ -31,39 +31,29 @@ public class ChatService {
         List<Nachricht> nachrichten = new ArrayList<>();
 
         // nur zu testzwecken
-        Nachricht nachricht0 = Nachricht.chatnachrichten(
-                Time.valueOf("10:10:00"),
-                Date.valueOf("2025-01-08"),
-                0,
-                null
-        );
-        Nachricht nachricht1 = Nachricht.chatnachrichten(
-                Time.valueOf("10:15:00"),
-                Date.valueOf("2025-01-08"),
-                1,
-                null
-        );
-        Nachricht nachricht2 = Nachricht.chatnachrichten(
-                Time.valueOf("10:20:00"),
-                Date.valueOf("2025-01-08"),
-                2,
-                null
-        );
         ChatNachricht chatNachricht1 = new ChatNachricht();
         chatNachricht1.setText("hey philip, hast du dich beim namen vertippt?");
-        chatNachricht1.setNachricht(nachricht1);
         ChatNachricht chatNachricht2 = new ChatNachricht();
         chatNachricht2.setText("ne, ich möchte mich jetzt mit f schreiben?");
-        chatNachricht2.setNachricht(nachricht2);
         IceBreakerFrage iceBreaker = IceBreakerFrage.iceBreakerFrage(
                 "hier könnte erics frage stehen",
                 "eric ist aber alkoholiker"
         );
         iceBreaker.setAntwort2("er selbst verneint es aber");
-        iceBreaker.setChatnachrichten(nachricht0);
-        nachrichten.add(iceBreaker.getChatnachrichten());
-        nachrichten.add(chatNachricht1.getNachricht());
-        nachrichten.add(chatNachricht2.getNachricht());
+
+        Nachricht nachricht0 = Nachricht.chatnachrichten(
+                Time.valueOf("10:10:00"), Date.valueOf("2025-01-08"),
+                0, null, null, iceBreaker);
+        Nachricht nachricht1 = Nachricht.chatnachrichten(
+                Time.valueOf("10:15:00"), Date.valueOf("2025-01-08"),
+                1, null, chatNachricht1, null);
+        Nachricht nachricht2 = Nachricht.chatnachrichten(
+                Time.valueOf("10:20:00"), Date.valueOf("2025-01-08"),
+                2, null, chatNachricht2, null);
+
+        nachrichten.add(nachricht0);
+        nachrichten.add(nachricht1);
+        nachrichten.add(nachricht2);
 
         return nachrichten;
     }

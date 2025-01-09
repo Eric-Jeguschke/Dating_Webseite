@@ -70,6 +70,12 @@ public class IceBreakerFrage {
                 "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort, antwort2, chatnachrichten);
     }
 
+    public String showInChat() {
+        return String.format("%s \n" +
+                "Antwort 1: %s \n" +
+                "Antwort 2: %s \n", frage, antwort, antwort2);
+    }
+
     public static IceBreakerFrage iceBreakerFrage(String frage, String antwort) {
         IceBreakerFrage iceBreakerFrage = new IceBreakerFrage();
         iceBreakerFrage.setFrage(frage);
