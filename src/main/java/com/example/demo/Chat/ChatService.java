@@ -3,7 +3,9 @@ package com.example.demo.Chat;
 import com.example.demo.ChatNachricht.ChatNachricht;
 import com.example.demo.IceBreakerFrage.IceBreakerFrage;
 import com.example.demo.LogIn.Login;
+import com.example.demo.Match.MatchRepository;
 import com.example.demo.Nachricht.Nachricht;
+import com.example.demo.Nachricht.NachrichtRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import org.springframework.stereotype.Service;
 
@@ -17,20 +19,22 @@ import java.util.List;
 @Service
 public class ChatService {
 
-    private final ChatRepository repository;
+    private final ChatRepository chatRepository;
+    private final NachrichtRepository nachrichtRepository;
 
-    public ChatService(ChatRepository chatRepository) {
-        this.repository = chatRepository;
+    public ChatService(ChatRepository chatRepository, NachrichtRepository nachrichtRepository) {
+        this.chatRepository = chatRepository;
+        this.nachrichtRepository = nachrichtRepository;
     }
 
     public NutzerProfil getPartner() {
-        return NutzerProfil.nutzerProfil("filip", "neugebauer", 20, "männlich", "lübeck", Login.loginDaten("dummy", "dummy"));
+        return NutzerProfil.nutzerProfil("filip", "neugebauer", 20, "männlich",
+                                    "lübeck", Login.loginDaten("dummy", "dummy"));
     }
 
-    public List<Nachricht> getNachrichten() {
+    public List<Nachricht> getNachrichten(int chatID) {
+        /* nur zu testzwecken
         List<Nachricht> nachrichten = new ArrayList<>();
-
-        // nur zu testzwecken
         ChatNachricht chatNachricht1 = new ChatNachricht();
         chatNachricht1.setText("hey philip, hast du dich beim namen vertippt?");
         ChatNachricht chatNachricht2 = new ChatNachricht();
@@ -54,7 +58,20 @@ public class ChatService {
         nachrichten.add(nachricht0);
         nachrichten.add(nachricht1);
         nachrichten.add(nachricht2);
-
+        */
+        List<Nachricht> nachrichten = nachrichtRepository.findAllByChatId(chatID);
+        nachrichten.sort((n1, n2) -> {
+            int datumVergleich = n1.getDatum().compareTo(n2.getDatum());
+            if (datumVergleich != 0) {
+                return datumVergleich;
+            } else {
+                return n1.getZeitstempel().compareTo(n2.getZeitstempel());
+            }
+        });
         return nachrichten;
+    }
+
+    public void saveNachricht(Nachricht nachricht) {
+        nachrichtRepository.save(nachricht);
     }
 }
