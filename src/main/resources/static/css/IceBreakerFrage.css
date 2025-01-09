@@ -41,7 +41,7 @@
 }
 
 h1 {
-    margin: 0 0 20px;
+    margin: 0 0 7px;
     font-family: Avenir, Futura, sans-serif;
     color: #ffffff;
 }
@@ -74,4 +74,14 @@ select:hover {
 select:focus {
     border-color: #ffffff;
     box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.form-control {
+    display: flex;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    box-sizing: border-box;
+    margin: 10px;
 }

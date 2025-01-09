@@ -12,7 +12,7 @@ public class IceBreakerFrageService {
 
     private final IceBreakerFrageRepository repository;
     private final ApplicationContext context;
-    // Kontext für Lazy Initialization
+    // Context für Lazy Initialization
 
     private IceBreakerFragePoolService poolService;
     // PoolService wird erst bei Bedarf erstellt
@@ -23,9 +23,7 @@ public class IceBreakerFrageService {
     }
 
     public String getNewIceBreakerFrage() {
-        if (poolService == null) {
-            poolService = context.getBean(IceBreakerFragePoolService.class);
-        }
+        poolService = context.getBean(IceBreakerFragePoolService.class);
         return poolService.getIceBreakerFrageFromPool();
     }
 
