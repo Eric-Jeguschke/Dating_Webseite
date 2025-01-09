@@ -17,9 +17,6 @@ public class IceBreakerFrage {
     private String antwort;
     private String antwort2;
 
-    @OneToOne
-    private Nachricht chatnachrichten;
-
     public IceBreakerFrage () {
 
     }
@@ -53,21 +50,12 @@ public class IceBreakerFrage {
         this.antwort = antwort;
     }
 
-    public Nachricht getChatnachrichten() {
-        return chatnachrichten;
-    }
-
-    public void setChatnachrichten(Nachricht chatnachrichten) {
-        this.chatnachrichten = chatnachrichten;
-    }
-
     @Override
     public String toString() {
         return String.format("ID: %d \n" +
                 "Frage: %s \n" +
                 "Antwort: %s \n" +
-                "Antwort2: %s \n" +
-                "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort, antwort2, chatnachrichten);
+                "Antwort2: %s \n", iceBreakerFrageID, frage, antwort, antwort2);
     }
 
     public String showInChat() {
