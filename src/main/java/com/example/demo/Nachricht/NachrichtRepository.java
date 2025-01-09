@@ -9,5 +9,5 @@ import java.util.List;
 
 @Repository
 public interface NachrichtRepository extends CrudRepository<Nachricht, String> {
-    List<Nachricht> findAllByChatId(int chatID);
+    //List<Nachricht> findAllByChatId(int chatID);
 }

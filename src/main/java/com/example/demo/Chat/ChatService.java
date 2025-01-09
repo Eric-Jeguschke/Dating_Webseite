@@ -33,7 +33,7 @@ public class ChatService {
     }
 
     public List<Nachricht> getNachrichten(int chatID) {
-        /* nur zu testzwecken
+        // nur zu testzwecken
         List<Nachricht> nachrichten = new ArrayList<>();
         ChatNachricht chatNachricht1 = new ChatNachricht();
         chatNachricht1.setText("hey philip, hast du dich beim namen vertippt?");
@@ -58,7 +58,8 @@ public class ChatService {
         nachrichten.add(nachricht0);
         nachrichten.add(nachricht1);
         nachrichten.add(nachricht2);
-        */
+
+        /*
         List<Nachricht> nachrichten = nachrichtRepository.findAllByChatId(chatID);
         nachrichten.sort((n1, n2) -> {
             int datumVergleich = n1.getDatum().compareTo(n2.getDatum());
@@ -68,6 +69,7 @@ public class ChatService {
                 return n1.getZeitstempel().compareTo(n2.getZeitstempel());
             }
         });
+        */
         return nachrichten;
     }
 
