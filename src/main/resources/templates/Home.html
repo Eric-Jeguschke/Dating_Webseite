@@ -12,7 +12,7 @@
 <header>
     <span>IceBreaker</span>
     <a href = "Profil.html" th:href="@{/profil}">
-        <img id="Profil" src="../static/images/Profil.png" alt="Profil">
+        <img id="Profil" src="../static/images/Profil.png" alt="Profil" th:src="@{/images/Profil.png}">
     </a>
 </header>
 <div id="GrundDesign">
@@ -51,7 +51,7 @@
             <!-- <input type="submit" class="button" id="MatchSuchen" value="com.example.demo.Match Suchen"> -->
         </form>
         <a href="IceBreakerFrage.html" th:href="@{/iceBreakerFrage/new}">
-            <button id="MatchSuchen">com.example.demo.Match suchen</button>
+            <button id="MatchSuchen">Match suchen</button>
         </a>
     </div>
     <span></span>
