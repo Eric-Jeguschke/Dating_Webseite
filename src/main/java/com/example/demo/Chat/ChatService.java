@@ -27,12 +27,13 @@ public class ChatService {
         this.nachrichtRepository = nachrichtRepository;
     }
 
-    public NutzerProfil getPartner() {
+    public NutzerProfil getPartner(int chatId) {
+        // nur zu testzwecken
         return NutzerProfil.nutzerProfil("filip", "neugebauer", 20, "männlich",
                                     "lübeck", Login.loginDaten("dummy", "dummy"));
     }
 
-    public List<Nachricht> getNachrichten(int chatID) {
+    public List<Nachricht> getNachrichten(int chatId) {
         // nur zu testzwecken
         List<Nachricht> nachrichten = new ArrayList<>();
         ChatNachricht chatNachricht1 = new ChatNachricht();
@@ -60,7 +61,7 @@ public class ChatService {
         nachrichten.add(nachricht2);
 
         /*
-        List<Nachricht> nachrichten = nachrichtRepository.findAllByChatId(chatID);
+        List<Nachricht> nachrichten = nachrichtRepository.findAllByChatId(chatId);
         nachrichten.sort((n1, n2) -> {
             int datumVergleich = n1.getDatum().compareTo(n2.getDatum());
             if (datumVergleich != 0) {
