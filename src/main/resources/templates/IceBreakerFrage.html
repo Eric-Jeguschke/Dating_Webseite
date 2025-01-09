@@ -26,10 +26,10 @@
         </div>
 
         <div id="popUpIceBreaker-Frage" class="hiddenpopup">
-            <h1 th:text="${iceBreakerFrage}">Default Frage, falls keine vorhanden</h1>
+            <h1 th:text="${iceBreakerFrage}">Kein IceBreaker gefunden</h1>
             <input type="text" class="form-control" id="icebreakerAntwort"
-                   placeholder="Gib deinen Nachnamen ein">
-            <a href="Chat.html" th:href="@{/Chat}">
+                   placeholder="Gib deine Antwort ein">
+            <a href="chat.html" th:href="@{/Chat}">
                 <button class="button">Bestätigen</button>
             </a>
         </div>

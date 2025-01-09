@@ -18,13 +18,8 @@ public class IceBreakerFragePoolController {
     }
 
     @PostMapping("/add")
-    public void addNewIceBreakereFrage(@RequestBody IceBreakerFragePool frage) {
-        service.addNewIceBreakereFrage(frage);
-    }
-
-    @GetMapping("/get")
-    public String getIceBreakerFrage() {
-        return service.getIceBreakerFrageFromPool();
+    public void addNewIceBreakerFrage(@RequestBody IceBreakerFragePool frage) {
+        service.addNewIceBreakerFrage(frage);
     }
 
     @DeleteMapping(path = "/{iceBreakerFragePoolID}")

@@ -10,7 +10,7 @@ public class IceBreakerFragePool {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int iceBreakerFragePollID;
+    private int iceBreakerFragePoolID;
 
     private String frage;
 
@@ -23,12 +23,12 @@ public class IceBreakerFragePool {
     }
 
 
-    public long getIceBreakerFragenPollID() {
-        return iceBreakerFragePollID;
+    public long getIceBreakerFragePoolID() {
+        return iceBreakerFragePoolID;
     }
 
-    public void setIceBreakerFragenPollID(int iceBreakerFragenPollID) {
-        this.iceBreakerFragePollID = iceBreakerFragenPollID;
+    public void setIceBreakerFragePoolID(int iceBreakerFragePoolID) {
+        this.iceBreakerFragePoolID = iceBreakerFragePoolID;
     }
 
     public String getFrage() {
@@ -41,8 +41,8 @@ public class IceBreakerFragePool {
 
     @Override
     public String toString() {
-        return "IceBreakerFragenPoll{" +
-                "iceBreakerFragenPollID=" + iceBreakerFragePollID +
+        return "IceBreakerFragenPool{" +
+                "iceBreakerFragenPoolID=" + iceBreakerFragePoolID +
                 ", frage='" + frage + '\'' +
                 '}';
     }

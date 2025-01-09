@@ -2,8 +2,7 @@ package com.example.demo.IceBreakerFrage;
 
 //Autor: Eric Jeguschke
 
-import com.example.demo.IceBreakerFragenPool.IceBreakerFragePool;
-import com.example.demo.IceBreakerFragenPool.IceBreakerFragePoolService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
