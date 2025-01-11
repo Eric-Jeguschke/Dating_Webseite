@@ -13,8 +13,9 @@ public class NutzerFilter {
     private int filterID;
 
     private String geschlecht;
-    private String alterRange;
-    private int entfernugn;
+    private int alterVon;
+    private int alterBis;
+    private String wohnort;
 
     @OneToOne
     @JoinColumn(name = "nutzer_fk")
@@ -30,20 +31,28 @@ public class NutzerFilter {
         this.geschlecht = geschlecht;
     }
 
-    public String getAlterRange() {
-        return alterRange;
+    public int getAlterVon() {
+        return alterVon;
     }
 
-    public void setAlterRange(String alterRange) {
-        this.alterRange = alterRange;
+    public void setAlterVon(int alterVon) {
+        this.alterVon = alterVon;
     }
 
-    public int getEntfernugn() {
-        return entfernugn;
+    public int getAlterBis() {
+        return alterBis;
     }
 
-    public void setEntfernugn(int entfernugn) {
-        this.entfernugn = entfernugn;
+    public void setAlterBis(int alterBis) {
+        this.alterBis = alterBis;
+    }
+
+    public String getWohnort() {
+        return wohnort;
+    }
+
+    public void setWohnort(String wohnort) {
+        this.wohnort = wohnort;
     }
 
     public NutzerProfil getNutzer() {
@@ -58,16 +67,18 @@ public class NutzerFilter {
     public String toString() {
         return String.format("ID: %d \n" +
                 "Geschlecht: %s \n" +
-                "Alterrange: %s \n" +
-                "Entfernung: %s \n" +
-                "Nutzer: %s", filterID, geschlecht, alterRange, entfernugn, nutzer);
+                "AlterVon: %s \n" +
+                "AlterBis: %s \n" +
+                "Wohnort: %s \n" +
+                "Nutzer: %s", filterID, geschlecht, alterVon, alterBis, wohnort, nutzer);
     }
 
-    public static NutzerFilter filter(String geschlecht, String alterRange, int entfernung, NutzerProfil nutzer) {
+    public static NutzerFilter filter(String geschlecht, int alterVon, int alterBis, String wohnort, NutzerProfil nutzer) {
         NutzerFilter filter = new NutzerFilter();
         filter.setGeschlecht(geschlecht);
-        filter.setAlterRange(alterRange);
-        filter.setEntfernugn(entfernung);
+        filter.setAlterVon(alterVon);
+        filter.setAlterBis(alterBis);
+        filter.setWohnort(wohnort);
         filter.setNutzer(nutzer);
         return filter;
     }

@@ -22,10 +22,6 @@ public class Match {
     @JoinColumn(name = "chat_fk")
     private Chat chat;
 
-    @OneToOne
-    @JoinColumn(name = "nutzer_fk")
-    private NutzerProfil nutzer;
-
     public Match() {}
 
     public int getNutzerID1() {
@@ -60,31 +56,21 @@ public class Match {
         this.chat = chat;
     }
 
-    public NutzerProfil getNutzer() {
-        return nutzer;
-    }
-
-    public void setNutzer(NutzerProfil nutzer) {
-        this.nutzer = nutzer;
-    }
-
     @Override
     public String toString() {
         return String.format("ID: %d \n" +
                 "NutzerID1: %s \n" +
                 "NutzerID2: %s \n" +
                 "Bildenthüllungsstatus: %s \n" +
-                "com.example.demo.NutzerProfil: %s \n" +
-                "Nutzer: %s", matchID, nutzerID1, nutzerID2, bildenthüllungsStatus, chat, nutzer);
+                "com.example.demo.NutzerProfil: %s \n", matchID, nutzerID1, nutzerID2, bildenthüllungsStatus, chat);
     }
 
-    public static Match match(int nutzerID1, int nutzerID2, int bildenthüllungsStatus, Chat chat, NutzerProfil nutzer) {
+    public static Match match(int nutzerID1, int nutzerID2, int bildenthüllungsStatus, Chat chat) {
         Match match = new Match();
         match.setNutzerID1(nutzerID1);
         match.setNutzerID2(nutzerID2);
         match.setBildenthüllungsStatus(bildenthüllungsStatus);
         match.setChat(chat);
-        match.setNutzer(nutzer);
         return match;
     }
 }

@@ -40,18 +40,26 @@
                     <option value="Divers">Divers</option>
                 </select>
                 <br>
-                <label for="Entfernung" id="LabelE">Entfernung</label>
-                <input type="range" id="Entfernung" min="0" value="20" max="500" step="1" onchange="updateSlider('Entfernung', 'Entfernungswert', ' km')">
-                <span id="Entfernungswert">20 km</span>
+                <label for="Ort" id="LabelE">Ort</label>
+                <select id="Ort">
+                    <option disabled selected>Bitte Auswählen...</option>
+                    <option value="Köln">Köln</option>
+                    <option value="Hamburg">Hamburg</option>
+                    <option value="Berlin">Berlin</option>
+                    <option value="Bremen">Bremen</option>
+                    <option value="München">München</option>
+                </select>
                 <br>
-                <label for="Alter" id="LabelA">Alter</label>
-                <input type="range" id="Alter" min="18" max="100" step="1" onchange="updateSlider('Alter', 'Alterwert', ' Jahre')">
-                <span id="Alterwert">50 Jahre</span>
+                <label for="AlterVon" id="LabelAV">Alter von</label>
+                <input type="text" id="AlterVon">
+                <br>
+                <label for="AlterBis" id="LabelAB">Alter bis</label>
+                <input type="text" id="AlterBis">
             </div>
             <!-- <input type="submit" class="button" id="MatchSuchen" value="com.example.demo.Match Suchen"> -->
         </form>
         <a href="IceBreakerFrage.html">
-            <button id="MatchSuchen">com.example.demo.Match suchen</button>
+            <button id="MatchSuchen" onclick="">com.example.demo.Match suchen</button>
         </a>
     </div>
     <span></span>

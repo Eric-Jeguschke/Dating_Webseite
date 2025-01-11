@@ -25,6 +25,10 @@ public class NutzerProfil {
 
     public NutzerProfil() {}
 
+    public int getNutzerID() {
+        return nutzerID;
+    }
+
     public String getVorname() {
         return vorname;
     }
