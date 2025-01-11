@@ -4,21 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <title>Icebreaker</title>
-    <link rel="stylesheet" href="../static/css/GrundDesign.css">
-    <link rel="stylesheet" href="../static/css/Home.css">
-    <script src="../static/javascript/Home.js" defer></script>
+    <link rel="stylesheet" href="../static/css/GrundDesign.css" th:href="@{/css/GrundDesign.css}">
+    <link rel="stylesheet" href="../static/css/Home.css" th:href="@{/css/Home.css}">
+    <script src="../static/javascript/Home.js" defer th:src="@{/javascript/Register.js}"></script>
 </head>
 <body>
 <header>
     <span>IceBreaker</span>
-    <a href = "Profil.html">
-        <img id="Profil" src="../static/images/Profil.png" alt="Profil">
+    <a href = "Profil.html" th:href="@{/profil}">
+        <img id="Profil" src="../static/images/Profil.png" alt="Profil" th:src="@{/images/Profil.png}">
     </a>
 </header>
 <div id="GrundDesign">
     <span></span>
     <div id="Content">
-        <a href="Chat.html">
+        <a href="Chat.html" th:href="@{/chat?id=2}">
             <button id="ChatButton" onload="getChat()"><span>Hier geht es zum chat</span></button>
         </a>
         <form action="Home.html" method="get" name="Filter">
@@ -59,7 +59,7 @@
             <!-- <input type="submit" class="button" id="MatchSuchen" value="com.example.demo.Match Suchen"> -->
         </form>
         <a href="IceBreakerFrage.html">
-            <button id="MatchSuchen" onclick="">com.example.demo.Match suchen</button>
+            <button id="MatchSuchen">com.example.demo.Match suchen</button>
         </a>
     </div>
     <span></span>

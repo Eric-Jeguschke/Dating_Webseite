@@ -2,8 +2,7 @@ package com.example.demo.IceBreakerFrage;
 
 //Autor: Eric Jeguschke
 
-import com.example.demo.IceBreakerFragenPool.IceBreakerFragePool;
-import com.example.demo.IceBreakerFragenPool.IceBreakerFragePoolRepository;
+
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

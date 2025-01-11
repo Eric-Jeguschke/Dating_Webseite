@@ -6,7 +6,7 @@ import com.example.demo.Nachricht.Nachricht;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "icebreaker_frage")
+@Table(name = "iceBreakerFrage")
 public class IceBreakerFrage {
 
     @Id
@@ -16,9 +16,6 @@ public class IceBreakerFrage {
     private String frage;
     private String antwort;
     private String antwort2;
-
-    @OneToOne
-    private Nachricht chatnachrichten;
 
     public IceBreakerFrage () {
 
@@ -53,21 +50,18 @@ public class IceBreakerFrage {
         this.antwort = antwort;
     }
 
-    public Nachricht getChatnachrichten() {
-        return chatnachrichten;
-    }
-
-    public void setChatnachrichten(Nachricht chatnachrichten) {
-        this.chatnachrichten = chatnachrichten;
-    }
-
     @Override
     public String toString() {
         return String.format("ID: %d \n" +
                 "Frage: %s \n" +
                 "Antwort: %s \n" +
-                "Antwort2: %s \n" +
-                "Chatnachricht: %s \n", iceBreakerFrageID, frage, antwort, antwort2, chatnachrichten);
+                "Antwort2: %s \n", iceBreakerFrageID, frage, antwort, antwort2);
+    }
+
+    public String showInChat() {
+        return String.format("%s \n" +
+                "Antwort 1: %s \n" +
+                "Antwort 2: %s \n", frage, antwort, antwort2);
     }
 
     public static IceBreakerFrage iceBreakerFrage(String frage, String antwort) {

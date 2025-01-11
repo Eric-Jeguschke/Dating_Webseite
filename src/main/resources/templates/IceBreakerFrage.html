@@ -10,7 +10,7 @@
 </head>
 <header>
     <span>IceBreaker</span>
-    <a href = "Profil.html" th:href="@{/Profil}">
+    <a href = "Profil.html" th:href="@{/nutzer_profil}">
         <img id="Profil" src="../static/images/Profil.png" alt="Profil" th:src="@{/images/Profil.png}">
     </a>
 </header>
@@ -26,14 +26,10 @@
         </div>
 
         <div id="popUpIceBreaker-Frage" class="hiddenpopup">
-            <h1 th:text="${iceBreakerFrage}">Default Frage, falls keine vorhanden</h1>
-            <select id="IceBreaker-Frage">
-                <option disabled selected>Bitte auswählen...</option>
-                <option value="Das">Das</option>
-                <option value="Der">Der</option>
-                <option value="Der">Der</option>
-            </select>
-            <a href="Chat.html" th:href="@{/Chat}">
+            <h1 th:text="${iceBreakerFrage}">Kein IceBreaker gefunden</h1>
+            <input type="text" class="form-control" id="icebreakerAntwort"
+                   placeholder="Gib deine Antwort ein">
+            <a href="Chat.html" th:href="@{/chat?id=2}">
                 <button class="button">Bestätigen</button>
             </a>
         </div>

@@ -11,7 +11,7 @@ import java.sql.Date;
 import java.sql.Time;
 
 @Entity
-@Table(name = "Nachrichten")
+@Table(name = "nachrichten")
 public class Nachricht {
 
     @Id
@@ -91,12 +91,23 @@ public class Nachricht {
                 "com.example.demo.Chat: %s", nachrichtID, zeitstempel, datum, senderID, chat);
     }
 
-    public static Nachricht chatnachrichten(Time zeitstempel, Date datum, int sender, Chat chat) {
+    public String show() {
+        if (chatnachricht != null) {
+            return chatnachricht.showInChat();
+        } else if (icebreaker != null) {
+            return icebreaker.showInChat();
+        }
+        return "hier ist irgendwas falsch gelaufen";
+    }
+
+    public static Nachricht chatnachrichten(Time zeitstempel, Date datum, int sender, Chat chat, ChatNachricht chatnachricht, IceBreakerFrage icebreaker) {
         Nachricht chatnachrichten = new Nachricht();
         chatnachrichten.setZeitstempel(zeitstempel);
         chatnachrichten.setDatum(datum);
         chatnachrichten.setSender(sender);
         chatnachrichten.setChat(chat);
+        chatnachrichten.setChatnachricht(chatnachricht);
+        chatnachrichten.setIcebreaker(icebreaker);
         return chatnachrichten;
     }
 

@@ -3,6 +3,7 @@ package com.example.demo.IceBreakerFrage;
 //Autor: Eric Jeguschke
 
 import com.example.demo.IceBreakerFragenPool.IceBreakerFragePool;
+import com.example.demo.IceBreakerFragenPool.IceBreakerFragePoolRepository;
 import com.example.demo.IceBreakerFragenPool.IceBreakerFragePoolService;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Service;
@@ -12,9 +13,9 @@ public class IceBreakerFrageService {
 
     private final IceBreakerFrageRepository repository;
     private final ApplicationContext context;
-    // Kontext für Lazy Initialization
+    // Context für Lazy Initialization
 
-    private IceBreakerFragePoolService poolService;
+    private IceBreakerFragePoolRepository poolRepository;
     // PoolService wird erst bei Bedarf erstellt
 
     public IceBreakerFrageService(IceBreakerFrageRepository repository, ApplicationContext context) {
@@ -23,10 +24,15 @@ public class IceBreakerFrageService {
     }
 
     public String getNewIceBreakerFrage() {
-        if (poolService == null) {
-            poolService = context.getBean(IceBreakerFragePoolService.class);
+        poolRepository = context.getBean(IceBreakerFragePoolRepository.class);
+        int randomId = (int) (Math.random() * poolRepository.findMaxId()) + 1;
+        IceBreakerFragePool iceBreakerFrage = poolRepository.findById(randomId).orElse(null);
+
+        if (iceBreakerFrage != null) {
+            return iceBreakerFrage.getFrage();
+        } else {
+            return "Keine Frage gefunden";
         }
-        return poolService.getIceBreakerFrageFromPool();
     }
 
     public String getAnswers(int id) {

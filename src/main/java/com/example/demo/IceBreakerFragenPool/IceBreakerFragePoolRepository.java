@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface IceBreakerFragePoolRepository extends CrudRepository<IceBreakerFragePool, Integer> {
-    @Query("SELECT MAX(f.iceBreakerFragePollID) FROM IceBreakerFragePool f")
+
+    @Query("SELECT MAX(f.iceBreakerFragePoolID) FROM IceBreakerFragePool f")
     Integer findMaxId();
 }

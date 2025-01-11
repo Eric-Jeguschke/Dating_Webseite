@@ -7,7 +7,7 @@ import java.util.Date;
 
 
 @Entity
-@Table(name = "ChatNachrichten")
+@Table(name = "chatNachrichten")
 public class ChatNachricht {
 
     @Id
@@ -15,9 +15,6 @@ public class ChatNachricht {
     private int chatNachrichtID;
 
     private String text;
-
-    @OneToOne
-    private Nachricht nachricht;
 
     public ChatNachricht() {}
 
@@ -29,25 +26,18 @@ public class ChatNachricht {
         return text;
     }
 
-    public Nachricht getNachricht() {
-        return nachricht;
-    }
-
-    public void setNachricht(Nachricht nachricht) {
-        this.nachricht = nachricht;
-    }
-
-
     @Override
     public String toString() {
         return String.format("ID: %s \n" +
-                "Text: %s \n" +
-                "Nachricht: %s \n", chatNachrichtID, text, nachricht);
+                "Text: %s \n", chatNachrichtID, text);
     }
 
-    public ChatNachricht chatNachricht(String text, Nachricht nachricht) {
+    public String showInChat() {
+        return String.format("%s", text);
+    }
+
+    public ChatNachricht chatNachricht(String text) {
         ChatNachricht chatNachricht = new ChatNachricht();
-        chatNachricht.setNachricht(nachricht);
         chatNachricht.setText(text);
         return chatNachricht;
     }

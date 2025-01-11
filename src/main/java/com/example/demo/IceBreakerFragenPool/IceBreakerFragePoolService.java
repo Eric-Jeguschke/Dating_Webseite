@@ -15,19 +15,8 @@ public class IceBreakerFragePoolService {
     }
 
 
-    public void addNewIceBreakereFrage(IceBreakerFragePool frage) {
+    public void addNewIceBreakerFrage(IceBreakerFragePool frage) {
         repository.save(frage);
-    }
-
-    public String getIceBreakerFrageFromPool() {
-        int randomId = (int) (Math.random() * repository.findMaxId()) + 1;
-        IceBreakerFragePool iceBreakerFrage = repository.findById(randomId).orElse(null);
-
-        if (iceBreakerFrage != null) {
-            return iceBreakerFrage.getFrage();
-        } else {
-            return "Keine Frage gefunden";
-        }
     }
 
     public void deleteIceBreakerFrage(int id) {
