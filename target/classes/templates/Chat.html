@@ -42,8 +42,8 @@
             <a href = "IceBreakerFrage.html" th:href="@{/iceBreakerFrage/new}">
             <button>IceBreaker</button>
             </a>
-            <form id="Form" th:action="@{/chat/send}" method="post">
-                <input type="hidden" name="chatId" th:value="${chatId}">
+            <form id="Form" onsubmit="sendMessage(event)">
+                <input id="chatId" type="hidden" name="id" th:value="${chatId}">
                 <label for="Textfeld" hidden></label>
                 <input id="Textfeld" name="message" placeholder="Text eingeben..."
                         th:placeholder="'Text eingeben...'" type="text" required>

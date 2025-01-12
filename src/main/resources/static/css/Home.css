@@ -95,3 +95,7 @@ select:focus {
     position: relative;
     margin: 2vw;
 }
+
+#timerContainer {
+    display: none;
+}
