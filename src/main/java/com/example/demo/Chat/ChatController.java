@@ -24,7 +24,7 @@ public class ChatController {
     @GetMapping("/chat")
     public String getChat(@RequestParam("id") int chatId, Model model) {
         model.addAttribute("chatpartner", service.getPartner(chatId));
-        model.addAttribute("partnerbild", "/images/Profil.png" /*service.getPartner().getProfilbild())*/); // getProfilbild existiert noch nicht
+        model.addAttribute("partnerbild", "/images/Profil.png");
         model.addAttribute("nachrichten", service.getNachrichten(chatId));
         model.addAttribute("chatId", chatId);
         return "Chat";

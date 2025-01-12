@@ -24,6 +24,6 @@ public class main {
         login_datenRepository.save(manuel);
 
         System.out.println(login_datenRepository.findById("Beispiele@rp.de").get());
-        System.out.println(chat_datenRepository.findById(1).get().toString());
+        System.out.println(chat_datenRepository.findById(1));
 	}
 }
