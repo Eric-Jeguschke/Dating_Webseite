@@ -13,10 +13,10 @@ public class NutzerFilterConfig {
     @Bean
     CommandLineRunner commandLineRunner(NutzerFilterRepository repository) {
         return args -> {
-            NutzerFilter erste = NutzerFilter.filter("Freunde", "Männlich", "Köln", 18, 22);
-            NutzerFilter zweite = NutzerFilter.filter("Freunde", "Männlich", "Köln", 18, 22);
+            //NutzerFilter erste = NutzerFilter.filter("Freunde", "Männlich", "Köln", 18, 22);
+            //NutzerFilter zweite = NutzerFilter.filter("Freunde", "Männlich", "Köln", 18, 22);
 
-            repository.saveAll(List.of(erste, zweite));
+            //repository.saveAll(List.of(erste, zweite));
         };
     }
 }

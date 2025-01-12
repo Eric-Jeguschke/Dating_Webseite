@@ -34,8 +34,8 @@ public class MatchService {
         for (Integer nutzerID : nutzerIDs) {
             NutzerProfil nutzerr =  nutzer.findById(String.valueOf(nutzerID)).get();
             if (nutzerr.getGeschlecht().equals(sucher.getGeschlecht()) &&
-                    nutzerr.getAlterNutzer() > sucher.getAlterVon() &&
-                    nutzerr.getAlterNutzer() < sucher.getAlterBis() &&
+                    nutzerr.getNutzerAlter() > sucher.getAlterVon() &&
+                    nutzerr.getNutzerAlter() < sucher.getAlterBis() &&
                     nutzerr.getWohnort().equals(sucher.getWohnort())) {
                 //match.deleteMatchByNutzerID1(gefunden.getNutzerID());
                 Match matchgefunden = Match.match(nutzerID, sucher.getNutzer().getNutzerID(), 0, Chat.chat());
