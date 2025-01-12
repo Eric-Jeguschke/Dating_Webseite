@@ -62,7 +62,7 @@ public class Match {
                 "NutzerID1: %s \n" +
                 "NutzerID2: %s \n" +
                 "Bildenthüllungsstatus: %s \n" +
-                "com.example.demo.NutzerProfil: %s \n", matchID, nutzerID1, nutzerID2, bildenthüllungsStatus, chat);
+                "chat: %s \n", matchID, nutzerID1, nutzerID2, bildenthüllungsStatus, chat);
     }
 
     public static Match match(int nutzerID1, int nutzerID2, int bildenthüllungsStatus, Chat chat) {

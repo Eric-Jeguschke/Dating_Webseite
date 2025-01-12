@@ -15,9 +15,9 @@ function updateSlider(slider, sliederValue, anhang) {
 }
 
 function matchSuchen(nutzerID) {
-    const art = document.getElementById("Beziehungstyp").textContent;
-    const geschlecht = document.getElementById("Geschlecht").textContent;
-    const ort = document.getElementById("Ort").textContent;
+    const art = document.getElementById("Beziehungstyp").value;
+    const geschlecht = document.getElementById("Geschlecht").value;
+    const ort = document.getElementById("Ort").value;
     const alterVon = document.getElementById("AlterVon").textContent;
     const alterBis = document.getElementById("AlterBis").textContent;
     const filter = {
