@@ -10,8 +10,8 @@ public class IceBreakerFragePoolService {
 
     private final IceBreakerFragePoolRepository repository;
 
-    public IceBreakerFragePoolService(IceBreakerFragePoolRepository repository) {
-        this.repository = repository;
+    public IceBreakerFragePoolService(IceBreakerFragePoolRepository repo) {
+        this.repository = repo;
     }
 
 

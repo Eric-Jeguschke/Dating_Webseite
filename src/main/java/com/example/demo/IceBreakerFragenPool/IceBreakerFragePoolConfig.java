@@ -16,8 +16,8 @@ public class IceBreakerFragePoolConfig {
         return args -> {
 
             repository.saveAll(List.of(
-                    new IceBreakerFragePool("Der, der oder der Nutella?"),
-                    new IceBreakerFragePool("Der, die oder das Nutella?")
+                    IceBreakerFragePool.iceBreakerFragePool("Der, der oder der Nutella?"),
+                    IceBreakerFragePool.iceBreakerFragePool("Der, die oder das Nutella?")
             ));
         };
     }
