@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -20,6 +21,7 @@ public class MatchService {
 
     @Autowired
     private MatchRepository match;
+    @Autowired
     private NutzerProfilRepository nutzer;
 
     public Boolean findMatch(NutzerFilter sucher) {
@@ -27,17 +29,27 @@ public class MatchService {
         System.out.println(gefunden);
         List<Integer> nutzerIDs = gefunden.stream().map(Match::getNutzerID1).toList();
         System.out.println(nutzerIDs);
-        System.out.println(nutzerIDs);
-        System.out.println(nutzerIDs);
-        System.out.println(nutzerIDs);
-        System.out.println(nutzerIDs);
         for (Integer nutzerID : nutzerIDs) {
-            NutzerProfil nutzerr =  nutzer.findById(String.valueOf(nutzerID)).get();
+            Optional<NutzerProfil> optinal =  nutzer.findById(nutzerID);
+            NutzerProfil nutzerr = null;
+            if (optinal.isPresent()) {
+                nutzerr = optinal.get();
+            } else {
+                System.out.println("FEHLER: Optinal is empty");
+                return false;
+            }
+            System.out.println(nutzerr);
+            System.out.println(sucher);
+            System.out.println(nutzerr.getGeschlecht().equals(sucher.getGeschlecht()));
+            System.out.println(nutzerr.getNutzerAlter() > sucher.getAlterVon());
+            System.out.println(nutzerr.getNutzerAlter() < sucher.getAlterBis());
+            System.out.println(nutzerr.getWohnort().equals(sucher.getWohnort()));
             if (nutzerr.getGeschlecht().equals(sucher.getGeschlecht()) &&
                     nutzerr.getNutzerAlter() > sucher.getAlterVon() &&
                     nutzerr.getNutzerAlter() < sucher.getAlterBis() &&
                     nutzerr.getWohnort().equals(sucher.getWohnort())) {
                 //match.deleteMatchByNutzerID1(gefunden.getNutzerID());
+
                 Match matchgefunden = Match.match(nutzerID, sucher.getNutzer().getNutzerID(), 0, Chat.chat());
                 match.save(matchgefunden);
                 return true;
