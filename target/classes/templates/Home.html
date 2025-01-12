@@ -21,7 +21,7 @@
         <a href="Chat.html" th:href="@{/chat?id=1}">
             <button id="ChatButton" onload="getChat()"><span>Hier geht es zum chat</span></button>
         </a>
-        <form action="Home.html" method="get" name="Filter">
+        <form action="/nutzerFilter/save" method="post" name="Filter">
             <div id="Filter">
                 <h1 id="FilterText">Filter</h1>
                 <label for="Beziehungstyp" id="LabelB">Beziehungstyp</label>

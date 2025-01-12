@@ -95,9 +95,9 @@ public class ChatService {
         chatNachricht2.setText("ne, ich möchte mich jetzt mit f schreiben");
         IceBreakerFrage iceBreaker = IceBreakerFrage.iceBreakerFrage(
                 "hier könnte erics frage stehen",
-                "eric ist aber alkoholiker"
+                "eric ist aber alkoholiker",
+                "er selbst verneint es aber"
         );
-        iceBreaker.setAntwort2("er selbst verneint es aber");
 
         saveIceBreakerFrage(iceBreaker);
         saveChatNachricht(chatNachricht1);
