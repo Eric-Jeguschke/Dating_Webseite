@@ -26,6 +26,7 @@ public class ChatController {
         model.addAttribute("chatpartner", service.getPartner(chatId));
         model.addAttribute("partnerbild", "/images/Profil.png" /*service.getPartner().getProfilbild())*/); // getProfilbild existiert noch nicht
         model.addAttribute("nachrichten", service.getNachrichten(chatId));
+        model.addAttribute("chatId", chatId);
         return "Chat";
     }
 
@@ -34,9 +35,10 @@ public class ChatController {
         try {
             Nachricht nachricht = service.makeNachricht(chatId, message);
             service.saveNachricht(nachricht);
+            return "redirect:/chat?id=" + chatId;
         } catch (Exception e) {
             System.err.println("fehler beim senden der nachricht: " + e.getMessage());
+            return "error";
         }
-        return "redirect:/chat?id=" + chatId;
     }
 }
