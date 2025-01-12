@@ -3,14 +3,16 @@ package com.example.demo.Chat;
 import com.example.demo.ChatNachricht.ChatNachricht;
 import com.example.demo.IceBreakerFrage.IceBreakerFrage;
 import com.example.demo.LogIn.Login;
-import com.example.demo.Match.MatchRepository;
 import com.example.demo.Nachricht.Nachricht;
 import com.example.demo.Nachricht.NachrichtRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.sql.Date;
 import java.sql.Time;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,7 +21,10 @@ import java.util.List;
 @Service
 public class ChatService {
 
+    @Autowired
     private final ChatRepository chatRepository;
+
+    @Autowired
     private final NachrichtRepository nachrichtRepository;
 
     public ChatService(ChatRepository chatRepository, NachrichtRepository nachrichtRepository) {
@@ -59,9 +64,11 @@ public class ChatService {
         nachrichten.add(nachricht0);
         nachrichten.add(nachricht1);
         nachrichten.add(nachricht2);
-
+        Chat chat = getChatById(chatId);
         /*
-        List<Nachricht> nachrichten = nachrichtRepository.findAllByChatId(chatId);
+        List<Nachricht> nachrichten2 = nachrichtRepository.findAllByChat(chat);
+        nachrichten.addAll(nachrichten2);
+         */
         nachrichten.sort((n1, n2) -> {
             int datumVergleich = n1.getDatum().compareTo(n2.getDatum());
             if (datumVergleich != 0) {
@@ -70,11 +77,23 @@ public class ChatService {
                 return n1.getZeitstempel().compareTo(n2.getZeitstempel());
             }
         });
-        */
         return nachrichten;
+    }
+
+    public Nachricht makeNachricht(int chatId, String message) {
+        Chat chat = getChatById(chatId);
+        ChatNachricht chatNachricht = ChatNachricht.chatNachricht(message);
+        Nachricht nachricht = Nachricht.chatnachrichten(Time.valueOf(LocalTime.now()),
+                Date.valueOf(LocalDate.now()), 1, chat, chatNachricht, null);
+        return nachricht;
     }
 
     public void saveNachricht(Nachricht nachricht) {
         nachrichtRepository.save(nachricht);
+    }
+
+    public Chat getChatById(int chatId) {
+        // return chatRepository.findById(chatId).orElseThrow();
+        return null;
     }
 }

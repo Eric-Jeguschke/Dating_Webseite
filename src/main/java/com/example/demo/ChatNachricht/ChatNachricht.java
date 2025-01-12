@@ -36,7 +36,7 @@ public class ChatNachricht {
         return String.format("%s", text);
     }
 
-    public ChatNachricht chatNachricht(String text) {
+    public static ChatNachricht chatNachricht(String text) {
         ChatNachricht chatNachricht = new ChatNachricht();
         chatNachricht.setText(text);
         return chatNachricht;
