@@ -26,7 +26,7 @@ async function sendMessage(event) {
             alert("nachricht konnte nicht gesendet werden");
             return;
         }
-        // await updateMessages(chatId);
+        await updateMessages(chatId);
         messageField.value = "";
     } catch (error) {
         alert("nachricht konnte nicht gesendet werden");
@@ -37,31 +37,18 @@ async function updateMessages(chatId) {
     try {
         const response = await fetch(`/api/chat/messages?id=${chatId}`);
         if (!response.ok) {
-            alert("nachrichten konnten nicht abgerufen werden.");
+            alert("nachrichten konnten nicht abgerufen werden");
             return;
         }
-        const messages = await response.json();
+        const newMessagesHtml = await response.text();
         const messagesContainer = document.getElementById("Nachrichten");
         if (!messagesContainer) {
+            alert("Nachrichten-Container (#Nachrichten) nicht gefunden");
             return;
         }
-        messagesContainer.innerHTML = '';
-        messages.forEach(message => {
-            const messageDiv = document.createElement("div");
-            messageDiv.className =
-                message.sender === '1'
-                    ? 'nachricht-right'
-                    : message.sender === '2'
-                        ? 'nachricht-left'
-                        : 'nachricht-center';
-            const messageText = document.createElement("p");
-            messageText.textContent = message.show || "keine nachricht verfügbar";
-            messageDiv.appendChild(messageText);
-            messagesContainer.appendChild(messageDiv);
-        });
+        messagesContainer.innerHTML += newMessagesHtml;
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
     } catch (error) {
-        console.error("fehler beim updaten der nachrichten");
-        alert("nachrichten konnten nicht abgerufen werden.");
+        alert("nachrichten konnten nicht abgerufen werden");
     }
 }
