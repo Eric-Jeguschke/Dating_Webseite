@@ -15,7 +15,7 @@ public class NutzerProfil {
 
     private String vorname;
     private String name;
-    private int alterNutzer;
+    private int nutzerAlter;
     private String geschlecht;
     private String wohnort;
 
@@ -45,12 +45,12 @@ public class NutzerProfil {
         this.name = name;
     }
 
-    public int getAlterNutzer() {
-        return alterNutzer;
+    public int getNutzerAlter() {
+        return nutzerAlter;
     }
 
-    public void setAlterNutzer(int alter) {
-        this.alterNutzer = alter;
+    public void setNutzerAlter(int alter) {
+        this.nutzerAlter = alter;
     }
 
     public String getGeschlecht() {
@@ -85,14 +85,14 @@ public class NutzerProfil {
                 "Alter: %s \n" +
                 "Geschlecht: %s \n" +
                 "Wohnort: %s \n" +
-                "eMail: %s \n ", nutzerID, vorname, name, alterNutzer, geschlecht, wohnort, eMail);
+                "eMail: %s \n ", nutzerID, vorname, name, nutzerAlter, geschlecht, wohnort, eMail);
     }
 
     public static NutzerProfil nutzerProfil(String vorname, String name, int alter, String geschlecht, String wohnort, Login eMail) {
         NutzerProfil nutzerProfil = new NutzerProfil();
         nutzerProfil.setVorname(vorname);
         nutzerProfil.setName(name);
-        nutzerProfil.setAlterNutzer(alter);
+        nutzerProfil.setNutzerAlter(alter);
         nutzerProfil.setGeschlecht(geschlecht);
         nutzerProfil.setWohnort(wohnort);
         nutzerProfil.seteMail(eMail);

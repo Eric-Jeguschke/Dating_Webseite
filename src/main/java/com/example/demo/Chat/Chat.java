@@ -22,4 +22,8 @@ public class Chat {
     public String toString() {
         return String.format("%d", chatID);
     }
+
+    public static Chat chat() {
+        return new Chat();
+    }
 }

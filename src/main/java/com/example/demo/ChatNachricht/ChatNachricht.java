@@ -1,10 +1,6 @@
 package com.example.demo.ChatNachricht;
 
-import com.example.demo.Nachricht.Nachricht;
 import jakarta.persistence.*;
-
-import java.util.Date;
-
 
 @Entity
 @Table(name = "chatNachrichten")
@@ -36,7 +32,7 @@ public class ChatNachricht {
         return String.format("%s", text);
     }
 
-    public ChatNachricht chatNachricht(String text) {
+    public static ChatNachricht chatNachricht(String text) {
         ChatNachricht chatNachricht = new ChatNachricht();
         chatNachricht.setText(text);
         return chatNachricht;

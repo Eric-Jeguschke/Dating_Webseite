@@ -24,7 +24,7 @@
             </a>
             <div id="Partnerprofil">
                 <img id="blurredProfil" th:src="${partnerbild}" alt="Profil">
-                <p id="Name" th:text="${chatpartner.getVorname()} + ', ' + ${chatpartner.getAlterNutzer()} + ', ' +
+                <p id="Name" th:text="${chatpartner.getVorname()} + ', ' + ${chatpartner.getNutzerAlter()} + ', ' +
                                                         ${chatpartner.getGeschlecht()}">Name, Alter, Geschlecht</p>
             </div>
             <a href = "Home.html" th:href="@{/home}">
@@ -39,12 +39,16 @@
             </div>
         </div>
         <div id="Chat-fußzeile">
-            <a href = "IcebreakerFrage.html" th:href="@{/iceBreakerFrage/new}">
+            <a href = "IceBreakerFrage.html" th:href="@{/iceBreakerFrage/new}">
             <button>IceBreaker</button>
             </a>
-            <label for="Textfeld"></label>
-            <input id="Textfeld" placeholder="Text eingeben..." th:placeholder="'Text eingeben...'" type="text">
-            <button>Senden</button>
+            <form id="Form" th:action="@{/chat/send}" method="post">
+                <input type="hidden" name="chatId" th:value="${chatId}">
+                <label for="Textfeld" hidden></label>
+                <input id="Textfeld" name="message" placeholder="Text eingeben..."
+                        th:placeholder="'Text eingeben...'" type="text" required>
+                <button type="submit">Senden</button>
+            </form>
         </div>
     </div>
     <span></span>
