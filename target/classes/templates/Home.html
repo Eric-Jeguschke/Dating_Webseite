@@ -21,6 +21,11 @@
         <a href="Chat.html" th:href="@{/chat?id=1}">
             <button id="ChatButton" onload="getChat()"><span>Hier geht es zum chat</span></button>
         </a>
+
+        <div id="timerContainer" style="display: none;">
+            <span id="timer">00:00</span>
+        </div>
+
         <form action="/nutzerFilter/save" method="post" name="Filter">
             <div id="Filter">
                 <h1 id="FilterText">Filter</h1>
