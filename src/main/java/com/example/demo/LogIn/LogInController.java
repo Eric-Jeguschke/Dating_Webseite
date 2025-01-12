@@ -11,4 +11,9 @@ public class LogInController {
     public String getLogIn(Model model) {
         return "LogIn";
     }
+
+    @GetMapping("/register")
+    public String showRegisterPage() {
+        return "Register";
+    }
 }

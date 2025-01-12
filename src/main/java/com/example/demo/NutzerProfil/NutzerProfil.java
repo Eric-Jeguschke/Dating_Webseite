@@ -6,7 +6,7 @@ import com.example.demo.LogIn.Login;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "nutzer_profil")
+@Table(name = "nutzerProfil")
 public class NutzerProfil {
 
     @Id
