@@ -13,17 +13,8 @@ import java.util.List;
 @Repository
 public interface MatchRepository extends CrudRepository<Match, String> {
 
-    @Query("SELECT np FROM Match m JOIN NutzerProfil np ON m.nutzerID1 = np.nutzerID " +
-            "WHERE m.nutzerID2 = -1 " +
-            "AND np.alterNutzer BETWEEN :alterVon AND :alterBis " +
-            "AND np.geschlecht = :geschlecht " +
-            "AND np.wohnort = :wohnort")
-    public NutzerProfil findNutzerOhneMatchUndFilter(
-            @Param("alterVon") int alterVon,
-            @Param("alterBis") int alterBis,
-            @Param("geschlecht") String geschlecht,
-            @Param("wohnort") String wohnort
-    );
+    @Query("SELECT m FROM Match m WHERE m.nutzerID2 = -1")
+    public List<Match> findMatchOhneZweitenNutzer();
 
     public void deleteMatchByNutzerID1(int NutzerID1);
 

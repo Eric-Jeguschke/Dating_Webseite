@@ -51,7 +51,7 @@ public class ChatService {
 
     public List<Nachricht> getNachrichten(int chatId) {
         Chat chat = getChatById(chatId);
-        // generateTestNachrichten(chat);
+        generateTestNachrichten(chat);
         List<Nachricht> nachrichten = nachrichtRepository.findAllByChat(chat);
         nachrichten.sort((n1, n2) -> {
             int datumVergleich = n1.getDatum().compareTo(n2.getDatum());

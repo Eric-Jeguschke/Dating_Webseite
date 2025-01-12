@@ -16,6 +16,7 @@ public class MatchController {
     @PostMapping("/find")
     public ResponseEntity<String> findMatch(@RequestBody NutzerFilter sucher) {
         try {
+            System.out.println("Angekommen");
             Boolean matchGefunden = matchService.findMatch(sucher);
             if (matchGefunden) {
                 return ResponseEntity.ok("Ein Match wurde gefunden und gespeichert.");
