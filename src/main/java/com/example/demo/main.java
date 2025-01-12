@@ -47,11 +47,12 @@ public class main {
         nutzerFilterRepository.save(filter2);
 
 
+        if (chat_datenRepository.findById(1).isEmpty()) {
+            Chat chat = new Chat();
+            chat_datenRepository.save(chat);
+        }
         System.out.println(login_datenRepository.findById("Beispiele@rp.de").get());
         System.out.println(chat_datenRepository.findById(1));
-
-
-
-
+        chat_datenRepository.findAll().forEach(System.out::println);
 	}
 }

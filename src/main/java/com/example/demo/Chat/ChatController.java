@@ -1,6 +1,5 @@
 package com.example.demo.Chat;
 
-import com.example.demo.ChatNachricht.ChatNachricht;
 import com.example.demo.Nachricht.Nachricht;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -31,7 +30,7 @@ public class ChatController {
     }
 
     @PostMapping("/chat/send")
-    public String sendChatNachricht(@RequestParam("id") int chatId,@RequestParam("message") String message) {
+    public String sendChatNachricht(@RequestParam("chatId") int chatId, @RequestParam("message") String message) {
         try {
             Nachricht nachricht = service.makeNachricht(chatId, message);
             service.saveNachricht(nachricht);

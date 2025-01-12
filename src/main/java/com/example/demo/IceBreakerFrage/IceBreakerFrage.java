@@ -21,10 +21,6 @@ public class IceBreakerFrage {
 
     }
 
-    public IceBreakerFrage(String frag, String antw) {
-        this.frage = frag;
-        this.antwort = antw;
-    }
 
     public String getAntwort2() {
         return antwort2;
@@ -64,10 +60,11 @@ public class IceBreakerFrage {
                 "Antwort 2: %s \n", frage, antwort, antwort2);
     }
 
-    public static IceBreakerFrage iceBreakerFrage(String frage, String antwort) {
+    public static IceBreakerFrage iceBreakerFrage(String frage, String antwort, String antwort2) {
         IceBreakerFrage iceBreakerFrage = new IceBreakerFrage();
         iceBreakerFrage.setFrage(frage);
         iceBreakerFrage.setAntwort(antwort);
+        iceBreakerFrage.setAntwort2(antwort2);
         return iceBreakerFrage;
     }
 }

@@ -24,7 +24,7 @@
             </a>
             <div id="Partnerprofil">
                 <img id="blurredProfil" th:src="${partnerbild}" alt="Profil">
-                <p id="Name" th:text="${chatpartner.getVorname()} + ', ' + ${chatpartner.getAlterNutzer()} + ', ' +
+                <p id="Name" th:text="${chatpartner.getVorname()} + ', ' + ${chatpartner.getNutzerAlter()} + ', ' +
                                                         ${chatpartner.getGeschlecht()}">Name, Alter, Geschlecht</p>
             </div>
             <a href = "Home.html" th:href="@{/home}">

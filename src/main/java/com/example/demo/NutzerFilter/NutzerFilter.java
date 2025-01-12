@@ -12,6 +12,8 @@ public class NutzerFilter {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int filterID;
 
+    private String beziehungstyp;
+
     private String geschlecht;
     private int alterVon;
     private int alterBis;
@@ -22,6 +24,22 @@ public class NutzerFilter {
     private NutzerProfil nutzer;
 
     public NutzerFilter() {}
+
+    public int getFilterID() {
+        return filterID;
+    }
+
+    public void setFilterID(int filterID) {
+        this.filterID = filterID;
+    }
+
+    public String getBeziehungstyp() {
+        return beziehungstyp;
+    }
+
+    public void setBeziehungstyp(String setBeziehungstyp) {
+        this.beziehungstyp = setBeziehungstyp;
+    }
 
     public String getGeschlecht() {
         return geschlecht;
@@ -73,13 +91,14 @@ public class NutzerFilter {
                 "Nutzer: %s", filterID, geschlecht, alterVon, alterBis, wohnort, nutzer);
     }
 
-    public static NutzerFilter filter(String geschlecht, int alterVon, int alterBis, String wohnort, NutzerProfil nutzer) {
+    public static NutzerFilter filter(String beziehungstyp, String geschlecht, String wohnort, int alterVon, int alterBis) {
         NutzerFilter filter = new NutzerFilter();
+        filter.setBeziehungstyp(beziehungstyp);
         filter.setGeschlecht(geschlecht);
         filter.setAlterVon(alterVon);
         filter.setAlterBis(alterBis);
         filter.setWohnort(wohnort);
-        filter.setNutzer(nutzer);
+        filter.setNutzer(new NutzerProfil());
         return filter;
     }
 

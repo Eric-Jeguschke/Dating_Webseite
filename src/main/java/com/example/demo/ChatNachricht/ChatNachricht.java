@@ -1,10 +1,6 @@
 package com.example.demo.ChatNachricht;
 
-import com.example.demo.Nachricht.Nachricht;
 import jakarta.persistence.*;
-
-import java.util.Date;
-
 
 @Entity
 @Table(name = "chatNachrichten")
