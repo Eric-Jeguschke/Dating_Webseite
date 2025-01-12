@@ -1,6 +1,7 @@
 package com.example.demo.NutzerFilter;
 
 import com.example.demo.IceBreakerFragenPool.IceBreakerFragePoolService;
+import com.example.demo.NutzerProfil.NutzerProfil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,7 +28,7 @@ public class NutzerFilterController {
             @RequestParam int alterVon,
             @RequestParam int alterBis)
     {
-        service.saveFilter(beziehungstyp, geschlecht, wohnort, alterVon, alterBis);
+        service.saveFilter(beziehungstyp, geschlecht, wohnort, alterVon, alterBis, new NutzerProfil());
 
         return "redirect:/iceBreakerFrage/new";
     }
