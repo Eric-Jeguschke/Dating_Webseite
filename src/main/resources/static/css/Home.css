@@ -97,5 +97,5 @@ select:focus {
 }
 
 #timerContainer {
-    display: none;
+    visibility: hidden;
 }
