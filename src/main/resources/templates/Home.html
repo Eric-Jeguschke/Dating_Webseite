@@ -6,7 +6,7 @@
     <title>Icebreaker</title>
     <link rel="stylesheet" href="../static/css/GrundDesign.css" th:href="@{/css/GrundDesign.css}">
     <link rel="stylesheet" href="../static/css/Home.css" th:href="@{/css/Home.css}">
-    <script src="../static/javascript/Home.js" defer th:src="@{/javascript/Register.js}"></script>
+    <script src="../static/javascript/Home.js" defer th:src="@{/javascript/Home.js}"></script>
 </head>
 <body>
 <header>
@@ -21,6 +21,11 @@
         <a href="Chat.html" th:href="@{/chat?id=1}">
             <button id="ChatButton" onload="getChat()"><span>Hier geht es zum chat</span></button>
         </a>
+
+        <div id="timerContainer" style="display: none;">
+            <span id="timer">00:00</span>
+        </div>
+
         <form action="/nutzerFilter/save" method="post" name="Filter">
             <div id="Filter">
                 <h1 id="FilterText">Filter</h1>
@@ -56,11 +61,8 @@
                 <label for="AlterBis" id="LabelAB">Alter bis</label>
                 <input type="text" name="alterBis" id="AlterBis">
             </div>
-            <!-- <input type="submit" class="button" id="MatchSuchen" value="com.example.demo.Match Suchen"> -->
+            <input type="submit" class="button" onclick="matchSuchen(2)" id="MatchSuchen" value="Match suchen">
         </form>
-        <a href="IceBreakerFrage.html" th:href="@{/iceBreakerFrage/new}">
-            <button id="MatchSuchen" onclick="matchSuchen(1)">Match suchen</button> <!-- anstelle der 1 muss hier die NutzerID -->
-        </a>
     </div>
     <span></span>
 </div>
