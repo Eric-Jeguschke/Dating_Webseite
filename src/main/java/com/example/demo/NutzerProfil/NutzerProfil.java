@@ -97,7 +97,7 @@ public class NutzerProfil {
                 "eMail: %s \n ", nutzerID, vorname, nachName, nutzerAlter, geschlecht, wohnort, eMail);
     }
 
-    public static NutzerProfil nutzerProfil(String vorname, String nachName, int alter,String beziehungstyp, String geschlecht, String wohnort, Login eMail) {
+    public static NutzerProfil nutzerProfil(String vorname, String nachName, int alter, String beziehungstyp, String geschlecht, String wohnort, Login eMail) {
         NutzerProfil nutzerProfil = new NutzerProfil();
         nutzerProfil.setVorname(vorname);
         nutzerProfil.setNachName(nachName);
@@ -108,5 +108,4 @@ public class NutzerProfil {
         nutzerProfil.seteMail(eMail);
         return nutzerProfil;
     }
-
 }

@@ -12,19 +12,19 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
-import javax.xml.crypto.dsig.spec.XPathType;
-
 @SpringBootApplication
 public class main {
 	public static void main(String[] args) {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
         //dummyDaten(applicationContext);
         ChatRepository chat_datenRepository = applicationContext.getBean(ChatRepository.class);
+        NutzerProfilRepository p_datenRepository = applicationContext.getBean(NutzerProfilRepository.class);
         if (chat_datenRepository.findById(1).isEmpty()) {
             Chat chat = new Chat();
             chat_datenRepository.save(chat);
         }
         chat_datenRepository.findAll().forEach(System.out::println);
+        p_datenRepository.findAll().forEach(System.out::println);
 	}
 
     public static void dummyDaten(ConfigurableApplicationContext applicationContext) {
