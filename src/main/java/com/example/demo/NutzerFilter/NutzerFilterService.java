@@ -16,13 +16,7 @@ public class NutzerFilterService {
     }
 
     public void saveFilter(String beziehungstyp, String geschlecht, String wohnort, int alterVon, int alterBis) {
-        NutzerFilter filter = new NutzerFilter();
-        filter.setBeziehungstyp(beziehungstyp);
-        filter.setGeschlecht(geschlecht);
-        filter.setWohnort(wohnort);
-        filter.setAlterVon(alterVon);
-        filter.setAlterBis(alterBis);
-
+        NutzerFilter filter = NutzerFilter.filter(beziehungstyp, geschlecht, wohnort, alterVon, alterBis);
         repository.save(filter);
     }
 
