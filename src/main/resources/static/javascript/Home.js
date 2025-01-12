@@ -20,7 +20,6 @@ function matchSuchen(nutzerID) {
     const ort = document.getElementById("Ort").textContent;
     const alterVon = document.getElementById("AlterVon").textContent;
     const alterBis = document.getElementById("AlterBis").textContent;
-
     const filter = {
         alterVon: alterVon,
         alterBis: alterBis,
