@@ -8,6 +8,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
+import java.util.Optional;
+
 @SpringBootApplication
 public class main {
 	public static void main(String[] args) {
@@ -23,7 +25,13 @@ public class main {
         login_datenRepository.save(david);
         login_datenRepository.save(manuel);
 
+        if (chat_datenRepository.findById(1).isEmpty()) {
+                Chat chat = new Chat();
+                chat_datenRepository.save(chat);
+        }
+
         System.out.println(login_datenRepository.findById("Beispiele@rp.de").get());
         System.out.println(chat_datenRepository.findById(1));
+        chat_datenRepository.findAll().forEach(System.out::println);
 	}
 }
