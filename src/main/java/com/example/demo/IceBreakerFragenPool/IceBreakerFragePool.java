@@ -2,6 +2,7 @@ package com.example.demo.IceBreakerFragenPool;
 
 //Autor: Eric Jeguschke
 
+import com.example.demo.IceBreakerFrage.IceBreakerFrage;
 import jakarta.persistence.*;
 
 @Entity
@@ -18,17 +19,8 @@ public class IceBreakerFragePool {
 
     }
 
-    public IceBreakerFragePool(String frage) {
-        this.frage = frage;
-    }
-
-
     public long getIceBreakerFragePoolID() {
         return iceBreakerFragePoolID;
-    }
-
-    public void setIceBreakerFragePoolID(int iceBreakerFragePoolID) {
-        this.iceBreakerFragePoolID = iceBreakerFragePoolID;
     }
 
     public String getFrage() {
@@ -45,6 +37,12 @@ public class IceBreakerFragePool {
                 "iceBreakerFragenPoolID=" + iceBreakerFragePoolID +
                 ", frage='" + frage + '\'' +
                 '}';
+    }
+
+    public static IceBreakerFragePool iceBreakerFragePool(String frage) {
+        IceBreakerFragePool iceBreakerFragePool = new IceBreakerFragePool();
+        iceBreakerFragePool.setFrage(frage);
+        return iceBreakerFragePool;
     }
 }
 

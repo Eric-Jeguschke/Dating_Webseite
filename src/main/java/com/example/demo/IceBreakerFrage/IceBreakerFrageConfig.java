@@ -15,8 +15,8 @@ public class IceBreakerFrageConfig {
     @Bean
     CommandLineRunner commandLineRunner(IceBreakerFrageRepository repository) {
         return args -> {
-            IceBreakerFrage erste = new IceBreakerFrage("Der, der oder der Nutella?", "Das");
-            IceBreakerFrage zweite = new IceBreakerFrage("Der, die oder das Nutella?", "Der");
+            IceBreakerFrage erste = IceBreakerFrage.iceBreakerFrage("Der, der oder der Nutella?", "Das", "Der");
+            IceBreakerFrage zweite = IceBreakerFrage.iceBreakerFrage("Der, die oder das Nutella?", "Der", "Das");
 
             repository.saveAll(List.of(erste, zweite));
         };
