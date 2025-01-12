@@ -91,14 +91,14 @@ public class NutzerFilter {
                 "Nutzer: %s", filterID, geschlecht, alterVon, alterBis, wohnort, nutzer);
     }
 
-    public static NutzerFilter filter(String beziehungstyp, String geschlecht, String wohnort, int alterVon, int alterBis) {
+    public static NutzerFilter filter(String beziehungstyp, String geschlecht, String wohnort, int alterVon, int alterBis, NutzerProfil nutzerProfil) {
         NutzerFilter filter = new NutzerFilter();
         filter.setBeziehungstyp(beziehungstyp);
         filter.setGeschlecht(geschlecht);
         filter.setAlterVon(alterVon);
         filter.setAlterBis(alterBis);
         filter.setWohnort(wohnort);
-        filter.setNutzer(new NutzerProfil());
+        filter.setNutzer(nutzerProfil);
         return filter;
     }
 
