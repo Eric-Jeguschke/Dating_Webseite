@@ -14,8 +14,10 @@ public class NutzerProfil {
     private int nutzerID;
 
     private String vorname;
-    private String name;
+    private String nachName;
     private int nutzerAlter;
+
+    private String beziehungstyp;
     private String geschlecht;
     private String wohnort;
 
@@ -37,12 +39,12 @@ public class NutzerProfil {
         this.vorname = vorname;
     }
 
-    public String getName() {
-        return name;
+    public String getNachName() {
+        return nachName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setNachName(String nachName) {
+        this.nachName = nachName;
     }
 
     public int getNutzerAlter() {
@@ -51,6 +53,13 @@ public class NutzerProfil {
 
     public void setNutzerAlter(int alter) {
         this.nutzerAlter = alter;
+    }
+
+    public void setBeziehungstyp(String beziehungstyp){
+        this.beziehungstyp = beziehungstyp;
+    }
+    public String getBeziehungstyp(){
+        return this.beziehungstyp;
     }
 
     public String getGeschlecht() {
@@ -85,14 +94,15 @@ public class NutzerProfil {
                 "Alter: %s \n" +
                 "Geschlecht: %s \n" +
                 "Wohnort: %s \n" +
-                "eMail: %s \n ", nutzerID, vorname, name, nutzerAlter, geschlecht, wohnort, eMail);
+                "eMail: %s \n ", nutzerID, vorname, nachName, nutzerAlter, geschlecht, wohnort, eMail);
     }
 
-    public static NutzerProfil nutzerProfil(String vorname, String name, int alter, String geschlecht, String wohnort, Login eMail) {
+    public static NutzerProfil nutzerProfil(String vorname, String nachName, int alter,String beziehungstyp, String geschlecht, String wohnort, Login eMail) {
         NutzerProfil nutzerProfil = new NutzerProfil();
         nutzerProfil.setVorname(vorname);
-        nutzerProfil.setName(name);
+        nutzerProfil.setNachName(nachName);
         nutzerProfil.setNutzerAlter(alter);
+        nutzerProfil.setBeziehungstyp(beziehungstyp);
         nutzerProfil.setGeschlecht(geschlecht);
         nutzerProfil.setWohnort(wohnort);
         nutzerProfil.seteMail(eMail);
