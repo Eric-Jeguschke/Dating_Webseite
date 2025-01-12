@@ -23,22 +23,16 @@ public class NutzerFilterController {
 
     @PostMapping("/save")
     public String saveFilter(
-            @RequestParam(required = false) String beziehungstyp,
-            @RequestParam(required = false) String geschlecht,
-            @RequestParam(required = false) String wohnort,
-            @RequestParam(required = false) Integer alterVon,
-            @RequestParam(required = false) Integer alterBis,
-            Model model)
-    {
+            @RequestParam String beziehungstyp,
+            @RequestParam String geschlecht,
+            @RequestParam String wohnort,
+            @RequestParam Integer alterVon,
+            @RequestParam Integer alterBis,
+            Model model) {
 
-        if (beziehungstyp == null || geschlecht == null || wohnort == null || alterVon == null || alterBis == null) {
-            model.addAttribute("Fehler", "Bitte füllen Sie alle Felder aus!");
-            return "home";
-        }
         service.saveFilter(beziehungstyp, geschlecht, wohnort, alterVon, alterBis, new NutzerProfil());
 
         return "redirect:/iceBreakerFrage/new";
+
     }
-
-
 }

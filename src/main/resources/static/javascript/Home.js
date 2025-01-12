@@ -52,25 +52,58 @@ function matchSuchen(nutzerID) {
         });
 }
 
-let timerInterval;
-let seconds = 0; // Zählvariable für Sekunden
-
 function startTimer() {
-    // Verstecke den Button und zeige den Timer an
-    document.getElementById('ChatButton').style.display = 'none';
-    document.getElementById('timerContainer').style.display = 'block';
+    let timerInterval;
+    let seconds = 0;
 
-    // Timer startet
+    document.getElementById("MatchSuchen").style.display = "none";
+    document.getElementById("timerContainer").style.display = "block";
+
     timerInterval = setInterval(function() {
         seconds++;
-        let minutes = Math.floor(seconds / 60); // Minuten berechnen
-        let remainingSeconds = seconds % 60; // Übrige Sekunden berechnen
+        // Variablen definieren
+        let minutes = Math.floor(seconds / 60);
+        let remainingSeconds = seconds % 60;
 
         // Formatierung auf "00:00"
-        let formattedMinutes = minutes < 10 ? '0' + minutes : minutes;
-        let formattedSeconds = remainingSeconds < 10 ? '0' + remainingSeconds : remainingSeconds;
+        let formattedMinutes = minutes < 10 ? "0" + minutes : minutes;
+        let formattedSeconds = remainingSeconds < 10 ? "0" + remainingSeconds : remainingSeconds;
 
         // Timer aktualisieren
-        document.getElementById('timer').textContent = formattedMinutes + ':' + formattedSeconds;
-    }, 1000); // Jede Sekunde (1000ms) wird der Timer aktualisiert
+        document.getElementById("timer").textContent = formattedMinutes + ":" + formattedSeconds;
+    }, 1000); // Alle 1000ms (1 Sekunde) wird der Timer aktualisiert
+}
+
+function validateForm() {
+    let beziehungstyp = document.getElementById("Beziehungstyp").value;
+    let geschlecht = document.getElementById("Geschlecht").value;
+    let wohnort = document.getElementById("Ort").value;
+    let alterVon = document.getElementById("AlterVon").value;
+    let alterBis = document.getElementById("AlterBis").value;
+
+    if (!beziehungstyp || !geschlecht || !wohnort || !alterVon || !alterBis) {
+        alert("Bitte füllen Sie alle Felder aus!");
+        return false;
+    }
+
+    if (isNaN(alterVon) || isNaN(alterBis)) {
+        alert("Bitte geben Sie gültige Zahlen für 'alterVon' und 'alterBis' ein!");
+        return false;
+    }
+
+    alterV = parseInt(alterVon);
+    alterB = parseInt(alterBis);
+
+    if (!Number.isInteger(alterV) || !Number.isInteger(alterB)) {
+        alert("Bitte geben Sie eine gültige ganze Zahlen für 'Alter von' und 'Alter bis' ein!");
+        return false;
+    }
+
+    if (alterV > alterB) {
+        alert("'vonAlter' darf nicht größer sein als 'bisAlter'!");
+        return false;
+    }
+
+    startTimer();
+    return true;
 }

@@ -22,11 +22,11 @@
             <button id="ChatButton" onload="getChat()"><span>Hier geht es zum chat</span></button>
         </a>
 
-        <div id="timerContainer" style="display: none;">
+        <div id="timerContainer">
             <span id="timer">00:00</span>
         </div>
 
-        <form action="/nutzerFilter/save" method="post" name="Filter">
+        <form action="/nutzerFilter/save" method="post" name="Filter" onsubmit="return validateForm();">
             <div id="Filter">
                 <h1 id="FilterText">Filter</h1>
                 <label for="Beziehungstyp" id="LabelB">Beziehungstyp</label>
@@ -61,6 +61,11 @@
                 <label for="AlterBis" id="LabelAB">Alter bis</label>
                 <input type="text" name="alterBis" id="AlterBis">
             </div>
+
+            <div th:if="${Fehler != null}" style="color: red;">
+                <p th:text="${Fehler}"></p>
+            </div>
+
             <input type="submit" class="button" onclick="matchSuchen(2)" id="MatchSuchen" value="Match suchen">
         </form>
     </div>
