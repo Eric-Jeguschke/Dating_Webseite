@@ -18,13 +18,22 @@ import javax.xml.crypto.dsig.spec.XPathType;
 public class main {
 	public static void main(String[] args) {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
+        //dummyDaten(applicationContext);
+        ChatRepository chat_datenRepository = applicationContext.getBean(ChatRepository.class);
+        if (chat_datenRepository.findById(1).isEmpty()) {
+            Chat chat = new Chat();
+            chat_datenRepository.save(chat);
+        }
+        chat_datenRepository.findAll().forEach(System.out::println);
+	}
 
+    public static void dummyDaten(ConfigurableApplicationContext applicationContext) {
         Login david = Login.loginDaten("Beispiele@rp.de", "123");
 
         Login manuel = Login.loginDaten("Mustermann@gmail.com", "1234");
 
         LoginRepository login_datenRepository = applicationContext.getBean(LoginRepository.class);
-        ChatRepository chat_datenRepository = applicationContext.getBean(ChatRepository.class);
+
 
         login_datenRepository.save(david);
         login_datenRepository.save(manuel);
@@ -45,14 +54,5 @@ public class main {
 
         nutzerFilterRepository.save(filter1);
         nutzerFilterRepository.save(filter2);
-
-
-        if (chat_datenRepository.findById(1).isEmpty()) {
-            Chat chat = new Chat();
-            chat_datenRepository.save(chat);
-        }
-        System.out.println(login_datenRepository.findById("Beispiele@rp.de").get());
-        System.out.println(chat_datenRepository.findById(1));
-        chat_datenRepository.findAll().forEach(System.out::println);
-	}
+    }
 }
