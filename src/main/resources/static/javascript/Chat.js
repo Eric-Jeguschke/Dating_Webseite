@@ -26,7 +26,7 @@ async function sendMessage(event) {
             alert("nachricht konnte nicht gesendet werden");
             return;
         }
-        await updateMessages(chatId);
+        // await updateMessages(chatId);
         messageField.value = "";
     } catch (error) {
         alert("nachricht konnte nicht gesendet werden");

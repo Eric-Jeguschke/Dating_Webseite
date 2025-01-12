@@ -17,14 +17,7 @@ public class main {
 	public static void main(String[] args) {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
         //dummyDaten(applicationContext);
-        ChatRepository chat_datenRepository = applicationContext.getBean(ChatRepository.class);
-        NutzerProfilRepository p_datenRepository = applicationContext.getBean(NutzerProfilRepository.class);
-        if (chat_datenRepository.findById(1).isEmpty()) {
-            Chat chat = new Chat();
-            chat_datenRepository.save(chat);
-        }
-        chat_datenRepository.findAll().forEach(System.out::println);
-        p_datenRepository.findAll().forEach(System.out::println);
+        dummyChat(applicationContext);
 	}
 
     public static void dummyDaten(ConfigurableApplicationContext applicationContext) {
@@ -54,5 +47,13 @@ public class main {
 
         nutzerFilterRepository.save(filter1);
         nutzerFilterRepository.save(filter2);
+    }
+
+    public static void dummyChat(ConfigurableApplicationContext applicationContext) {
+        ChatRepository chat_datenRepository = applicationContext.getBean(ChatRepository.class);
+        if (chat_datenRepository.findById(1).isEmpty()) {
+            Chat chat = new Chat();
+            chat_datenRepository.save(chat);
+        }
     }
 }
