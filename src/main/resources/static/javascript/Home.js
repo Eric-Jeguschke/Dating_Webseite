@@ -51,3 +51,26 @@ function matchSuchen(nutzerID) {
             alert("Es ist ein Fehler aufgetreten: " + error.message);
         });
 }
+
+let timerInterval;
+let seconds = 0; // Zählvariable für Sekunden
+
+function startTimer() {
+    // Verstecke den Button und zeige den Timer an
+    document.getElementById('ChatButton').style.display = 'none';
+    document.getElementById('timerContainer').style.display = 'block';
+
+    // Timer startet
+    timerInterval = setInterval(function() {
+        seconds++;
+        let minutes = Math.floor(seconds / 60); // Minuten berechnen
+        let remainingSeconds = seconds % 60; // Übrige Sekunden berechnen
+
+        // Formatierung auf "00:00"
+        let formattedMinutes = minutes < 10 ? '0' + minutes : minutes;
+        let formattedSeconds = remainingSeconds < 10 ? '0' + remainingSeconds : remainingSeconds;
+
+        // Timer aktualisieren
+        document.getElementById('timer').textContent = formattedMinutes + ':' + formattedSeconds;
+    }, 1000); // Jede Sekunde (1000ms) wird der Timer aktualisiert
+}
