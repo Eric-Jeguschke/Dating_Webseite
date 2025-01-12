@@ -33,14 +33,14 @@
         </div>
         <div id="Nachrichten">
             <div th:each="nachricht : ${nachrichten}"
-                th:classappend="${nachricht.sender} == '1' ? 'nachricht-right' : (${nachricht.sender} == '2' ?
-                                                                        'nachricht-left' : 'nachricht-center')">
+                th:classappend="${nachricht.sender} == '0' ? 'nachricht-center' : (${nachricht.sender}
+                                == ${chatpartner.getNutzerID()} ? 'nachricht-left' : 'nachricht-right')">
                 <p th:text="${nachricht.show()}">Nachrichtentext</p>
             </div>
         </div>
         <div id="Chat-fußzeile">
             <a href = "IceBreakerFrage.html" th:href="@{/iceBreakerFrage/new}">
-            <button>IceBreaker</button>
+                <button>IceBreaker</button>
             </a>
             <form id="Form" onsubmit="sendMessage(event)">
                 <input id="chatId" type="hidden" name="id" th:value="${chatId}">

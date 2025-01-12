@@ -9,7 +9,6 @@ async function sendMessage(event) {
     const chatId = chatIdField.value;
     const message = messageField.value.trim();
     if (!chatId || !message) {
-        alert("irgendwas fehlt vol.2");
         return;
     }
     try {
@@ -24,30 +23,26 @@ async function sendMessage(event) {
             })
         });
         if (!response.ok) {
-            console.error("fehler beim senden der nachricht vol.2");
-            alert("nachricht konnte nicht gesendet werden vol.2");
+            alert("nachricht konnte nicht gesendet werden");
             return;
         }
-        await updateMessages(chatId);
+        // await updateMessages(chatId);
         messageField.value = "";
     } catch (error) {
-        console.error("fehler beim senden der nachricht");
         alert("nachricht konnte nicht gesendet werden");
     }
 }
 
 async function updateMessages(chatId) {
     try {
-        const response = await fetch("/api/chat/messages?id=${chatId}");
+        const response = await fetch(`/api/chat/messages?id=${chatId}`);
         if (!response.ok) {
-            console.error("fehler beim updaten der nachrichten");
             alert("nachrichten konnten nicht abgerufen werden.");
             return;
         }
         const messages = await response.json();
         const messagesContainer = document.getElementById("Nachrichten");
         if (!messagesContainer) {
-            console.error("Nachrichten-Container (#Nachrichten) nicht gefunden.");
             return;
         }
         messagesContainer.innerHTML = '';
