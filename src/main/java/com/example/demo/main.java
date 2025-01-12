@@ -18,11 +18,13 @@ public class main {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
         //dummyDaten(applicationContext);
         ChatRepository chat_datenRepository = applicationContext.getBean(ChatRepository.class);
+        NutzerProfilRepository p_datenRepository = applicationContext.getBean(NutzerProfilRepository.class);
         if (chat_datenRepository.findById(1).isEmpty()) {
             Chat chat = new Chat();
             chat_datenRepository.save(chat);
         }
         chat_datenRepository.findAll().forEach(System.out::println);
+        p_datenRepository.findAll().forEach(System.out::println);
 	}
 
     public static void dummyDaten(ConfigurableApplicationContext applicationContext) {
