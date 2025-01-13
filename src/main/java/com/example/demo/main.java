@@ -12,12 +12,13 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
+
 @SpringBootApplication
 public class main {
 	public static void main(String[] args) {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
-        //dummyDaten(applicationContext);
-        dummyChat(applicationContext);
+        dummyDaten(applicationContext);
+        //dummyChat(applicationContext);
 	}
 
     public static void dummyDaten(ConfigurableApplicationContext applicationContext) {
@@ -40,13 +41,13 @@ public class main {
         nutzerProfilRepository.save(nutzer1);
         nutzerProfilRepository.save(nutzer2);
 
-        NutzerFilter filter1 = NutzerFilter.filter("liebe", "Männlich", "Köln", 10, 30, nutzer1);
-        NutzerFilter filter2 = NutzerFilter.filter("liebe", "Männlich", "Köln", 10, 30, nutzer2);
+        //NutzerFilter filter1 = NutzerFilter.filter("liebe", "Männlich", "Köln", 10, 30, nutzer1);
+        //NutzerFilter filter2 = NutzerFilter.filter("liebe", "Männlich", "Köln", 10, 30, nutzer2);
 
-        NutzerFilterRepository nutzerFilterRepository = applicationContext.getBean(NutzerFilterRepository.class);
+        //NutzerFilterRepository nutzerFilterRepository = applicationContext.getBean(NutzerFilterRepository.class);
 
-        nutzerFilterRepository.save(filter1);
-        nutzerFilterRepository.save(filter2);
+        //nutzerFilterRepository.save(filter1);
+        //nutzerFilterRepository.save(filter2);
     }
 
     public static void dummyChat(ConfigurableApplicationContext applicationContext) {

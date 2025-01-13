@@ -84,11 +84,12 @@ public class NutzerFilter {
     @Override
     public String toString() {
         return String.format("ID: %d \n" +
+                "Beziehungstyp: %s \n" +
                 "Geschlecht: %s \n" +
                 "AlterVon: %s \n" +
                 "AlterBis: %s \n" +
                 "Wohnort: %s \n" +
-                "Nutzer: %s", filterID, geschlecht, alterVon, alterBis, wohnort, nutzer);
+                "Nutzer: %s", filterID, beziehungstyp, geschlecht, alterVon, alterBis, wohnort, nutzer);
     }
 
     public static NutzerFilter filter(String beziehungstyp, String geschlecht, String wohnort, int alterVon, int alterBis, NutzerProfil nutzerProfil) {

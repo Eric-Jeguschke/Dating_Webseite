@@ -18,12 +18,13 @@ function matchSuchen(nutzerID) {
     const art = document.getElementById("Beziehungstyp").value;
     const geschlecht = document.getElementById("Geschlecht").value;
     const ort = document.getElementById("Ort").value;
-    const alterVon = document.getElementById("AlterVon").textContent;
-    const alterBis = document.getElementById("AlterBis").textContent;
+    const alterVon = document.getElementById("AlterVon").value;
+    const alterBis = document.getElementById("AlterBis").value;
     const filter = {
+        beziehungstyp: art,
+        geschlecht: geschlecht,
         alterVon: alterVon,
         alterBis: alterBis,
-        geschlecht: geschlecht,
         wohnort: ort,
         nutzer: {
             nutzerID: nutzerID // Die Nutzer-ID, die an die Funktion übergeben wurde
