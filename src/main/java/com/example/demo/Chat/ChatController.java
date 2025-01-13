@@ -22,7 +22,6 @@ public class ChatController {
     public String getChat(@RequestParam("id") int chatId, Model model) {
         model.addAttribute("chatpartner", service.getPartner(chatId));
         model.addAttribute("partnerbild", service.getBild(chatId));
-        model.addAttribute("nachrichten", service.getNachrichten(chatId));
         model.addAttribute("chatId", chatId);
         return "Chat";
     }
