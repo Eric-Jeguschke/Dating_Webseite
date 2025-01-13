@@ -17,7 +17,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 public class main {
 	public static void main(String[] args) {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
-        dummyDaten(applicationContext);
+        //dummyDaten(applicationContext);
         //dummyChat(applicationContext);
 	}
 
@@ -32,9 +32,9 @@ public class main {
         login_datenRepository.save(david);
         login_datenRepository.save(manuel);
 
-        NutzerProfil nutzer1 = NutzerProfil.nutzerProfil("david", "Neu", 20, null, "Männlich", "Köln", david);
+        NutzerProfil nutzer1 = NutzerProfil.nutzerProfil("david", "Neu", 20, "Freunde", "Männlich", "Köln", david);
 
-        NutzerProfil nutzer2 = NutzerProfil.nutzerProfil("manuel", "Kretsch", 22, null, "Männlich", "Köln", manuel);
+        NutzerProfil nutzer2 = NutzerProfil.nutzerProfil("manuel", "Kretsch", 22, "Freunde", "Männlich", "Köln", manuel);
 
         NutzerProfilRepository nutzerProfilRepository = applicationContext.getBean(NutzerProfilRepository.class);
 

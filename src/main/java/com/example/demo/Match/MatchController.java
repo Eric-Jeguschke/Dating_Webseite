@@ -29,9 +29,6 @@ public class MatchController {
 
             sucher.setNutzer(nutzerProfil);
             nutzerFilterRepository.save(sucher);
-            //NutzerFilter filter = NutzerFilter.filter(sucher.getBeziehungstyp(), sucher.getGeschlecht(), sucher.getWohnort(), sucher.getAlterVon(), sucher.getAlterBis(), nutzerProfilRepository.findById(sucher.getNutzer().getNutzerID()).get());
-            //nutzerFilterRepository.save(filter);
-            System.out.println("Angekommen \n" + sucher);
             Boolean matchGefunden = matchService.findMatch(sucher);
             if (matchGefunden) {
                 return ResponseEntity.ok("Ein Match wurde gefunden und gespeichert.");
