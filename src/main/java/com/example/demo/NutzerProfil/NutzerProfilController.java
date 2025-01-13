@@ -1,12 +1,11 @@
 package com.example.demo.NutzerProfil;
 
-import com.example.demo.LogIn.Login;
+import com.example.demo.LogIn.LogIn;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 // von Fabian Düsterhöft
@@ -35,7 +34,7 @@ public class NutzerProfilController {
             @RequestParam String wohnort,
             @RequestParam String beziehungstyp,
             @RequestParam String geschlecht,
-            @RequestParam Login eMail) {
+            @RequestParam LogIn eMail) {
         service.saveProfil(vorname, nachname, alter, wohnort, beziehungstyp, geschlecht, eMail);
     }
 }

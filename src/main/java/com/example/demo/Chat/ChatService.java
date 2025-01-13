@@ -4,7 +4,7 @@ import com.example.demo.ChatNachricht.ChatNachricht;
 import com.example.demo.ChatNachricht.ChatNachrichtRepository;
 import com.example.demo.IceBreakerFrage.IceBreakerFrage;
 import com.example.demo.IceBreakerFrage.IceBreakerFrageRepository;
-import com.example.demo.LogIn.Login;
+import com.example.demo.LogIn.LogIn;
 import com.example.demo.Nachricht.Nachricht;
 import com.example.demo.Nachricht.NachrichtRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
@@ -46,7 +46,7 @@ public class ChatService {
     public NutzerProfil getPartner(int chatId) {
         // nur zu testzwecken
         return NutzerProfil.nutzerProfil("filip", "neugebauer", 19, "Freunde",
-                "männlich", "lübeck", Login.loginDaten("dummy", "dummy"));
+                "männlich", "lübeck", LogIn.logInDaten("dummy", "dummy"));
     }
 
     public String getBild(int chatId) {
