@@ -16,6 +16,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain configure(HttpSecurity http) throws Exception {
         http
+                .csrf(csrf -> csrf.disable()) // Deaktiviert CSRF-Schutz
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/register", "css/**", "javascript/**", "/images/**", "/**").permitAll()
                         .anyRequest().authenticated()
