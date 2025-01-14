@@ -1,3 +1,5 @@
+// Autor: Paul Kretzschmar
+
 document.addEventListener("DOMContentLoaded", () => {
     const chatId = document.getElementById("chatId").value;
     const chatpartnerId = document.getElementById("chatpartnerId").value;

@@ -1,5 +1,7 @@
 package com.example.demo.Nachricht;
 
+// Autor: Paul Kretzschmar
+
 public class NachrichtMinimal {
 
     private int sender;
