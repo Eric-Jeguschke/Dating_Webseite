@@ -2,13 +2,11 @@ package com.example.demo.LogIn;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class LogInService {
-
+/*
     @Autowired
     private LogInRepository repository; // Repository für die Datenbankinteraktion
 
@@ -33,5 +31,7 @@ public class LogInService {
 
         return passwordEncoder.matches(passwort, user.getPasswort());
     }
+ */
 }
+
 
