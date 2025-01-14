@@ -33,7 +33,7 @@ public class main {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
         //dummyDaten(applicationContext);
         //dummyChat(applicationContext);
-        //dummyBeispielVoll(applicationContext);
+        dummyBeispielVoll(applicationContext);
     }
 
     public static void dummyDaten(ConfigurableApplicationContext applicationContext) {
@@ -169,7 +169,7 @@ public class main {
                 3, chat1, chatNachricht2, null);
         Nachricht nachricht4 = Nachricht.chatnachrichten(
                 Time.valueOf("10:25:00"), Date.valueOf("2025-01-08"),
-                3, chat1, null, icebreaker2);
+                0, chat1, null, icebreaker2);
         Nachricht nachricht5 = Nachricht.chatnachrichten(
                 Time.valueOf("22:23:15"), Date.valueOf("2027-07-31"),
                 3, chat1, chatNachricht3, null);

@@ -5,10 +5,14 @@ import com.example.demo.ChatNachricht.ChatNachrichtRepository;
 import com.example.demo.IceBreakerFrage.IceBreakerFrage;
 import com.example.demo.IceBreakerFrage.IceBreakerFrageRepository;
 import com.example.demo.LogIn.LogIn;
+import com.example.demo.Match.Match;
+import com.example.demo.Match.MatchRepository;
 import com.example.demo.Nachricht.Nachricht;
 import com.example.demo.Nachricht.NachrichtMinimal;
 import com.example.demo.Nachricht.NachrichtRepository;
+import com.example.demo.NutzerBild.NutzerBildRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
+import com.example.demo.NutzerProfil.NutzerProfilRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -35,22 +39,44 @@ public class ChatService {
     @Autowired
     private final ChatNachrichtRepository chatNachrichtRepository;
 
+    @Autowired
+    private final MatchRepository matchRepository;
+
+    @Autowired
+    private final NutzerProfilRepository nutzerProfilRepository;
+
+    @Autowired
+    private final NutzerBildRepository nutzerBildRepository;
+
     public ChatService(ChatRepository chatRepository, NachrichtRepository nachrichtRepository,
                        IceBreakerFrageRepository iceBreakerFrageRepository,
-                       ChatNachrichtRepository chatNachrichtRepository) {
+                       ChatNachrichtRepository chatNachrichtRepository, MatchRepository matchRepository,
+                       NutzerProfilRepository nutzerProfilRepository, NutzerBildRepository nutzerBildRepository) {
         this.chatRepository = chatRepository;
         this.nachrichtRepository = nachrichtRepository;
         this.iceBreakerFrageRepository = iceBreakerFrageRepository;
         this.chatNachrichtRepository = chatNachrichtRepository;
+        this.matchRepository = matchRepository;
+        this.nutzerProfilRepository = nutzerProfilRepository;
+        this.nutzerBildRepository = nutzerBildRepository;
     }
 
-    public NutzerProfil getPartner(int chatId) {
-        // nur zu testzwecken
-        return NutzerProfil.nutzerProfil("filip", "neugebauer", 19,
-                "männlich", "lübeck", LogIn.logInDaten("dummy", "dummy"));
+    public NutzerProfil getPartner(int chatId, String userEmail) {
+        Chat chat = getChatById(chatId);
+        Match match = matchRepository.findByChat(chat);
+        NutzerProfil eins = nutzerProfilRepository.findById(match.getNutzerID1()).orElseThrow();
+        NutzerProfil zwei = nutzerProfilRepository.findById(match.getNutzerID2()).orElseThrow();
+        String ersteEmail = eins.geteMail().getEmail();
+        if (ersteEmail.equals(userEmail)) {
+            return zwei;
+        } else {
+            return eins;
+        }
     }
 
-    public String getBild(int chatId) {
+    public String getBild(NutzerProfil chatpartner) {
+        // int bild = nutzerBildRepository
+        // Logik für Bild ist noch nicht implementiert. deshalb default
         return "/images/Profil.png";
     }
 
