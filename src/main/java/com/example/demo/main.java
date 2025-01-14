@@ -33,7 +33,7 @@ public class main {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
         //dummyDaten(applicationContext);
         //dummyChat(applicationContext);
-        dummyBeispielVoll(applicationContext);
+        //dummyBeispielVoll(applicationContext);
     }
 
     public static void dummyBeispielVoll(ConfigurableApplicationContext applicationContext) {
