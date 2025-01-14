@@ -24,6 +24,7 @@ public class MatchController {
     @PostMapping("/find")
     public ResponseEntity<String> findMatch(@RequestBody NutzerFilter sucher) {
         try {
+            System.out.println("Ich wurde ausgeführt");
             NutzerProfil nutzerProfil = nutzerProfilRepository.findById(sucher.getNutzer().getNutzerID())
                     .orElseThrow(() -> new RuntimeException("NutzerProfil not found"));
             sucher.setNutzer(nutzerProfil);
