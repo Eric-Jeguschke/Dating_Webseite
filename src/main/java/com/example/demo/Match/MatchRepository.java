@@ -19,4 +19,7 @@ public interface MatchRepository extends CrudRepository<Match, String> {
     public void deleteMatchByNutzerID1(int NutzerID1);
 
 
+    List<Match> findByNutzerID1(int nutzerID1);
+
+    List<Match> findByNutzerID2(int nutzerID2);
 }
