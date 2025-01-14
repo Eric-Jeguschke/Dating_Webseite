@@ -30,29 +30,33 @@ function matchSuchen(nutzerID) {
             nutzerID: nutzerID // Die Nutzer-ID, die an die Funktion übergeben wurde
         }
     };
-    document.getElementById('MatchSuchen').addEventListener('click', async () => {
-        fetch("http://localhost:8080/match/find", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(filter) // JSON-Daten senden
+    // Sicherstellen, dass der Listener nur einmal hinzugefügt wird
+    const button = document.getElementById('MatchSuchen');
+    if (!button.dataset.listenerAdded) {
+        button.addEventListener('click', async () => {
+            fetch("http://localhost:8080/match/find", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(filter) // JSON-Daten senden
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Fehler beim Senden der Anfrage: " + response.statusText);
+                    }
+                    return response.text(); // Erwartet Text-Antwort vom Server
+                })
+                .then(data => {
+                    console.log("Antwort vom Server:", data); // Server-Antwort in der Konsole
+                    alert(data); // Zeige die Antwort dem Nutzer
+                })
+                .catch(error => {
+                    console.error("Fehler:", error); // Fehler im Client loggen
+                    alert("Es ist ein Fehler aufgetreten: " + error.message);
+                });
         })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error("Fehler beim Senden der Anfrage: " + response.statusText);
-                }
-                return response.text(); // Erwartet Text-Antwort vom Server
-            })
-            .then(data => {
-                console.log("Antwort vom Server:", data); // Server-Antwort in der Konsole
-                alert(data); // Zeige die Antwort dem Nutzer
-            })
-            .catch(error => {
-                console.error("Fehler:", error); // Fehler im Client loggen
-                alert("Es ist ein Fehler aufgetreten: " + error.message);
-            });
-    })
+    }
 }
 
 function startTimer() {
