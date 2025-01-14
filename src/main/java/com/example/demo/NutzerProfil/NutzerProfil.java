@@ -25,7 +25,8 @@ public class NutzerProfil {
     @JoinColumn(name = "eMail_fk")
     private Login eMail;
 
-    public NutzerProfil() {}
+    public NutzerProfil() {
+    }
 
     public int getNutzerID() {
         return nutzerID;
@@ -55,10 +56,11 @@ public class NutzerProfil {
         this.nutzerAlter = alter;
     }
 
-    public void setBeziehungstyp(String beziehungstyp){
+    public void setBeziehungstyp(String beziehungstyp) {
         this.beziehungstyp = beziehungstyp;
     }
-    public String getBeziehungstyp(){
+
+    public String getBeziehungstyp() {
         return this.beziehungstyp;
     }
 
@@ -97,7 +99,7 @@ public class NutzerProfil {
                 "eMail: %s \n ", nutzerID, vorname, nachName, nutzerAlter, geschlecht, wohnort, eMail);
     }
 
-    public static NutzerProfil nutzerProfil(String vorname, String nachName, int alter,String beziehungstyp, String geschlecht, String wohnort, Login eMail) {
+    public static NutzerProfil nutzerProfil(String vorname, String nachName, int alter, String beziehungstyp, String geschlecht, String wohnort, Login eMail) {
         NutzerProfil nutzerProfil = new NutzerProfil();
         nutzerProfil.setVorname(vorname);
         nutzerProfil.setNachName(nachName);
