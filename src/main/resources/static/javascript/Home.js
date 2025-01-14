@@ -18,59 +18,80 @@ function matchSuchen(nutzerID) {
     const art = document.getElementById("Beziehungstyp").value;
     const geschlecht = document.getElementById("Geschlecht").value;
     const ort = document.getElementById("Ort").value;
-    const alterVon = document.getElementById("AlterVon").textContent;
-    const alterBis = document.getElementById("AlterBis").textContent;
+    const alterVon = document.getElementById("AlterVon").value;
+    const alterBis = document.getElementById("AlterBis").value;
     const filter = {
+        beziehungstyp: art,
+        geschlecht: geschlecht,
         alterVon: alterVon,
         alterBis: alterBis,
-        geschlecht: geschlecht,
         wohnort: ort,
         nutzer: {
             nutzerID: nutzerID // Die Nutzer-ID, die an die Funktion übergeben wurde
         }
     };
+    // Sende die Anfrage an den Spring-Backend-Controller
     fetch("http://localhost:8080/match/find", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify(filter) // JSON-Daten senden
+        body: JSON.stringify(filter) // Konvertiere das JSON-Objekt in einen String
     })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Fehler beim Senden der Anfrage: " + response.statusText);
-            }
-            return response.text(); // Erwartet Text-Antwort vom Server
-        })
-        .then(data => {
-            console.log("Antwort vom Server:", data); // Server-Antwort in der Konsole
-            alert(data); // Zeige die Antwort dem Nutzer
-        })
-        .catch(error => {
-            console.error("Fehler:", error); // Fehler im Client loggen
-            alert("Es ist ein Fehler aufgetreten: " + error.message);
-        });
 }
 
-let timerInterval;
-let seconds = 0; // Zählvariable für Sekunden
-
 function startTimer() {
-    // Verstecke den Button und zeige den Timer an
-    document.getElementById('ChatButton').style.display = 'none';
-    document.getElementById('timerContainer').style.display = 'block';
+    let timerInterval;
+    let seconds = 0;
 
-    // Timer startet
+    document.getElementById("MatchSuchen").style.display = "none";
+    document.getElementById("timerContainer").style.display = "block";
+
     timerInterval = setInterval(function() {
         seconds++;
-        let minutes = Math.floor(seconds / 60); // Minuten berechnen
-        let remainingSeconds = seconds % 60; // Übrige Sekunden berechnen
+        // Variablen definieren
+        let minutes = Math.floor(seconds / 60);
+        let remainingSeconds = seconds % 60;
 
         // Formatierung auf "00:00"
-        let formattedMinutes = minutes < 10 ? '0' + minutes : minutes;
-        let formattedSeconds = remainingSeconds < 10 ? '0' + remainingSeconds : remainingSeconds;
+        let formattedMinutes = minutes < 10 ? "0" + minutes : minutes;
+        let formattedSeconds = remainingSeconds < 10 ? "0" + remainingSeconds : remainingSeconds;
 
         // Timer aktualisieren
-        document.getElementById('timer').textContent = formattedMinutes + ':' + formattedSeconds;
-    }, 1000); // Jede Sekunde (1000ms) wird der Timer aktualisiert
+        document.getElementById("timer").textContent = formattedMinutes + ":" + formattedSeconds;
+    }, 1000); // Alle 1000ms (1 Sekunde) wird der Timer aktualisiert
+}
+
+function validateForm() {
+    let beziehungstyp = document.getElementById("Beziehungstyp").value;
+    let geschlecht = document.getElementById("Geschlecht").value;
+    let wohnort = document.getElementById("Ort").value;
+    let alterVon = document.getElementById("AlterVon").value;
+    let alterBis = document.getElementById("AlterBis").value;
+
+    if (!beziehungstyp || !geschlecht || !wohnort || !alterVon || !alterBis) {
+        alert("Bitte füllen Sie alle Felder aus!");
+        return false;
+    }
+
+    if (isNaN(alterVon) || isNaN(alterBis)) {
+        alert("Bitte geben Sie gültige Zahlen für 'alterVon' und 'alterBis' ein!");
+        return false;
+    }
+
+    alterV = parseInt(alterVon);
+    alterB = parseInt(alterBis);
+
+    if (!Number.isInteger(alterV) || !Number.isInteger(alterB)) {
+        alert("Bitte geben Sie eine gültige ganze Zahlen für 'Alter von' und 'Alter bis' ein!");
+        return false;
+    }
+
+    if (alterV > alterB) {
+        alert("'vonAlter' darf nicht größer sein als 'bisAlter'!");
+        return false;
+    }
+
+    startTimer();
+    return true;
 }
