@@ -1,7 +1,6 @@
 package com.example.demo.Chat;
 
 import com.example.demo.NutzerProfil.NutzerProfil;
-import com.example.demo.NutzerProfil.NutzerProfilRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
