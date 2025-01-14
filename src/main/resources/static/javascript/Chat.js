@@ -1,3 +1,5 @@
+// Autor: Paul Kretzschmar
+
 document.addEventListener("DOMContentLoaded", () => {
     const chatId = document.getElementById("chatId").value;
     const chatpartnerId = document.getElementById("chatpartnerId").value;
@@ -6,46 +8,44 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("Form").addEventListener("submit", (event) => {
         sendMessage(event, sendenButton, chatpartnerId);
     });
+    // Websocket, um Nachrichten direkt zu empfangen
+    const socket = new WebSocket(`ws://localhost:8080/chat/${chatId}`);
+    socket.addEventListener("message", (event) => {
+        updateMessages(chatId, chatpartnerId);
+    });
 });
 
 async function sendMessage(event, sendenButton, chatpartnerId) {
-    event.preventDefault(); // Standardformverhalten unterbinden
+    event.preventDefault();
     sendenButton.disabled = true;
-
-    const chatIdField = document.getElementById("chatId");
-    const messageField = document.getElementById("Textfeld");
-
-    if (!chatIdField || !messageField) {
+    const chatIdFeld = document.getElementById("chatId");
+    const messageFeld = document.getElementById("Textfeld");
+    if (!chatIdFeld || !messageFeld) {
         console.error("irgendwas fehlt");
         sendenButton.disabled = false;
         return;
     }
-
-    const chatId = chatIdField.value;
-    const message = messageField.value.trim();
-
+    const chatId = chatIdFeld.value;
+    const message = messageFeld.value.trim();
     if (!chatId || !message || message.length > 500) {
-        alert("Nachricht ungültig oder zu lang.");
+        console.error("irgendwas fehlt, oder zu lang");
         sendenButton.disabled = false;
         return;
     }
-
     try {
         const response = await fetch("/api/chat/send", {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: new URLSearchParams({ id: chatId, message: message })
         });
-
         if (!response.ok) {
             console.error("Fehler beim Senden:", response.status);
             alert(`Nachricht konnte nicht gesendet werden. Status: ${response.status}`);
             sendenButton.disabled = false;
             return;
         }
-
         await updateMessages(chatId, chatpartnerId);
-        messageField.value = "";
+        messageFeld.value = "";
     } catch (error) {
         alert("Nachricht konnte nicht gesendet werden.");
     } finally {
@@ -57,21 +57,14 @@ async function updateMessages(chatId, chatpartnerId) {
     try {
         const response = await fetch(`/api/chat/messages?id=${chatId}`);
         if (!response.ok) {
-            alert("Nachrichten konnten nicht abgerufen werden");
+            alert("nachrichten konnten nicht gefetched werden");
             return;
         }
         const messages = await response.json();
         const messagesContainer = document.getElementById("Nachrichten");
-        if (!messagesContainer) {
-            alert("Nachrichten-Container (#Nachrichten) nicht gefunden");
-            return;
-        }
-
         messagesContainer.innerHTML = "";
-
         messages.forEach(nachricht => {
             const messageElement = document.createElement("div");
-
             if (nachricht.sender === 0) {
                 messageElement.className = "nachricht-center";
             } else if (nachricht.sender === chatpartnerId) {
@@ -79,17 +72,13 @@ async function updateMessages(chatId, chatpartnerId) {
             } else {
                 messageElement.className = "nachricht-right";
             }
-
             const textElement = document.createElement("p");
-            textElement.textContent = nachricht.message;
+            textElement.innerHTML = nachricht.message.replace(/\n/g, "<br>");
             messageElement.appendChild(textElement);
-
             messagesContainer.appendChild(messageElement);
         });
-
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
     } catch (error) {
-        alert("Nachrichten konnten nicht abgerufen werden");
+        alert("nachrichten konnten nicht abgerufen werden");
     }
 }

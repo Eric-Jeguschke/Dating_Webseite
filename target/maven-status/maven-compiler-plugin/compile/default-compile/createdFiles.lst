@@ -11,6 +11,7 @@ com\example\demo\NutzerProfil\NutzerProfil.class
 com\example\demo\Match\MatchController.class
 com\example\demo\NutzerFilter\NutzerFilter.class
 com\example\demo\LogIn\LogInService.class
+com\example\demo\Security\SecurityConfig.class
 com\example\demo\IceBreakerFrage\IceBreakerFrageRepository.class
 com\example\demo\NutzerFilter\NutzerFilterService.class
 com\example\demo\IceBreakerFragenPool\IceBreakerFragePoolController.class
@@ -31,6 +32,7 @@ com\example\demo\Chat\ChatRepository.class
 com\example\demo\IceBreakerFrage\IceBreakerFrageService.class
 com\example\demo\Match\Match.class
 com\example\demo\IceBreakerFrage\IceBreakerFrage.class
+com\example\demo\Security\CustomUserDetailsService.class
 com\example\demo\Home\HomeController.class
 com\example\demo\NutzerFilter\NutzerFilterController.class
 com\example\demo\Chat\ChatService.class
