@@ -68,21 +68,22 @@ public class ChatService {
         NutzerProfil zwei = nutzerProfilRepository.findById(match.getNutzerID2()).orElseThrow();
         String ersteEmail = eins.geteMail().getEmail();
         if (ersteEmail.equals(userEmail)) {
+            System.out.println(zwei.getVorname() + " ist der Partner");
             return zwei;
         } else {
+            System.out.println(eins.getVorname() + " ist der Partner");
             return eins;
         }
     }
 
     public String getBild(NutzerProfil chatpartner) {
-        // int bild = nutzerBildRepository
+        // bild = nutzerBildRepository.findByNutzerProfil(chatpartner);
         // Logik für Bild ist noch nicht implementiert. deshalb default
         return "/images/Profil.png";
     }
 
     public List<Nachricht> getNachrichten(int chatId) {
         Chat chat = getChatById(chatId);
-        // generateTestNachrichten(chat);
         List<Nachricht> nachrichten = nachrichtRepository.findAllByChat(chat);
         nachrichten.sort((n1, n2) -> {
             int datumVergleich = n1.getDatum().compareTo(n2.getDatum());
@@ -122,35 +123,5 @@ public class ChatService {
 
     public Chat getChatById(int chatId) {
         return chatRepository.findById(chatId).orElseThrow();
-    }
-
-    public void generateTestNachrichten(Chat chat) {
-        ChatNachricht chatNachricht1 = new ChatNachricht();
-        chatNachricht1.setText("hey philip, hast du dich beim namen vertippt?");
-        ChatNachricht chatNachricht2 = new ChatNachricht();
-        chatNachricht2.setText("ne, ich möchte mich jetzt mit f schreiben");
-        IceBreakerFrage iceBreaker = IceBreakerFrage.iceBreakerFrage(
-                "hier könnte erics frage stehen",
-                "eric ist aber alkoholiker",
-                "er selbst verneint es aber"
-        );
-
-        saveIceBreakerFrage(iceBreaker);
-        saveChatNachricht(chatNachricht1);
-        saveChatNachricht(chatNachricht2);
-
-        Nachricht nachricht0 = Nachricht.chatnachrichten(
-                Time.valueOf("10:10:00"), Date.valueOf("2025-01-08"),
-                0, chat, null, iceBreaker);
-        Nachricht nachricht1 = Nachricht.chatnachrichten(
-                Time.valueOf("10:15:00"), Date.valueOf("2025-01-08"),
-                1, chat, chatNachricht1, null);
-        Nachricht nachricht2 = Nachricht.chatnachrichten(
-                Time.valueOf("10:20:00"), Date.valueOf("2025-01-08"),
-                2, chat, chatNachricht2, null);
-
-        saveNachricht(nachricht0);
-        saveNachricht(nachricht1);
-        saveNachricht(nachricht2);
     }
 }

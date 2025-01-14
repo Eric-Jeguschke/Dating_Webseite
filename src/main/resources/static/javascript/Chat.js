@@ -66,7 +66,7 @@ async function updateMessages(chatId, chatpartnerId) {
                 messageElement.className = "nachricht-right";
             }
             const textElement = document.createElement("p");
-            textElement.textContent = nachricht.message;
+            textElement.innerHTML = nachricht.message.replace(/\n/g, "<br>");
             messageElement.appendChild(textElement);
             messagesContainer.appendChild(messageElement);
         });
