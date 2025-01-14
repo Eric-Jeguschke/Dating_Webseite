@@ -6,6 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("Form").addEventListener("submit", (event) => {
         sendMessage(event, sendenButton, chatpartnerId);
     });
+    // Websocket, um Nachrichten direkt zu empfangen
+    const socket = new WebSocket(`ws://localhost:8080/chat/${chatId}`);
+    socket.addEventListener("message", (event) => {
+        updateMessages(chatId, chatpartnerId);
+    });
 });
 
 async function sendMessage(event, sendenButton, chatpartnerId) {
