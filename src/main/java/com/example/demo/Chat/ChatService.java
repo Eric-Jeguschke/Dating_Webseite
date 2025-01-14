@@ -46,7 +46,7 @@ public class ChatService {
 
     public NutzerProfil getPartner(int chatId) {
         // nur zu testzwecken
-        return NutzerProfil.nutzerProfil("filip", "neugebauer", 19, "Freunde",
+        return NutzerProfil.nutzerProfil("filip", "neugebauer", 19,
                 "männlich", "lübeck", LogIn.logInDaten("dummy", "dummy"));
     }
 

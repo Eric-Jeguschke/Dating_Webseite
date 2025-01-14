@@ -17,7 +17,6 @@ public class NutzerProfil {
     private String nachName;
     private int nutzerAlter;
 
-    private String beziehungstyp;
     private String geschlecht;
     private String wohnort;
 
@@ -55,12 +54,7 @@ public class NutzerProfil {
         this.nutzerAlter = alter;
     }
 
-    public void setBeziehungstyp(String beziehungstyp){
-        this.beziehungstyp = beziehungstyp;
-    }
-    public String getBeziehungstyp(){
-        return this.beziehungstyp;
-    }
+
 
     public String getGeschlecht() {
         return geschlecht;
@@ -97,12 +91,11 @@ public class NutzerProfil {
                 "eMail: %s \n ", nutzerID, vorname, nachName, nutzerAlter, geschlecht, wohnort, eMail);
     }
 
-    public static NutzerProfil nutzerProfil(String vorname, String nachName, int alter, String beziehungstyp, String geschlecht, String wohnort, LogIn eMail) {
+    public static NutzerProfil nutzerProfil(String vorname, String nachName, int alter, String geschlecht, String wohnort, LogIn eMail) {
         NutzerProfil nutzerProfil = new NutzerProfil();
         nutzerProfil.setVorname(vorname);
         nutzerProfil.setNachName(nachName);
         nutzerProfil.setNutzerAlter(alter);
-        nutzerProfil.setBeziehungstyp(beziehungstyp);
         nutzerProfil.setGeschlecht(geschlecht);
         nutzerProfil.setWohnort(wohnort);
         nutzerProfil.seteMail(eMail);

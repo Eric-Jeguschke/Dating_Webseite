@@ -47,9 +47,9 @@ public class main {
         login_datenRepository.save(david);
         login_datenRepository.save(manuel);
 
-        NutzerProfil nutzer1 = NutzerProfil.nutzerProfil("david", "Neu", 20, "Freunde", "Männlich", "Köln", david);
+        NutzerProfil nutzer1 = NutzerProfil.nutzerProfil("david", "Neu", 20, "Männlich", "Köln", david);
 
-        NutzerProfil nutzer2 = NutzerProfil.nutzerProfil("manuel", "Kretsch", 22, "Freunde", "Männlich", "Köln", manuel);
+        NutzerProfil nutzer2 = NutzerProfil.nutzerProfil("manuel", "Kretsch", 22, "Männlich", "Köln", manuel);
 
         NutzerProfilRepository nutzerProfilRepository = applicationContext.getBean(NutzerProfilRepository.class);
 
@@ -84,9 +84,9 @@ public class main {
         login_datenRepository.save(felepe);
         login_datenRepository.save(manuel);
 
-        NutzerProfil nutzer1 = NutzerProfil.nutzerProfil("David", "Neu", 20, "Freunde", "Männlich", "Köln", david);
-        NutzerProfil nutzer2 = NutzerProfil.nutzerProfil("Felepe", "Philip", 18,"Freunde",  "Weiblich", "Köln", felepe);
-        NutzerProfil nutzer3 = NutzerProfil.nutzerProfil("Manuel", "Kretsch", 22,"Freunde",  "Männlich", "Köln", manuel);
+        NutzerProfil nutzer1 = NutzerProfil.nutzerProfil("David", "Neu", 20, "Männlich", "Köln", david);
+        NutzerProfil nutzer2 = NutzerProfil.nutzerProfil("Felepe", "Philip", 18,  "Weiblich", "Köln", felepe);
+        NutzerProfil nutzer3 = NutzerProfil.nutzerProfil("Manuel", "Kretsch", 22,  "Männlich", "Köln", manuel);
 
         NutzerProfilRepository nutzerProfilRepository = applicationContext.getBean(NutzerProfilRepository.class);
 

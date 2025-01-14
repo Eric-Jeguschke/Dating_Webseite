@@ -20,13 +20,12 @@ public class NutzerProfilService {
         this.nutzerProfilRepository = repository;
     }
 
-    public void saveProfil(String vorname, String nachName, int alter,String beziehungstyp, String geschlecht, String wohnort, LogIn eMail){
+    public void saveProfil(String vorname, String nachName, int alter, String geschlecht, String wohnort, LogIn eMail){
         NutzerProfil profil = NutzerProfil.nutzerProfil(
                 vorname,
                 nachName,
                 alter,
                 geschlecht,
-                beziehungstyp,
                 wohnort,
                 eMail);
         nutzerProfilRepository.save(profil);
