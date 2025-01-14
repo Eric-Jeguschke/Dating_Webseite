@@ -74,7 +74,7 @@ public class main {
     }
 
     public static void dummyBeispielVoll(ConfigurableApplicationContext applicationContext) {
-        LogIn david = LogIn.logInDaten("", "");
+        LogIn david = LogIn.logInDaten("123", "123");
         LogIn felepe = LogIn.logInDaten("1", "1");
         LogIn manuel = LogIn.logInDaten("12@12", "12");
 

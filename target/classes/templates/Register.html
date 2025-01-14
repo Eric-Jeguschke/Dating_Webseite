@@ -25,7 +25,7 @@
     <span></span>
     <div id="Content">
         <div class="mb-3">
-            <form action="#" th:action="@{/register}" method="post">
+            <form action="/register" method="post">
                 <label for="eMail" class="form-label">E-mail:</label>
                 <div class="input-group">
                     <input type="text" class="form-control" id="eMail" placeholder="Gib deine E-Mail ein">
@@ -44,7 +44,7 @@
                     <input type="password" class="form-control" id="password_2" placeholder="Bestätige dein Passwort">
                 </div>
                 <a href="LogIn.html" th:href="@{/}">
-                    <button type="button" class="btn">registrieren</button>
+                    Zurück zum Login
                 </a>
             </form>
         </div>

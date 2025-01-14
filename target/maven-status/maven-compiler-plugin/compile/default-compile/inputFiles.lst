@@ -7,12 +7,10 @@ C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\ja
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\ChatNachricht\ChatNachrichtRepository.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\Home\HomeController.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\IceBreakerFrage\IceBreakerFrage.java
-C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\IceBreakerFrage\IceBreakerFrageConfig.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\IceBreakerFrage\IceBreakerFrageController.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\IceBreakerFrage\IceBreakerFrageRepository.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\IceBreakerFrage\IceBreakerFrageService.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\IceBreakerFragenPool\IceBreakerFragePool.java
-C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\IceBreakerFragenPool\IceBreakerFragePoolConfig.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\IceBreakerFragenPool\IceBreakerFragePoolController.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\IceBreakerFragenPool\IceBreakerFragePoolRepository.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\IceBreakerFragenPool\IceBreakerFragePoolService.java
@@ -26,11 +24,11 @@ C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\ja
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\Match\MatchRepository.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\Match\MatchService.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\Nachricht\Nachricht.java
+C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\Nachricht\NachrichtMinimal.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\Nachricht\NachrichtRepository.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\NutzerBild\NutzerBild.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\NutzerBild\NutzerBildRepository.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\NutzerFilter\NutzerFilter.java
-C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\NutzerFilter\NutzerFilterConfig.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\NutzerFilter\NutzerFilterController.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\NutzerFilter\NutzerFilterRepository.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\NutzerFilter\NutzerFilterService.java
@@ -38,5 +36,6 @@ C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\ja
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\NutzerProfil\NutzerProfilController.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\NutzerProfil\NutzerProfilRepository.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\NutzerProfil\NutzerProfilService.java
+C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\Security\CustomUserDetailsService.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\Security\SecurityConfig.java
 C:\Users\ericj\OneDrive\Dokumente\Studium\Semester 3\SWE\IceBreaker2\src\main\java\com\example\demo\VerwischungsFilter\VerwischungsFilterController.java

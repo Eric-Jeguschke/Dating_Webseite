@@ -28,8 +28,7 @@ public class HomeController {
     public String showHome(HttpSession session, Model model) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userEmail = authentication.getName();
-        System.out.println(userEmail + " ist der Benutzer");
-
+        System.out.println("Der User " + userEmail + " ist eingeloggt!!");
         NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
         if (nutzerProfil != null) {
             NutzerFilter filter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerProfil).orElse(null);

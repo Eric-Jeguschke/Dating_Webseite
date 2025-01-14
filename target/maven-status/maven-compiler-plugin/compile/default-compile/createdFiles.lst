@@ -17,7 +17,6 @@ com\example\demo\IceBreakerFragenPool\IceBreakerFragePoolController.class
 com\example\demo\IceBreakerFrage\IceBreakerFrageController.class
 com\example\demo\IceBreakerFragenPool\IceBreakerFragePoolService.class
 com\example\demo\NutzerBild\NutzerBild.class
-com\example\demo\IceBreakerFrage\IceBreakerFrageConfig.class
 com\example\demo\IceBreakerFragenPool\IceBreakerFragePoolRepository.class
 com\example\demo\Match\MatchRepository.class
 com\example\demo\ChatNachricht\ChatNachricht.class
@@ -27,9 +26,7 @@ com\example\demo\Chat\Chat.class
 com\example\demo\Nachricht\Nachricht.class
 com\example\demo\NutzerProfil\NutzerProfilService.class
 com\example\demo\VerwischungsFilter\VerwischungsFilterController.class
-com\example\demo\IceBreakerFragenPool\IceBreakerFragePoolConfig.class
 com\example\demo\NutzerProfil\NutzerProfilController.class
-com\example\demo\NutzerFilter\NutzerFilterConfig.class
 com\example\demo\Chat\ChatRepository.class
 com\example\demo\IceBreakerFrage\IceBreakerFrageService.class
 com\example\demo\Match\Match.class
