@@ -56,10 +56,10 @@ public class main {
         nutzerProfilRepository.save(nutzer1);
         nutzerProfilRepository.save(nutzer2);
 
-        NutzerFilter filter1 = NutzerFilter.filter("Freunde", "Männlich", "Köln", 18, 30, nutzer1);
-        NutzerFilter filter2 = NutzerFilter.filter("Freunde", "Männlich", "Köln", 18, 30, nutzer2);
+        //NutzerFilter filter1 = NutzerFilter.filter("Freunde", "Männlich", "Köln", 18, 30, nutzer1);
+        //NutzerFilter filter2 = NutzerFilter.filter("Freunde", "Männlich", "Köln", 18, 30, nutzer2);
 
-        NutzerFilterRepository nutzerFilterRepository = applicationContext.getBean(NutzerFilterRepository.class);
+        //NutzerFilterRepository nutzerFilterRepository = applicationContext.getBean(NutzerFilterRepository.class);
 
         //nutzerFilterRepository.save(filter1);
         //nutzerFilterRepository.save(filter2);
