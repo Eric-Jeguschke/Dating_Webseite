@@ -28,6 +28,8 @@ public class MatchService {
     private ChatRepository chat;
     @Autowired
     private NutzerFilterRepository nutzerFilterRepository;
+    @Autowired
+    private NutzerProfilRepository nutzerProfilRepository;
 
     public Boolean findMatch(NutzerFilter sucher) {
         List<Match> gefunden = match.findMatchOhneZweitenNutzer();
@@ -69,5 +71,16 @@ public class MatchService {
         Match match = Match.match(sucher.getNutzer().getNutzerID(), -1, 0, null);
         this.match.save(match);
         return false;
+    }
+
+    public void nutzerFilterSpeichern(NutzerFilter nutzerFilter) {
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findById(nutzerFilter.getNutzer().getNutzerID())
+                .orElseThrow(() -> new RuntimeException("NutzerProfil not found"));
+        nutzerFilter.setNutzer(nutzerProfil);
+        NutzerFilter filterd = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerProfil);
+        if (filterd != null) {
+            nutzerFilter.setFilterID(filterd.getFilterID());
+        }
+        nutzerFilterRepository.save(nutzerFilter);
     }
 }
