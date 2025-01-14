@@ -26,9 +26,9 @@ public class MatchController {
         try {
             NutzerProfil nutzerProfil = nutzerProfilRepository.findById(sucher.getNutzer().getNutzerID())
                     .orElseThrow(() -> new RuntimeException("NutzerProfil not found"));
-
             sucher.setNutzer(nutzerProfil);
             nutzerFilterRepository.save(sucher);
+            System.out.println("Angekommen \n" + sucher);
             Boolean matchGefunden = matchService.findMatch(sucher);
             if (matchGefunden) {
                 return ResponseEntity.ok("Ein Match wurde gefunden und gespeichert.");
