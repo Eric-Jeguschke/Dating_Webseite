@@ -50,7 +50,7 @@ public class MatchService {
                     nutzerr.getNutzerAlter() <= sucher.getAlterBis() &&
                     nutzerr.getWohnort().equals(sucher.getWohnort())) {
 
-                NutzerFilter nutzerrFilter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerr);
+                NutzerFilter nutzerrFilter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerr).orElse(null);
                 NutzerProfil sucherProfil = sucher.getNutzer();
                 if (sucherProfil.getGeschlecht().equals(nutzerrFilter.getGeschlecht()) &&
                         sucherProfil.getNutzerAlter() >= nutzerrFilter.getAlterVon() &&

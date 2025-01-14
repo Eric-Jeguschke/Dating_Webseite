@@ -1,18 +1,14 @@
 package com.example.demo.LogIn;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 @CrossOrigin
 @Controller
 public class LogInController {
-
-
 
     LogInService service;
 
@@ -22,19 +18,9 @@ public class LogInController {
     }
 
 
-    @GetMapping("/")
+    @GetMapping("/login")
     public String getLogIn() {
         return "LogIn";
-    }
-
-    @PostMapping("/login")
-    public String loginUser(String eMail, String passwort, Model model) {
-        if (service.login(eMail, passwort)) {
-            return "redirect:/Home";
-        } else {
-            model.addAttribute("error", "Falsche E-Mail oder Passwort");
-            return "LogIn";
-        }
     }
 
     @GetMapping("/register")
@@ -53,8 +39,4 @@ public class LogInController {
         }
     }
 
-    @GetMapping("/login")
-    public String login() {
-        return "LogIn";
-    }
 }

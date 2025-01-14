@@ -25,22 +25,22 @@
     <span></span>
     <div id="Content">
         <div class="mb-3">
-            <form action="#" th:action="@{/login}" method="post">
+            <form action="/login" method="post">
                 <label for="eMail" class="form-label">E-mail</label>
 
 
                 <div class="input-group">
-                    <input type="text" class="form-control" id="eMail" placeholder="Gib deine E-Mail ein">
+                    <input type="text" class="form-control" id="eMail" name="username" placeholder="Gib deine E-Mail ein">
                 </div>
 
-                <label for="password" class="form-label">Passwort</label>
+                <label for="passwort" class="form-label">Passwort</label>
                 <div class="input-group">
 
-                    <input type="password" class="form-control" id="password" placeholder="Gib dein Passwort ein">
+                    <input type="password" class="form-control" id="passwort" name="password" placeholder="Gib dein Passwort ein">
                 </div>
-                <a href="Profil.html" th:href="@{/home}">
-                    <button type="button" class="btn">Einloggen</button>
-                </a>
+                <button type="submit" class="btn">Einloggen</button>
+
+                <p th:if="${error}" class="error-message" th:text="${error}"></p>
 
                 <a href="Register.html" th:href="@{/register}">
                     <br>Registrieren</br>

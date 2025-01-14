@@ -16,7 +16,7 @@ public class LogInService {
 
     public boolean register(LogIn user) {
 
-        if (repository.existsById(user.geteMail())) {
+        if (repository.existsById(user.getEmail())) {
             return false;
         }
         user.setPasswort(passwordEncoder.encode(user.getPasswort()));
@@ -25,14 +25,7 @@ public class LogInService {
         return true;
     }
 
-    public boolean login(String eMail, String passwort) {
-        LogIn user = repository.findById(eMail).orElse(null);
-        if (user == null) {
-            return false;
-        }
 
-        return passwordEncoder.matches(passwort, user.getPasswort());
-    }
 
 }
 
