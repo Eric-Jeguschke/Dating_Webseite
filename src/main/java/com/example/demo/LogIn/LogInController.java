@@ -29,7 +29,7 @@ public class LogInController {
 
     @PostMapping("/login")
     public String loginUser(String eMail, String passwort, Model model) {
-        if (1 == 1) {
+        if (service.login(eMail, passwort)) {
             return "redirect:/Home";
         } else {
             model.addAttribute("error", "Falsche E-Mail oder Passwort");
@@ -45,7 +45,7 @@ public class LogInController {
 
     @PostMapping("/register")
     public String registerUser(@ModelAttribute("user") LogIn user, Model model) {
-        if (1 == 1) {
+        if (service.register(user)) {
             return "redirect:/Login";
         } else {
             model.addAttribute("error", "E-Mail bereits registriert");
