@@ -16,7 +16,7 @@
 <body>
 <header>
     <span>IceBreaker</span>
-    <a href = "Profil.html" th:href="@{/profil}">
+    <a href="Profil.html" th:href="@{/profil}">
         <img id="Profil" src="../static/images/Profil.png" alt="Profil" th:src="@{/images/Profil.png}">
     </a>
 </header>
@@ -25,26 +25,27 @@
     <span></span>
     <div id="Content">
         <div class="mb-3">
-            <label for="eMail" class="form-label">E-mail</label>
+            <form action="#" th:action="@{/login}" method="post">
+                <label for="eMail" class="form-label">E-mail</label>
 
 
-            <div class="input-group">
-                <input type="text" class="form-control" id="eMail" placeholder="Gib deine E-Mail ein">
-            </div>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="eMail" placeholder="Gib deine E-Mail ein">
+                </div>
 
-            <label for="password" class="form-label">Passwort</label>
-            <div class="input-group">
+                <label for="password" class="form-label">Passwort</label>
+                <div class="input-group">
 
-                <input type="password" class="form-control" id="password" placeholder="Gib dein Passwort ein">
-            </div>
-            <a href = "Profil.html" th:href="@{/home}">
-            <button type="button" class="btn">Einloggen</button>
-            </a>
+                    <input type="password" class="form-control" id="password" placeholder="Gib dein Passwort ein">
+                </div>
+                <a href="Profil.html" th:href="@{/home}">
+                    <button type="button" class="btn">Einloggen</button>
+                </a>
 
-            <a href = "Register.html" th:href="@{/register}">
-                <br>Registrieren</br>
-            </a>
-
+                <a href="Register.html" th:href="@{/register}">
+                    <br>Registrieren</br>
+                </a>
+            </form>
         </div>
     </div>
     <span></span>

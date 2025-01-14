@@ -2,11 +2,9 @@ package com.example.demo;
 
 import com.example.demo.Chat.Chat;
 import com.example.demo.Chat.ChatRepository;
-import com.example.demo.LogIn.Login;
-import com.example.demo.LogIn.LoginRepository;
-import com.example.demo.NutzerFilter.NutzerFilterRepository;
+import com.example.demo.LogIn.LogIn;
+import com.example.demo.LogIn.LogInRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
-import com.example.demo.NutzerFilter.NutzerFilter;
 import com.example.demo.NutzerProfil.NutzerProfilRepository;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -15,18 +13,18 @@ import org.springframework.context.ConfigurableApplicationContext;
 
 @SpringBootApplication
 public class main {
-	public static void main(String[] args) {
+    public static void main(String[] args) {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
         //dummyDaten(applicationContext);
         //dummyChat(applicationContext);
-	}
+    }
 
     public static void dummyDaten(ConfigurableApplicationContext applicationContext) {
-        Login david = Login.loginDaten("Beispiele@rp.de", "123");
+        LogIn david = LogIn.logInDaten("123", "123");
 
-        Login manuel = Login.loginDaten("Mustermann@gmail.com", "1234");
+        LogIn manuel = LogIn.logInDaten("123", "1234");
 
-        LoginRepository login_datenRepository = applicationContext.getBean(LoginRepository.class);
+        LogInRepository login_datenRepository = applicationContext.getBean(LogInRepository.class);
 
 
         login_datenRepository.save(david);
