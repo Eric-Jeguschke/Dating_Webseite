@@ -25,7 +25,6 @@ document.querySelector('#aufloesenButton')?.addEventListener('click', function (
             method: 'DELETE'
         }).then(response => {
             if (response.ok) {
-                alert('match erfolgreich aufgelöst');
                 window.location.href = '/home';
             } else {
                 alert('fehler beim auflösen des matches');
