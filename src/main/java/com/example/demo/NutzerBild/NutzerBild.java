@@ -13,7 +13,8 @@ public class NutzerBild {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int bildID;
 
-    private int bild;
+    @Lob
+    private byte[] bild;
 
     @OneToOne
     @JoinColumn(name = "nutzer_fk")
@@ -21,11 +22,11 @@ public class NutzerBild {
 
     public NutzerBild() {}
 
-    public int getBild() {
+    public byte[] getBild() {
         return bild;
     }
 
-    public void setBild(int bild) {
+    public void setBild(byte[] bild) {
         this.bild = bild;
     }
 
@@ -44,7 +45,7 @@ public class NutzerBild {
                 "Nutzer: %s", bildID, bild, nutzer);
     }
 
-    public static NutzerBild nutzerBild(int bild, NutzerProfil nutzer) {
+    public static NutzerBild nutzerBild(byte[] bild, NutzerProfil nutzer) {
         NutzerBild nutzerBild = new NutzerBild();
         nutzerBild.setBild(bild);
         nutzerBild.setNutzer(nutzer);
