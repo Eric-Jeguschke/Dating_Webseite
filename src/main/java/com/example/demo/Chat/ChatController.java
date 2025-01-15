@@ -54,6 +54,7 @@ public class ChatController {
         NutzerProfil chatpartner = service.getPartner(chatId, userEmail);
         model.addAttribute("chatpartner", chatpartner);
         model.addAttribute("partnerbild", service.getBild(chatpartner));
+        model.addAttribute("blur", service.getBildenthuellungsstatus(chatId));
         model.addAttribute("chatId", chatId);
         return "Chat";
     }

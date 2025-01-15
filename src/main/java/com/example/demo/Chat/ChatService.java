@@ -4,7 +4,6 @@ import com.example.demo.ChatNachricht.ChatNachricht;
 import com.example.demo.ChatNachricht.ChatNachrichtRepository;
 import com.example.demo.IceBreakerFrage.IceBreakerFrage;
 import com.example.demo.IceBreakerFrage.IceBreakerFrageRepository;
-import com.example.demo.LogIn.LogIn;
 import com.example.demo.Match.Match;
 import com.example.demo.Match.MatchRepository;
 import com.example.demo.Nachricht.Nachricht;
@@ -73,6 +72,10 @@ public class ChatService {
         return "/images/Profil.png";
     }
 
+    public int getBildenthuellungsstatus(int chatId) {
+        return getMatchByChat(chatId).getBildenthüllungsStatus();
+    }
+
     public List<Nachricht> getNachrichten(int chatId) {
         Chat chat = getChatById(chatId);
         List<Nachricht> nachrichten = nachrichtRepository.findAllByChat(chat);
@@ -130,8 +133,7 @@ public class ChatService {
     }
 
     public Tuple<NutzerProfil, NutzerProfil> getPartnerTuple(int chatId, String userEmail) {
-        Chat chat = getChatById(chatId);
-        Match match = matchRepository.findByChat(chat);
+        Match match = getMatchByChat(chatId);
         NutzerProfil eins = nutzerProfilRepository.findById(match.getNutzerID1()).orElseThrow();
         NutzerProfil zwei = nutzerProfilRepository.findById(match.getNutzerID2()).orElseThrow();
         String ersteEmail = eins.geteMail().getEmail();
@@ -142,5 +144,11 @@ public class ChatService {
             System.out.println(eins.getVorname() + " ist der Partner");
             return new Tuple<>(zwei, eins);
         }
+    }
+
+    public Match getMatchByChat(int chatId) {
+        Chat chat = getChatById(chatId);
+        Match match = matchRepository.findByChat(chat);
+        return match;
     }
 }
