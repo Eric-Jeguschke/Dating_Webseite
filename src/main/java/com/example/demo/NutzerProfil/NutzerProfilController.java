@@ -74,13 +74,13 @@ public class NutzerProfilController {
         String userEmail = authentication.getName();
         if (service.getBild(userEmail).isPresent()) {
             return ResponseEntity.ok()
-                    .contentType(MediaType.IMAGE_JPEG)  // oder ein anderer Typ, z.B. IMAGE_PNG
+                    .contentType(MediaType.IMAGE_JPEG)
                     .body(service.getBild(userEmail).get().getBild());
         } else {
             Path path = Paths.get("src/main/resources/static/images/Profil.png");
             try {
                 return ResponseEntity.ok()
-                        .contentType(MediaType.IMAGE_JPEG)  // oder ein anderer Typ, z.B. IMAGE_PNG
+                        .contentType(MediaType.IMAGE_JPEG)
                         .body(Files.readAllBytes(path));
             } catch (IOException e) {
                 throw new RuntimeException(e);
