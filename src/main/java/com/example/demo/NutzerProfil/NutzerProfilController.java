@@ -16,7 +16,6 @@ import java.io.IOException;
 
 @CrossOrigin
 @Controller
-//@RequestMapping("/nutzerProfil")
 public class NutzerProfilController {
 
     private final NutzerProfilService service;
@@ -31,7 +30,7 @@ public class NutzerProfilController {
         return "Profil";
     }
 
-    @PostMapping("/save")
+    @PostMapping("/profilSave")
     public void saveProfil(
             @RequestParam String vorname,
             @RequestParam String nachname,
@@ -39,7 +38,7 @@ public class NutzerProfilController {
             @RequestParam String wohnort,
             @RequestParam String geschlecht,
             @RequestParam LogIn eMail,
-            @RequestParam("file") MultipartFile file) {
+            @RequestParam MultipartFile file) {
         service.saveProfil(vorname, nachname, alter, wohnort, geschlecht, eMail, file);
     }
 

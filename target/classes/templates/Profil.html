@@ -46,7 +46,7 @@
 
                     </ul>
                 </div>
-                <form action="/nutzerProfil/save" method="post" name="Profil">
+                <form action="/profilSave" method="post">
                     <div class="rechte-Spalte">
                         <div class="mb-3">
                             <div class="input-group">
@@ -60,33 +60,37 @@
                             </div>
 
                             <div class="input-group">
-                                <input name="alter" type="text" class="form-control" id="alter" placeholder="Gib dein Alter ein">
+                                <input name="alter" type="text" class="form-control" id="alter"
+                                       placeholder="Gib dein Alter ein">
                             </div>
-                                <select name="wohnort" id="Wohnort">
-                                    <option disabled selected>Bitte Auswählen...</option>
-                                    <option value="Köln">Köln</option>
-                                    <option value="Hamburg">Hamburg</option>
-                                    <option value="Berlin">Berlin</option>
-                                    <option value="Bremen">Bremen</option>
-                                    <option value="München">München</option>
-                                </select>
 
+                            <select name="wohnort" id="Wohnort">
+                                <option disabled selected>Bitte Auswählen...</option>
+                                <option value="Köln">Köln</option>
+                                <option value="Hamburg">Hamburg</option>
+                                <option value="Berlin">Berlin</option>
+                                <option value="Bremen">Bremen</option>
+                                <option value="München">München</option>
+                            </select>
 
-                                <select name="geschlecht" id="Geschlecht">
-                                    <option disabled selected>Bitte Auswählen...</option>
-                                    <option value="Männlich">Männlich</option>
-                                    <option value="Weiblich">Weiblich</option>
-                                    <option value="Divers">Divers</option>
-                                </select>
-
+                            <select name="geschlecht" id="Geschlecht">
+                                <option disabled selected>Bitte Auswählen...</option>
+                                <option value="Männlich">Männlich</option>
+                                <option value="Weiblich">Weiblich</option>
+                                <option value="Divers">Divers</option>
+                            </select>
 
                             <div class="input-group">
-                                <input name="hobbies" type="text" class="form-control" id="hobby" placeholder="Gib deine Hobbies ein">
+                                <input name="hobbies" type="text" class="form-control" id="hobby"
+                                       placeholder="Gib deine Hobbies ein">
                             </div>
+
+                            <input type="file" id="file" name="file" accept="image/*"/>
+
                         </div>
-                        <input type="file" id="file" name="file" accept="image/*" />
 
                     </div>
+                    <button type="submit">Speichern</button>
                 </form>
 
             </div>
@@ -95,9 +99,7 @@
 
 
         </div>
-        <a>
-            <button>Speichern</button>
-        </a>
+
     </div>
     <span></span>
 </div>
