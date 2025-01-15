@@ -26,7 +26,7 @@
             <span id="timer">00:00</span>
         </div>
 
-        <form action="/nutzerFilter/save" method="post" name="Filter" onsubmit="return validateForm();">
+        <form action="iceBreakerFrage/new" method="post" name="Filter" onsubmit="return validateForm();">
             <div id="Filter">
                 <h1 id="FilterText">Filter</h1>
                 <label for="Beziehungstyp" id="LabelB">Beziehungstyp</label>
@@ -66,7 +66,7 @@
                 <p th:text="${Fehler}"></p>
             </div>
 
-            <input type="submit" class="button" onclick="matchSuchen(2)" id="MatchSuchen" value="Match suchen">
+            <input type="submit" class="button" th:if="${not hasMatch}"  th:onclick="'matchSuchen(' + \'' + ${filter.nutzer.id} + '\' + ')'"  id="MatchSuchen" value="Match suchen">
         </form>
     </div>
     <span></span>
