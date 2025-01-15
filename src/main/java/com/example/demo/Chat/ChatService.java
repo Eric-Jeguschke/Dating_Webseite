@@ -73,12 +73,12 @@ public class ChatService {
     }
 
     public int getBildenthuellungsstatus(int chatId) {
+        // ist unzuverlässig, weil css px nutzt und es auf die auflösung des bildes ankommt
         int prozent = getNachrichtenUnsorted(chatId).size();
         if (prozent > 100) {
             prozent = 100;
         }
-        System.out.println("Bildenthuellungsstatus: " + prozent + "%");
-        return prozent;
+        return 10 - (prozent / 10);
     }
 
     public List<Nachricht> getNachrichten(int chatId) {

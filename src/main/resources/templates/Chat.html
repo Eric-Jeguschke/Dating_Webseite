@@ -23,7 +23,7 @@
                 <button>Zurück</button>
             </a>
             <div id="Partnerprofil">
-                <img id="blurredProfil" th:src="${partnerbild}" style="--blur:${blur};" alt="Profil">
+                <img id="blurredProfil" th:src="${partnerbild}" alt="Profil">
                 <p id="Name" th:text="${chatpartner.getVorname()} + ', ' + ${chatpartner.getNutzerAlter()} + ', ' +
                                                         ${chatpartner.getGeschlecht()}">Name, Alter, Geschlecht</p>
             </div>
@@ -35,7 +35,7 @@
             <!-- siehe javascript -->
         </div>
         <div id="Chat-fußzeile">
-            <a href = "IceBreakerFrage.html" th:href="@{/iceBreakerFrage/new}">
+            <a href = "IceBreakerFrage.html" th:href="@{/iceBreakerFrage/newIceBreakerFromChat}">
                 <button>IceBreaker</button>
             </a>
             <form id="Form" onsubmit="return sendMessage(event)">

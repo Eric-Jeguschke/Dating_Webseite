@@ -2,6 +2,7 @@
 #Content {
     display: table-row;
     padding: 15px;
+    max-width: 78%;
 }
 
 #Chat-kopfzeile {
@@ -26,10 +27,7 @@
     height: auto;
     border-radius: 50%;
     cursor: pointer;
-    filter: blur(calc((100 - var(--blur, 0)) * 1px));
 }
-
-#blurredProfil:hover {}
 
 #Name {
     font-family: Avenir, Futura, sans-serif;

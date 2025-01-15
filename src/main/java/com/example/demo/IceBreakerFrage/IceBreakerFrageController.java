@@ -3,13 +3,12 @@ package com.example.demo.IceBreakerFrage;
 //Autor: Eric Jeguschke
 
 
-import com.example.demo.Nachricht.Nachricht;
-import com.example.demo.Nachricht.NachrichtMinimal;
-import com.example.demo.NutzerFilter.NutzerFilterRepository;
+
+import com.example.demo.Chat.Chat;
+import com.example.demo.Chat.ChatService;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import com.example.demo.NutzerProfil.NutzerProfilRepository;
 import com.example.demo.NutzerProfil.NutzerProfilService;
-import org.checkerframework.checker.units.qual.A;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -33,6 +32,9 @@ public class IceBreakerFrageController {
     @Autowired
     private NutzerProfilRepository nutzerProfilRepository;
 
+    @Autowired
+    private ChatService chatService;
+
 
     @PostMapping("/new")
     public String createNewIceBreaker(Model model) {
@@ -40,7 +42,7 @@ public class IceBreakerFrageController {
         String userEmail = authentication.getName();
         NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
         if (nutzerProfil != null && nutzerProfilService.hasChat(nutzerProfil.getNutzerID())) {
-            model.addAttribute("iceBreakerFrage", service.getNewIceBreakerFrage());
+            model.addAttribute("iceBreakerFrage", service.getNewIceBreakerFrage().getFrage());
             return "IceBreakerFrage";
         }
         return "redirect:/home";
@@ -55,12 +57,13 @@ public class IceBreakerFrageController {
     }
 
     @PostMapping("/newIceBreakerFromChat")
-    public String createNewIceBreakerFromChat(Model model) {
+    public String newIceBreakerChat(Model model) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userEmail = authentication.getName();
+        int chat = chatService.getChatId(userEmail);
         NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
         if (nutzerProfil != null && nutzerProfilService.hasChat(nutzerProfil.getNutzerID())) {
-            model.addAttribute("iceBreakerFrage", service.getNewIceBreakerFrage());
+            model.addAttribute("iceBreakerFrage", service.getNewIceBreakerFrage().getFrage());
             return "IceBreakerFrage";
         }
         return "redirect:/home";
