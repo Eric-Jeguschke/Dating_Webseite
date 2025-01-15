@@ -34,16 +34,16 @@ public class IceBreakerFrageController {
     private NutzerProfilRepository nutzerProfilRepository;
 
 
-    @GetMapping("/new")
+    @PostMapping("/new")
     public String createNewIceBreaker(Model model) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userEmail = authentication.getName();
         NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
-        if (nutzerProfilService.hasChat(nutzerProfil.getNutzerID())) {
+        if (nutzerProfil != null && nutzerProfilService.hasChat(nutzerProfil.getNutzerID())) {
             model.addAttribute("iceBreakerFrage", service.getNewIceBreakerFrage());
             return "IceBreakerFrage";
         }
-        return "Home";
+        return "redirect:/home";
     }
 
 

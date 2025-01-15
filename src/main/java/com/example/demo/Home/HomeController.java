@@ -6,6 +6,7 @@ import com.example.demo.NutzerFilter.NutzerFilter;
 import com.example.demo.NutzerFilter.NutzerFilterRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import com.example.demo.NutzerProfil.NutzerProfilRepository;
+import com.example.demo.NutzerProfil.NutzerProfilService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -23,6 +24,9 @@ public class HomeController {
     @Autowired
     private NutzerFilterRepository nutzerFilterRepository;
 
+    @Autowired
+    private NutzerProfilService nutzerProfilService;
+
 
     @GetMapping("/home")
     public String showHome(Model model) {
@@ -34,11 +38,13 @@ public class HomeController {
         if (nutzerProfil != null) {
             NutzerFilter userFilter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerProfil).orElse(null);
             model.addAttribute("filter", userFilter);
-            model.addAttribute("filter", userFilter);
+            boolean hasMatch = nutzerProfilService.hasChat(nutzerProfil.getNutzerID());
+            model.addAttribute("hasMatch", hasMatch);
         } else {
             NutzerFilter newFilter = NutzerFilter.filter(null, null, null, 18, 99, nutzerProfil);
             model.addAttribute("filter", newFilter);
             nutzerFilterRepository.save(newFilter);
+            model.addAttribute("hasMatch", false);
         }
         return "Home";
     }
