@@ -31,7 +31,6 @@ import java.util.List;
 public class main {
     public static void main(String[] args) {
         ConfigurableApplicationContext applicationContext = SpringApplication.run(main.class, args);
-        //dummyDaten(applicationContext);
         dummyBeispielVoll(applicationContext);
     }
 
@@ -144,34 +143,5 @@ public class main {
             nachrichtRepository.save(nachricht4);
             nachrichtRepository.save(nachricht5);
         }
-    }
-
-    public static void dummyDaten(ConfigurableApplicationContext applicationContext) {
-        LogIn david = LogIn.logIn("123", "123", "USER");
-
-        LogIn manuel = LogIn.logIn("123", "1234", "USER");
-
-        LogInRepository login_datenRepository = applicationContext.getBean(LogInRepository.class);
-
-
-        login_datenRepository.save(david);
-        login_datenRepository.save(manuel);
-
-        NutzerProfil nutzer1 = NutzerProfil.nutzerProfil("david", "Neu", 20, "Männlich", "Köln", david);
-
-        NutzerProfil nutzer2 = NutzerProfil.nutzerProfil("manuel", "Kretsch", 22, "Männlich", "Köln", manuel);
-
-        NutzerProfilRepository nutzerProfilRepository = applicationContext.getBean(NutzerProfilRepository.class);
-
-        nutzerProfilRepository.save(nutzer1);
-        nutzerProfilRepository.save(nutzer2);
-
-        //NutzerFilter filter1 = NutzerFilter.filter("Freunde", "Männlich", "Köln", 18, 30, nutzer1);
-        //NutzerFilter filter2 = NutzerFilter.filter("Freunde", "Männlich", "Köln", 18, 30, nutzer2);
-
-        //NutzerFilterRepository nutzerFilterRepository = applicationContext.getBean(NutzerFilterRepository.class);
-
-        //nutzerFilterRepository.save(filter1);
-        //nutzerFilterRepository.save(filter2);
     }
 }
