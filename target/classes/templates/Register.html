@@ -28,22 +28,23 @@
             <form action="/register" method="post">
                 <label for="eMail" class="form-label">E-mail:</label>
                 <div class="input-group">
-                    <input type="text" class="form-control" id="eMail" placeholder="Gib deine E-Mail ein">
+                    <input type="text" class="form-control" id="eMail" name="eMail" placeholder="Gib deine E-Mail ein">
                 </div>
 
                 <label for="password" class="form-label">Passwort:</label>
                 <div class="input-group">
-
-                    <input type="password" class="form-control" id="password" placeholder="Gib dein Passwort ein">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Gib dein Passwort ein">
                 </div>
 
 
-                <label for="password_2" class="form-label">Passwort wiederholen:</label>
+                <label for="password2" class="form-label">Passwort wiederholen:</label>
                 <div class="input-group">
-
-                    <input type="password" class="form-control" id="password_2" placeholder="Bestätige dein Passwort">
+                    <input type="password" class="form-control" id="password2" name="password2" placeholder="Bestätige dein Passwort">
                 </div>
-                <a href="LogIn.html" th:href="@{/}">
+
+                <button type="submit">Einloggen</button>
+
+                <a href="LogIn.html" th:href="@{/login}">
                     Zurück zum Login
                 </a>
             </form>
