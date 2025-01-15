@@ -3,6 +3,8 @@ package com.example.demo.Chat;
 import com.example.demo.Nachricht.Nachricht;
 import com.example.demo.Nachricht.NachrichtMinimal;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,7 +24,10 @@ public class ChatApiController {
 
     @PostMapping("/send")
     public List<NachrichtMinimal> sendChatNachricht(@RequestParam("id") int chatId, @RequestParam("message") String message) {
-        Nachricht nachricht = service.makeNachricht(chatId, message);
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String userEmail = authentication.getName();
+        System.out.println(userEmail + " ist der Benutzer");
+        Nachricht nachricht = service.makeNachricht(chatId, message, userEmail);
         service.saveNachricht(nachricht);
         return service.getNachrichtenMinimal(chatId);
     }
