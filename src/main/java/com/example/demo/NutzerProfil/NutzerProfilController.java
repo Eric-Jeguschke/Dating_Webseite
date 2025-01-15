@@ -35,11 +35,10 @@ public class NutzerProfilController {
             @RequestParam String vorname,
             @RequestParam String nachname,
             @RequestParam int alter,
-            @RequestParam String wohnort,
             @RequestParam String geschlecht,
-            @RequestParam LogIn eMail,
+            @RequestParam String wohnort,
             @RequestParam MultipartFile file) {
-        service.saveProfil(vorname, nachname, alter, wohnort, geschlecht, eMail, file);
+        service.saveProfil(vorname, nachname, alter, geschlecht, wohnort, file);
     }
 
     @PostMapping("/hasChat")
