@@ -6,11 +6,9 @@ package com.example.demo.IceBreakerFrage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
+@CrossOrigin
 @Controller
 @RequestMapping("/iceBreakerFrage")
 public class IceBreakerFrageController {
@@ -30,8 +28,15 @@ public class IceBreakerFrageController {
     }
 
     @PostMapping("/get")
-    public void getAllIceBreakers(@RequestBody int id) {
+    public void getIceBreakerAnswers(@RequestBody int id) {
         service.getAnswers(id);
+    }
+
+    @PostMapping("/save")
+    public String saveIceBreakerAnswer(@RequestParam String antwort) {
+        // Hier kannst du die Antwort speichern oder weiterverarbeiten
+        System.out.println("Erhaltene Antwort: " + antwort);
+        return "Antwort erfolgreich gespeichert";
     }
 
 }

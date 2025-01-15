@@ -1,11 +1,18 @@
 package com.example.demo.Chat;
 
 import com.example.demo.ChatNachricht.ChatNachricht;
+import com.example.demo.ChatNachricht.ChatNachrichtRepository;
 import com.example.demo.IceBreakerFrage.IceBreakerFrage;
-import com.example.demo.LogIn.Login;
+import com.example.demo.IceBreakerFrage.IceBreakerFrageRepository;
+import com.example.demo.LogIn.LogIn;
+import com.example.demo.Match.Match;
+import com.example.demo.Match.MatchRepository;
 import com.example.demo.Nachricht.Nachricht;
+import com.example.demo.Nachricht.NachrichtMinimal;
 import com.example.demo.Nachricht.NachrichtRepository;
+import com.example.demo.NutzerBild.NutzerBildRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
+import com.example.demo.NutzerProfil.NutzerProfilRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +20,6 @@ import java.sql.Date;
 import java.sql.Time;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.List;
 
 // von Paul Kretzschmar
@@ -27,48 +33,58 @@ public class ChatService {
     @Autowired
     private final NachrichtRepository nachrichtRepository;
 
-    public ChatService(ChatRepository chatRepository, NachrichtRepository nachrichtRepository) {
+    @Autowired
+    private final IceBreakerFrageRepository iceBreakerFrageRepository;
+
+    @Autowired
+    private final ChatNachrichtRepository chatNachrichtRepository;
+
+    @Autowired
+    private final MatchRepository matchRepository;
+
+    @Autowired
+    private final NutzerProfilRepository nutzerProfilRepository;
+
+    @Autowired
+    private final NutzerBildRepository nutzerBildRepository;
+
+    public ChatService(ChatRepository chatRepository, NachrichtRepository nachrichtRepository,
+                       IceBreakerFrageRepository iceBreakerFrageRepository,
+                       ChatNachrichtRepository chatNachrichtRepository, MatchRepository matchRepository,
+                       NutzerProfilRepository nutzerProfilRepository, NutzerBildRepository nutzerBildRepository) {
         this.chatRepository = chatRepository;
         this.nachrichtRepository = nachrichtRepository;
+        this.iceBreakerFrageRepository = iceBreakerFrageRepository;
+        this.chatNachrichtRepository = chatNachrichtRepository;
+        this.matchRepository = matchRepository;
+        this.nutzerProfilRepository = nutzerProfilRepository;
+        this.nutzerBildRepository = nutzerBildRepository;
     }
 
-    public NutzerProfil getPartner(int chatId) {
-        // nur zu testzwecken
-        return NutzerProfil.nutzerProfil("filip", "neugebauer", 20, "männlich",
-                                    "lübeck", Login.loginDaten("dummy", "dummy"));
+    public NutzerProfil getPartner(int chatId, String userEmail) {
+        Chat chat = getChatById(chatId);
+        Match match = matchRepository.findByChat(chat);
+        NutzerProfil eins = nutzerProfilRepository.findById(match.getNutzerID1()).orElseThrow();
+        NutzerProfil zwei = nutzerProfilRepository.findById(match.getNutzerID2()).orElseThrow();
+        String ersteEmail = eins.geteMail().getEmail();
+        if (ersteEmail.equals(userEmail)) {
+            System.out.println(zwei.getVorname() + " ist der Partner");
+            return zwei;
+        } else {
+            System.out.println(eins.getVorname() + " ist der Partner");
+            return eins;
+        }
+    }
+
+    public String getBild(NutzerProfil chatpartner) {
+        // bild = nutzerBildRepository.findByNutzerProfil(chatpartner);
+        // Logik für Bild ist noch nicht implementiert. deshalb default
+        return "/images/Profil.png";
     }
 
     public List<Nachricht> getNachrichten(int chatId) {
-        // nur zu testzwecken
-        List<Nachricht> nachrichten = new ArrayList<>();
-        ChatNachricht chatNachricht1 = new ChatNachricht();
-        chatNachricht1.setText("hey philip, hast du dich beim namen vertippt?");
-        ChatNachricht chatNachricht2 = new ChatNachricht();
-        chatNachricht2.setText("ne, ich möchte mich jetzt mit f schreiben?");
-        IceBreakerFrage iceBreaker = IceBreakerFrage.iceBreakerFrage(
-                "hier könnte erics frage stehen",
-                "eric ist aber alkoholiker"
-        );
-        iceBreaker.setAntwort2("er selbst verneint es aber");
-
-        Nachricht nachricht0 = Nachricht.chatnachrichten(
-                Time.valueOf("10:10:00"), Date.valueOf("2025-01-08"),
-                0, null, null, iceBreaker);
-        Nachricht nachricht1 = Nachricht.chatnachrichten(
-                Time.valueOf("10:15:00"), Date.valueOf("2025-01-08"),
-                1, null, chatNachricht1, null);
-        Nachricht nachricht2 = Nachricht.chatnachrichten(
-                Time.valueOf("10:20:00"), Date.valueOf("2025-01-08"),
-                2, null, chatNachricht2, null);
-
-        nachrichten.add(nachricht0);
-        nachrichten.add(nachricht1);
-        nachrichten.add(nachricht2);
         Chat chat = getChatById(chatId);
-        /*
-        List<Nachricht> nachrichten2 = nachrichtRepository.findAllByChat(chat);
-        nachrichten.addAll(nachrichten2);
-         */
+        List<Nachricht> nachrichten = nachrichtRepository.findAllByChat(chat);
         nachrichten.sort((n1, n2) -> {
             int datumVergleich = n1.getDatum().compareTo(n2.getDatum());
             if (datumVergleich != 0) {
@@ -80,20 +96,44 @@ public class ChatService {
         return nachrichten;
     }
 
-    public Nachricht makeNachricht(int chatId, String message) {
+    public List<NachrichtMinimal> getNachrichtenMinimal(int chatId) {
+        return getNachrichten(chatId).stream()
+                .map(nachricht -> NachrichtMinimal.fromNachricht(nachricht, chatId)).toList();
+    }
+
+    public Nachricht makeNachricht(int chatId, String message, String userEmail) {
+        int sender;
         Chat chat = getChatById(chatId);
+        Match match = matchRepository.findByChat(chat);
+        NutzerProfil eins = nutzerProfilRepository.findById(match.getNutzerID1()).orElseThrow();
+        NutzerProfil zwei = nutzerProfilRepository.findById(match.getNutzerID2()).orElseThrow();
+        String ersteEmail = eins.geteMail().getEmail();
+        if (ersteEmail.equals(userEmail)) {
+            System.out.println(eins.getVorname() + " ist der sender");
+            sender = eins.getNutzerID();
+        } else {
+            System.out.println(zwei.getVorname() + " ist der sender");
+            sender = zwei.getNutzerID();
+        }
         ChatNachricht chatNachricht = ChatNachricht.chatNachricht(message);
-        Nachricht nachricht = Nachricht.chatnachrichten(Time.valueOf(LocalTime.now()),
-                Date.valueOf(LocalDate.now()), 1, chat, chatNachricht, null);
-        return nachricht;
+        saveChatNachricht(chatNachricht);
+        return Nachricht.chatnachrichten(Time.valueOf(LocalTime.now()),
+                Date.valueOf(LocalDate.now()), sender, chat, chatNachricht, null);
     }
 
     public void saveNachricht(Nachricht nachricht) {
         nachrichtRepository.save(nachricht);
     }
 
+    public void saveIceBreakerFrage(IceBreakerFrage iceBreakerFrage) {
+        iceBreakerFrageRepository.save(iceBreakerFrage);
+    }
+
+    public void saveChatNachricht(ChatNachricht chatNachricht) {
+        chatNachrichtRepository.save(chatNachricht);
+    }
+
     public Chat getChatById(int chatId) {
-        // return chatRepository.findById(chatId).orElseThrow();
-        return null;
+        return chatRepository.findById(chatId).orElseThrow();
     }
 }

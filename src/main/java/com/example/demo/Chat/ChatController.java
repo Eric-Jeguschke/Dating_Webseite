@@ -1,16 +1,18 @@
 package com.example.demo.Chat;
 
-import com.example.demo.ChatNachricht.ChatNachricht;
-import com.example.demo.Nachricht.Nachricht;
+import com.example.demo.NutzerProfil.NutzerProfil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 // von Paul Kretzschmar
 
+@CrossOrigin
 @Controller
 public class ChatController {
 
@@ -23,22 +25,13 @@ public class ChatController {
 
     @GetMapping("/chat")
     public String getChat(@RequestParam("id") int chatId, Model model) {
-        model.addAttribute("chatpartner", service.getPartner(chatId));
-        model.addAttribute("partnerbild", "/images/Profil.png" /*service.getPartner().getProfilbild())*/); // getProfilbild existiert noch nicht
-        model.addAttribute("nachrichten", service.getNachrichten(chatId));
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String userEmail = authentication.getName();
+        System.out.println(userEmail + " ist der Benutzer");
+        NutzerProfil chatpartner = service.getPartner(chatId, userEmail);
+        model.addAttribute("chatpartner", chatpartner);
+        model.addAttribute("partnerbild", service.getBild(chatpartner));
         model.addAttribute("chatId", chatId);
         return "Chat";
-    }
-
-    @PostMapping("/chat/send")
-    public String sendChatNachricht(@RequestParam("id") int chatId,@RequestParam("message") String message) {
-        try {
-            Nachricht nachricht = service.makeNachricht(chatId, message);
-            service.saveNachricht(nachricht);
-            return "redirect:/chat?id=" + chatId;
-        } catch (Exception e) {
-            System.err.println("fehler beim senden der nachricht: " + e.getMessage());
-            return "error";
-        }
     }
 }

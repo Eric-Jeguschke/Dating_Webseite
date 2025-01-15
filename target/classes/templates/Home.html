@@ -6,7 +6,7 @@
     <title>Icebreaker</title>
     <link rel="stylesheet" href="../static/css/GrundDesign.css" th:href="@{/css/GrundDesign.css}">
     <link rel="stylesheet" href="../static/css/Home.css" th:href="@{/css/Home.css}">
-    <script src="../static/javascript/Home.js" defer th:src="@{/javascript/Register.js}"></script>
+    <script src="../static/javascript/Home.js" defer th:src="@{/javascript/Home.js}"></script>
 </head>
 <body>
 <header>
@@ -18,14 +18,19 @@
 <div id="GrundDesign">
     <span></span>
     <div id="Content">
-        <a href="Chat.html" th:href="@{/chat?id=2}">
+        <a href="Chat.html" th:href="@{/chat?id=1}">
             <button id="ChatButton" onload="getChat()"><span>Hier geht es zum chat</span></button>
         </a>
-        <form action="Home.html" method="get" name="Filter">
+
+        <div id="timerContainer">
+            <span id="timer">00:00</span>
+        </div>
+
+        <form action="/nutzerFilter/save" method="post" name="Filter" onsubmit="return validateForm();">
             <div id="Filter">
                 <h1 id="FilterText">Filter</h1>
                 <label for="Beziehungstyp" id="LabelB">Beziehungstyp</label>
-                <select id="Beziehungstyp">
+                <select  name="beziehungstyp" id="Beziehungstyp">
                     <option disabled selected>Bitte Auswählen...</option>
                     <option value="Freunde">Freunde</option>
                     <option value="Partner">Partner</option>
@@ -33,7 +38,7 @@
                 </select>
                 <br>
                 <label for="Geschlecht" id="LabelG">Geschlecht</label>
-                <select id="Geschlecht">
+                <select name="geschlecht" id="Geschlecht">
                     <option disabled selected>Bitte Auswählen...</option>
                     <option value="Männlich">Männlich</option>
                     <option value="Weiblich">Weiblich</option>
@@ -41,7 +46,7 @@
                 </select>
                 <br>
                 <label for="Ort" id="LabelE">Ort</label>
-                <select id="Ort">
+                <select name="wohnort" id="Ort">
                     <option disabled selected>Bitte Auswählen...</option>
                     <option value="Köln">Köln</option>
                     <option value="Hamburg">Hamburg</option>
@@ -51,16 +56,18 @@
                 </select>
                 <br>
                 <label for="AlterVon" id="LabelAV">Alter von</label>
-                <input type="text" id="AlterVon">
+                <input type="text" name="alterVon" id="AlterVon">
                 <br>
                 <label for="AlterBis" id="LabelAB">Alter bis</label>
-                <input type="text" id="AlterBis">
+                <input type="text" name="alterBis" id="AlterBis">
             </div>
-            <!-- <input type="submit" class="button" id="MatchSuchen" value="com.example.demo.Match Suchen"> -->
+
+            <div th:if="${Fehler != null}" style="color: red;">
+                <p th:text="${Fehler}"></p>
+            </div>
+
+            <input type="submit" class="button" onclick="matchSuchen(2)" id="MatchSuchen" value="Match suchen">
         </form>
-        <a href="IceBreakerFrage.html" th:href="@{/iceBreakerFrage/new}">
-            <button id="MatchSuchen" onclick="matchSuchen(1)">Match suchen</button> <!-- anstelle der 1 muss hier die NutzerID -->
-        </a>
     </div>
     <span></span>
 </div>

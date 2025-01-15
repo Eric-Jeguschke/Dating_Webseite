@@ -2,7 +2,7 @@ package com.example.demo.NutzerProfil;
 
 //Autor: Philip Neugebauer
 
-import com.example.demo.LogIn.Login;
+import com.example.demo.LogIn.LogIn;
 import jakarta.persistence.*;
 
 @Entity
@@ -14,14 +14,15 @@ public class NutzerProfil {
     private int nutzerID;
 
     private String vorname;
-    private String name;
-    private int alterNutzer;
+    private String nachName;
+    private int nutzerAlter;
+
     private String geschlecht;
     private String wohnort;
 
     @OneToOne
     @JoinColumn(name = "eMail_fk")
-    private Login eMail;
+    private LogIn eMail;
 
     public NutzerProfil() {}
 
@@ -37,21 +38,23 @@ public class NutzerProfil {
         this.vorname = vorname;
     }
 
-    public String getName() {
-        return name;
+    public String getNachName() {
+        return nachName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setNachName(String nachName) {
+        this.nachName = nachName;
     }
 
-    public int getAlterNutzer() {
-        return alterNutzer;
+    public int getNutzerAlter() {
+        return nutzerAlter;
     }
 
-    public void setAlterNutzer(int alter) {
-        this.alterNutzer = alter;
+    public void setNutzerAlter(int alter) {
+        this.nutzerAlter = alter;
     }
+
+
 
     public String getGeschlecht() {
         return geschlecht;
@@ -69,11 +72,11 @@ public class NutzerProfil {
         this.wohnort = wohnort;
     }
 
-    public Login geteMail() {
+    public LogIn geteMail() {
         return eMail;
     }
 
-    public void seteMail(Login eMail) {
+    public void seteMail(LogIn eMail) {
         this.eMail = eMail;
     }
 
@@ -85,18 +88,17 @@ public class NutzerProfil {
                 "Alter: %s \n" +
                 "Geschlecht: %s \n" +
                 "Wohnort: %s \n" +
-                "eMail: %s \n ", nutzerID, vorname, name, alterNutzer, geschlecht, wohnort, eMail);
+                "eMail: %s \n ", nutzerID, vorname, nachName, nutzerAlter, geschlecht, wohnort, eMail);
     }
 
-    public static NutzerProfil nutzerProfil(String vorname, String name, int alter, String geschlecht, String wohnort, Login eMail) {
+    public static NutzerProfil nutzerProfil(String vorname, String nachName, int alter, String geschlecht, String wohnort, LogIn eMail) {
         NutzerProfil nutzerProfil = new NutzerProfil();
         nutzerProfil.setVorname(vorname);
-        nutzerProfil.setName(name);
-        nutzerProfil.setAlterNutzer(alter);
+        nutzerProfil.setNachName(nachName);
+        nutzerProfil.setNutzerAlter(alter);
         nutzerProfil.setGeschlecht(geschlecht);
         nutzerProfil.setWohnort(wohnort);
         nutzerProfil.seteMail(eMail);
         return nutzerProfil;
     }
-
 }

@@ -24,7 +24,7 @@
             </a>
             <div id="Partnerprofil">
                 <img id="blurredProfil" th:src="${partnerbild}" alt="Profil">
-                <p id="Name" th:text="${chatpartner.getVorname()} + ', ' + ${chatpartner.getAlterNutzer()} + ', ' +
+                <p id="Name" th:text="${chatpartner.getVorname()} + ', ' + ${chatpartner.getNutzerAlter()} + ', ' +
                                                         ${chatpartner.getGeschlecht()}">Name, Alter, Geschlecht</p>
             </div>
             <a href = "Home.html" th:href="@{/home}">
@@ -32,22 +32,19 @@
             </a>
         </div>
         <div id="Nachrichten">
-            <div th:each="nachricht : ${nachrichten}"
-                th:classappend="${nachricht.sender} == '1' ? 'nachricht-right' : (${nachricht.sender} == '2' ?
-                                                                        'nachricht-left' : 'nachricht-center')">
-                <p th:text="${nachricht.show()}">Nachrichtentext</p>
-            </div>
+            <!-- siehe javascript -->
         </div>
         <div id="Chat-fußzeile">
             <a href = "IceBreakerFrage.html" th:href="@{/iceBreakerFrage/new}">
-            <button>IceBreaker</button>
+                <button>IceBreaker</button>
             </a>
-            <form id="Form" th:action="@{/chat/send}" method="post">
-                <input type="hidden" name="chatId" th:value="${chatId}">
+            <form id="Form" onsubmit="return sendMessage(event)">
+                <input id="chatId" type="hidden" name="id" th:value="${chatId}">
+                <input id="chatpartnerId" type="hidden" th:value="${chatpartner.getNutzerID()}">
                 <label for="Textfeld" hidden></label>
                 <input id="Textfeld" name="message" placeholder="Text eingeben..."
                         th:placeholder="'Text eingeben...'" type="text" required>
-                <button type="submit">Senden</button>
+                <button id="sendButton" type="submit">Senden</button>
             </form>
         </div>
     </div>
