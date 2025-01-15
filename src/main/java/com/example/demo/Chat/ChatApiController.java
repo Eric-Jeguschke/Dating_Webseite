@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
 
 import java.util.List;
 
@@ -40,5 +41,11 @@ public class ChatApiController {
     @DeleteMapping("/delete")
     public void deleteMatch(@RequestParam("id") int chatId) {
         service.deleteMatch(chatId);
+    }
+
+    @GetMapping("/blur/{chatId}")
+    public ResponseEntity<Integer> getBlur(@PathVariable int chatId) {
+        int blur = service.getBildenthuellungsstatus(chatId);
+        return ResponseEntity.ok(blur);
     }
 }
