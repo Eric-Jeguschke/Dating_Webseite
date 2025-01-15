@@ -1,52 +1,49 @@
-package com.example.demo.Match;
+package com.example.test.Match;
 
 import com.example.demo.Chat.Chat;
-import com.example.demo.Match;
+import com.example.demo.Match.Match;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.mockito.Mockito;
 
 class MatchTest {
+    private int nutzerID1 = 0;
+    private int nutzerID2 = 1;
+    private int bildStatus = 0;
 
     @Test
     void testMatchCreation() {
-        // Arrange
-        Chat mockChat = Mockito.mock(Chat.class);
-        NutzerProfil mockNutzerProfil1 = Mockito.mock(NutzerProfil.class);
-        NutzerProfil mockNutzerProfil2 = Mockito.mock(NutzerProfil.class);
+        Chat mockedChat = Mockito.mock(Chat.class);
+        NutzerProfil mockedNutzerProfil1 = Mockito.mock(NutzerProfil.class);
+        NutzerProfil mockedNutzerProfil2 = Mockito.mock(NutzerProfil.class);
 
-        int nutzerID1 = 1;
-        int nutzerID2 = 2;
-        int bildenthuehlungsStatus = 0;
 
-        // Act
-        Match match = Match.match(nutzerID1, nutzerID2, bildenthuehlungsStatus, mockChat);
+        Match match = Match.match(nutzerID1, nutzerID2, bildStatus, mockedChat);
 
-        // Assert
         assertEquals(nutzerID1, match.getNutzerID1());
         assertEquals(nutzerID2, match.getNutzerID2());
-        assertEquals(bildenthuehlungsStatus, match.getBildenthüllungsStatus());
-        assertSame(mockChat, match.getChat());
+        assertEquals(bildStatus, match.getBildenthüllungsStatus());
+        assertSame(mockedChat, match.getChat());
     }
 
     @Test
     void testToString() {
-        Chat mockChat = Mockito.mock(Chat.class);
-
+        Chat mockedChat = Mockito.mock(Chat.class);
         Match match = new Match();
-        match.setNutzerID1(1);
-        match.setNutzerID2(2);
-        match.setBildenthüllungsStatus(0);
-        match.setChat(mockChat);
+        match.setNutzerID1(nutzerID1);
+        match.setNutzerID2(nutzerID2);
+        match.setBildenthüllungsStatus(bildStatus);
+        match.setChat(mockedChat);
 
-        String expectedString = "ID: 0 \n" +
-                "NutzerID1: 1 \n" +
-                "NutzerID2: 2 \n" +
-                "Bildenthüllungsstatus: 0 \n" +
-                "chat: null \n";
+        String result = "ID: " + 0 + " \n" +
+                "NutzerID1: " + nutzerID1 + " \n" +
+                "NutzerID2: " + nutzerID2 + " \n" +
+                "Bildenthüllungsstatus: " + bildStatus + " \n" +
+                "chat: " + mockedChat + " \n";
 
-        assertEquals(expectedString, match.toString());
+        assertEquals(result, match.toString());
     }
 }
