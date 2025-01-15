@@ -23,7 +23,7 @@
                 <button>Zurück</button>
             </a>
             <div id="Partnerprofil">
-                <img id="blurredProfil" th:src="${partnerbild}" style="--blur:${blur};" alt="Profil">
+                <img id="blurredProfil" th:src="${partnerbild}" alt="Profil">
                 <p id="Name" th:text="${chatpartner.getVorname()} + ', ' + ${chatpartner.getNutzerAlter()} + ', ' +
                                                         ${chatpartner.getGeschlecht()}">Name, Alter, Geschlecht</p>
             </div>
