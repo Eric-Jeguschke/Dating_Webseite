@@ -28,29 +28,15 @@ public class ChatController {
         this.service = chatService;
     }
 
-    @Autowired
-    public NutzerProfilRepository nutzerProfilRepository;
-
-    @Autowired
-    public MatchRepository matchRepository;
-
     @GetMapping("/chat")
     public String getChat(Model model) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userEmail = authentication.getName();
         System.out.println(userEmail + " ist der Benutzer");
-        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
-        if (nutzerProfil == null) {
-            throw new RuntimeException("Nutzer nicht gefunden");
+        int chatId = service.getChatId(userEmail);
+        if (chatId == -1) {
+            return "redirect:/home";
         }
-        int nutzerID = nutzerProfil.getNutzerID();
-        List<Match> byNutzerID1 = matchRepository.findByNutzerID1(nutzerID);
-        List<Match> byNutzerID2 = matchRepository.findByNutzerID2(nutzerID);
-        byNutzerID1.addAll(byNutzerID2);
-        if (byNutzerID1.isEmpty()) {
-            throw new RuntimeException("Kein Chat vorhanden");
-        }
-        int chatId = byNutzerID1.get(0).getChat().getChatID();
         NutzerProfil chatpartner = service.getPartner(chatId, userEmail);
         model.addAttribute("chatpartner", chatpartner);
         model.addAttribute("partnerbild", service.getBild(chatpartner));

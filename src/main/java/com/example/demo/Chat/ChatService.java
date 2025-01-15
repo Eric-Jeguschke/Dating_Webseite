@@ -143,4 +143,19 @@ public class ChatService {
             return new Tuple<>(zwei, eins);
         }
     }
+
+    public int getChatId(String userEmail) {
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
+        if (nutzerProfil == null) {
+            throw new RuntimeException("Nutzer nicht gefunden");
+        }
+        int nutzerID = nutzerProfil.getNutzerID();
+        List<Match> byNutzerID1 = matchRepository.findByNutzerID1(nutzerID);
+        List<Match> byNutzerID2 = matchRepository.findByNutzerID2(nutzerID);
+        byNutzerID1.addAll(byNutzerID2);
+        if (byNutzerID1.isEmpty()) {
+            return -1;
+        }
+        return byNutzerID1.get(0).getChat().getChatID();
+    }
 }
