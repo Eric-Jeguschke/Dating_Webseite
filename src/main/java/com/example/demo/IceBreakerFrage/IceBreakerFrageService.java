@@ -17,10 +17,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Date;
 import java.sql.Time;
+import java.sql.Timestamp;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
@@ -34,23 +37,35 @@ public class IceBreakerFrageService {
     private IceBreakerFragePoolRepository poolRepository;
     // PoolService wird erst bei Bedarf erstellt
 
+    @Autowired
+    private MatchRepository matchRepository;
+
 
     public IceBreakerFrageService(IceBreakerFrageRepository repository, ApplicationContext context) {
         this.repository = repository;
         this.context = context;
     }
 
-    public String getNewIceBreakerFrage() {
+    public IceBreakerFrage getNewIceBreakerFrage() {
         poolRepository = context.getBean(IceBreakerFragePoolRepository.class);
         int randomId = (int) (Math.random() * poolRepository.findMaxId()) + 1;
         IceBreakerFragePool iceBreakerFrage = poolRepository.findById(randomId).orElse(null);
 
         if (iceBreakerFrage != null) {
-            return iceBreakerFrage.getFrage();
+            IceBreakerFrage iceBreaker = IceBreakerFrage.iceBreakerFrage(iceBreakerFrage.getFrage(), "", "");
+            repository.save(iceBreaker);
+            return iceBreaker;
         } else {
-            return "Keine Frage gefunden";
+            return  IceBreakerFrage.iceBreakerFrage("Keine Frage gefunden!", "", "");
         }
     }
 
+
+
+    public String newIceBreakerFrageChat(int matchId, Chat chat) {
+        Match match = matchRepository.findById(matchId).orElseThrow(() -> new IllegalArgumentException("Match nicht gefunden"));
+
+    return "";
+    }
 
 }

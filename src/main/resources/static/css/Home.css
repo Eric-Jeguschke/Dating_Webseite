@@ -99,3 +99,18 @@ select:focus {
 #timerContainer {
     visibility: hidden;
 }
+
+#LabelAV {
+    position: relative;
+    margin: 2vw;
+}
+
+#LabelAB {
+    position: relative;
+    margin: 2vw;
+}
+
+input {
+    vertical-align: middle;
+    margin-top: 0;
+}

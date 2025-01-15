@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface MatchRepository extends CrudRepository<Match, String> {
+public interface MatchRepository extends CrudRepository<Match, Integer> {
 
     @Query("SELECT m FROM Match m WHERE m.nutzerID2 = -1")
     public List<Match> findMatchOhneZweitenNutzer();
