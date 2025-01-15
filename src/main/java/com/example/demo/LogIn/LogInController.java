@@ -1,7 +1,5 @@
 package com.example.demo.LogIn;
 
-import com.example.demo.NutzerProfil.NutzerProfil;
-import com.example.demo.NutzerProfil.NutzerProfilRepository;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -24,8 +22,6 @@ public class LogInController {
     @Autowired
     private AuthenticationManager authenticationManager;
 
-    @Autowired
-    private NutzerProfilRepository nutzerProfilRepository;
 
     @GetMapping({"/"})
     public String logInPage() {
@@ -35,14 +31,8 @@ public class LogInController {
     @GetMapping({"/login"})
     public String logInPage2(Model model) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String userEmail = authentication.getName();
-        if (!Objects.equals(userEmail, "anonymousUser")) {
-            NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
-            System.out.println("Der User " + nutzerProfil + " ist eingeloggt!");
-            if (nutzerProfil != null) {
-                return "redirect:/home";
-            }
-            return "redirect:/profil";
+        if (!Objects.equals(authentication.getName(), "anonymousUser")) {
+            return "redirect:/home";
         }
         return "LogIn";
     }

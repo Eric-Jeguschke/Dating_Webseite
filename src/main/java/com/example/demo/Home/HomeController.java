@@ -34,6 +34,7 @@ public class HomeController {
         String userEmail = authentication.getName();
         System.out.println("Der User " + userEmail + " ist eingeloggt!");
         NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
+
         if (nutzerProfil != null) {
             NutzerFilter userFilter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerProfil).orElse(null);
             if(userFilter == null) {
@@ -43,12 +44,13 @@ public class HomeController {
             model.addAttribute("filter", userFilter);
             boolean hasMatch = nutzerProfilService.hasChat(nutzerProfil.getNutzerID());
             model.addAttribute("hasMatch", hasMatch);
+            return "Home";
         } else {
             NutzerFilter newFilter = NutzerFilter.filter(null, null, null, 18, 99, nutzerProfil);
             model.addAttribute("filter", newFilter);
             nutzerFilterRepository.save(newFilter);
             model.addAttribute("hasMatch", false);
+            return "redirect:/profil";
         }
-        return "Home";
     }
 }
