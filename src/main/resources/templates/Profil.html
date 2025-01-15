@@ -46,44 +46,41 @@
 
                     </ul>
                 </div>
-                <form action="/profilSave" method="post" enctype="multipart/form-data">
+                <form action="/profilSave" method="post" name="Profil" enctype="multipart/form-data"  onsubmit="return validateForm();">
                     <div class="rechte-Spalte">
                         <div class="mb-3">
                             <div class="input-group">
                                 <input name="vorname" type="text" class="form-control" id="vorname"
-                                       placeholder="Gib deinen Vornamen ein">
+                                       placeholder="Gib deinen Vornamen ein" th:value="${nutzerProfil.vorname}">
                             </div>
 
                             <div class="input-group">
                                 <input name="nachname" type="text" class="form-control" id="nachname"
-                                       placeholder="Gib deinen Nachnamen ein">
+                                       placeholder="Gib deinen Nachnamen ein"  th:value="${nutzerProfil.nachName}">
                             </div>
 
                             <div class="input-group">
                                 <input name="alter" type="text" class="form-control" id="alter"
-                                       placeholder="Gib dein Alter ein">
+                                       placeholder="Gib dein Alter ein" th:value="${nutzerProfil.nutzerAlter}">
                             </div>
 
-                            <select name="wohnort" id="Wohnort">
+                            <select name="wohnort" id="wohnort">
                                 <option disabled selected>Bitte Auswählen...</option>
-                                <option value="Köln">Köln</option>
-                                <option value="Hamburg">Hamburg</option>
-                                <option value="Berlin">Berlin</option>
-                                <option value="Bremen">Bremen</option>
-                                <option value="München">München</option>
+                                <option value="Köln" th:selected="${nutzerProfil.wohnort == 'Köln'}">Köln</option>
+                                <option value="Hamburg" th:selected="${nutzerProfil.wohnort == 'Hamburg'}">Hamburg</option>
+                                <option value="Berlin" th:selected="${nutzerProfil.wohnort == 'Berlin'}">Berlin</option>
+                                <option value="Bremen" th:selected="${nutzerProfil.wohnort == 'Bremen'}">Bremen</option>
+                                <option value="München" th:selected="${nutzerProfil.wohnort == 'München'}">München</option>
                             </select>
 
-                            <select name="geschlecht" id="Geschlecht">
+
+                            <select name="geschlecht" id="geschlecht">
                                 <option disabled selected>Bitte Auswählen...</option>
-                                <option value="Männlich">Männlich</option>
-                                <option value="Weiblich">Weiblich</option>
-                                <option value="Divers">Divers</option>
+                                <option value="Männlich" th:selected="${nutzerProfil.geschlecht == 'Männlich'}">Männlich</option>
+                                <option value="Weiblich" th:selected="${nutzerProfil.geschlecht == 'Weiblich'}">Weiblich</option>
+                                <option value="Divers" th:selected="${nutzerProfil.geschlecht == 'Divers'}">Divers</option>
                             </select>
 
-                            <div class="input-group">
-                                <input name="hobbies" type="text" class="form-control" id="hobby"
-                                       placeholder="Gib deine Hobbies ein">
-                            </div>
 
                             <input type="file" id="file" name="file" accept="image/*"/>
 
@@ -91,7 +88,12 @@
 
                     </div>
                     <button type="submit">Speichern</button>
+
+                    <a href="/logout">
+                        <button type="button">Logout</button>
+                    </a>
                 </form>
+
 
             </div>
 

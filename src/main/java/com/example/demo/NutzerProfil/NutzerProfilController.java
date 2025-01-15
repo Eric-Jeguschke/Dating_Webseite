@@ -3,8 +3,11 @@ package com.example.demo.NutzerProfil;
 import com.example.demo.LogIn.LogIn;
 import com.example.demo.NutzerBild.NutzerBild;
 import com.example.demo.NutzerBild.NutzerBildRepository;
+import com.example.demo.NutzerFilter.NutzerFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -18,20 +21,17 @@ import java.io.IOException;
 @Controller
 public class NutzerProfilController {
 
-    private final NutzerProfilService service;
+    @Autowired
+    private NutzerProfilService service;
 
     @Autowired
-    public NutzerProfilController(NutzerProfilService service) {
-        this.service = service;
-    }
+    private NutzerProfilRepository nutzerProfilRepository;
 
-    @GetMapping("/profil")
-    public String createNewNutzerProfil(Model model) {
-        return "Profil";
-    }
+
+
 
     @PostMapping("/profilSave")
-    public void saveProfil(
+    public String saveProfil(
             @RequestParam String vorname,
             @RequestParam String nachname,
             @RequestParam int alter,
@@ -39,10 +39,26 @@ public class NutzerProfilController {
             @RequestParam String wohnort,
             @RequestParam MultipartFile file) {
         service.saveProfil(vorname, nachname, alter, geschlecht, wohnort, file);
+        return "redirect:/home";
     }
 
     @PostMapping("/hasChat")
     public boolean hasChat(@RequestBody NutzerProfil nutzerProfil) {
         return service.hasChat(nutzerProfil.getNutzerID());
+    }
+
+    @GetMapping("/profil")
+    public String showProfil(Model model) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String userEmail = authentication.getName();
+
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
+        if (nutzerProfil != null) {
+            model.addAttribute("nutzerProfil", nutzerProfil);
+        } else {
+            NutzerProfil newNutzerProfil = NutzerProfil.nutzerProfil("", "", 0, "", "", null);
+            model.addAttribute("nutzerProfil", newNutzerProfil);
+        }
+        return "Profil";
     }
 }

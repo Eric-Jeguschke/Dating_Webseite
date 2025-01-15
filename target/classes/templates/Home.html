@@ -11,7 +11,7 @@
 <body>
 <header>
     <span>IceBreaker</span>
-    <a href = "Profil.html" th:href="@{/profil}">
+    <a th:href="@{/profil}">
         <img id="Profil" src="../static/images/Profil.png" alt="Profil" th:src="@{/images/Profil.png}">
     </a>
 </header>
@@ -29,24 +29,24 @@
         <form action="iceBreakerFrage/new" method="post" name="Filter" onsubmit="return validateForm();">
             <div id="Filter">
                 <h1 id="FilterText">Filter</h1>
-                <label for="Beziehungstyp" id="LabelB">Beziehungstyp</label>
-                <select  name="beziehungstyp" id="Beziehungstyp">
+                <label for="beziehungstyp" id="LabelB">Beziehungstyp</label>
+                <select  name="beziehungstyp" id="beziehungstyp">
                     <option disabled selected>Bitte Auswählen...</option>
                     <option value="Freunde" th:selected="${filter.beziehungstyp == 'Freunde'}">Freunde</option>
                     <option value="Partner" th:selected="${filter.beziehungstyp == 'Partner'}">Partner</option>
                     <option value="Chatten" th:selected="${filter.beziehungstyp == 'Chatten'}">Chatten</option>
                 </select>
                 <br>
-                <label for="Geschlecht" id="LabelG">Geschlecht</label>
-                <select name="geschlecht" id="Geschlecht">
+                <label for="geschlecht" id="LabelG">Geschlecht</label>
+                <select name="geschlecht" id="geschlecht">
                     <option disabled selected>Bitte Auswählen...</option>
                     <option value="Männlich" th:selected="${filter.geschlecht == 'Männlich'}">Männlich</option>
                     <option value="Weiblich" th:selected="${filter.geschlecht == 'Weiblich'}">Weiblich</option>
                     <option value="Divers" th:selected="${filter.geschlecht == 'Divers'}">Divers</option>
                 </select>
                 <br>
-                <label for="Ort" id="LabelE">Ort</label>
-                <select name="wohnort" id="Ort">
+                <label for="wohnort" id="LabelE">Ort</label>
+                <select name="wohnort" id="wohnort">
                     <option disabled selected>Bitte Auswählen...</option>
                     <option value="Köln" th:selected="${filter.wohnort == 'Köln'}">Köln</option>
                     <option value="Hamburg" th:selected="${filter.wohnort == 'Hamburg'}">Hamburg</option>

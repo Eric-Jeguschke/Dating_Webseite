@@ -34,9 +34,12 @@ public class HomeController {
         String userEmail = authentication.getName();
         System.out.println("Der User " + userEmail + " ist eingeloggt!");
         NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
-        System.out.println(nutzerProfil);
         if (nutzerProfil != null) {
             NutzerFilter userFilter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerProfil).orElse(null);
+            if(userFilter == null) {
+                userFilter = NutzerFilter.filter(null, null, null, 18, 99, nutzerProfil);
+                nutzerFilterRepository.save(userFilter);
+            }
             model.addAttribute("filter", userFilter);
             boolean hasMatch = nutzerProfilService.hasChat(nutzerProfil.getNutzerID());
             model.addAttribute("hasMatch", hasMatch);
