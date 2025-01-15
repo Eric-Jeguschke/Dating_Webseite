@@ -2,6 +2,7 @@ package com.example.demo.Match;
 
 //Autor: Philip Neugebauer
 
+import com.example.demo.Chat.Chat;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
@@ -19,4 +20,9 @@ public interface MatchRepository extends CrudRepository<Match, String> {
     public void deleteMatchByNutzerID1(int NutzerID1);
 
 
+    List<Match> findByNutzerID1(int nutzerID1);
+
+    List<Match> findByNutzerID2(int nutzerID2);
+
+    Match findByChat(Chat chat);
 }

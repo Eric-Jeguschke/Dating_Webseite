@@ -2,12 +2,10 @@ package com.example.demo.NutzerProfil;
 
 import com.example.demo.LogIn.LogIn;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 // von Fabian Düsterhöft
 
@@ -34,9 +32,13 @@ public class NutzerProfilController {
             @RequestParam String nachname,
             @RequestParam int alter,
             @RequestParam String wohnort,
-            @RequestParam String beziehungstyp,
             @RequestParam String geschlecht,
             @RequestParam LogIn eMail) {
-        service.saveProfil(vorname, nachname, alter, wohnort, beziehungstyp, geschlecht, eMail);
+        service.saveProfil(vorname, nachname, alter, wohnort, geschlecht, eMail);
+    }
+
+    @PostMapping("/hasChat")
+    public boolean hasChat(@RequestBody NutzerProfil nutzerProfil) {
+        return service.hasChat(nutzerProfil.getNutzerID());
     }
 }

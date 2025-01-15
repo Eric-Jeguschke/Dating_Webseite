@@ -5,7 +5,10 @@ package com.example.demo.LogIn;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface LogInRepository extends CrudRepository<LogIn, String> {
-    //Optional<LoginDaten> findByEMail(String eMail);
+
+    Optional<LogIn> findByEmail(String email);
 }

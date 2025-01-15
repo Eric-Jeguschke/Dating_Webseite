@@ -1,41 +1,42 @@
 package com.example.demo.LogIn;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Objects;
 
 @CrossOrigin
 @Controller
 public class LogInController {
 
-
-
+    @Autowired
     LogInService service;
 
     @Autowired
-    public LogInController(LogInService service) {
-        this.service = service;
+    private AuthenticationManager authenticationManager;
+
+
+    @GetMapping({"/"})
+    public String logInPage() {
+        return "redirect:/login";
     }
 
-
-    @GetMapping("/")
-    public String getLogIn() {
+    @GetMapping({"/login"})
+    public String logInPage2(Model model) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (!Objects.equals(authentication.getName(), "anonymousUser")) {
+            return "redirect:/home";
+        }
         return "LogIn";
     }
 
-    @PostMapping("/login")
-    public String loginUser(String eMail, String passwort, Model model) {
-        if (service.login(eMail, passwort)) {
-            return "redirect:/Home";
-        } else {
-            model.addAttribute("error", "Falsche E-Mail oder Passwort");
-            return "LogIn";
-        }
-    }
 
     @GetMapping("/register")
     public String registerPage(Model model) {
@@ -53,8 +54,5 @@ public class LogInController {
         }
     }
 
-    @GetMapping("/login")
-    public String login() {
-        return "LogIn";
-    }
+
 }

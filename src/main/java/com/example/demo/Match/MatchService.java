@@ -28,6 +28,8 @@ public class MatchService {
     private ChatRepository chat;
     @Autowired
     private NutzerFilterRepository nutzerFilterRepository;
+    @Autowired
+    private NutzerProfilRepository nutzerProfilRepository;
 
     public Boolean findMatch(NutzerFilter sucher) {
         List<Match> gefunden = match.findMatchOhneZweitenNutzer();
@@ -41,22 +43,18 @@ public class MatchService {
                 System.out.println("FEHLER: Optinal is empty");
                 return false;
             }
-            System.out.println(nutzerr.getGeschlecht().equals(sucher.getGeschlecht()) &&
-                    nutzerr.getNutzerAlter() >= sucher.getAlterVon() &&
-                    nutzerr.getNutzerAlter() <= sucher.getAlterBis() &&
-                    nutzerr.getWohnort().equals(sucher.getWohnort()));
             if (nutzerr.getGeschlecht().equals(sucher.getGeschlecht()) &&
                     nutzerr.getNutzerAlter() >= sucher.getAlterVon() &&
                     nutzerr.getNutzerAlter() <= sucher.getAlterBis() &&
                     nutzerr.getWohnort().equals(sucher.getWohnort())) {
 
-                NutzerFilter nutzerrFilter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerr);
+                NutzerFilter nutzerrFilter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerr).get();
                 NutzerProfil sucherProfil = sucher.getNutzer();
                 if (sucherProfil.getGeschlecht().equals(nutzerrFilter.getGeschlecht()) &&
                         sucherProfil.getNutzerAlter() >= nutzerrFilter.getAlterVon() &&
                         sucherProfil.getNutzerAlter() <= nutzerrFilter.getAlterBis() &&
                         sucherProfil.getWohnort().equals(nutzerrFilter.getWohnort()) &&
-                        sucherProfil.getBeziehungstyp().equals(nutzerrFilter.getBeziehungstyp())) {
+                        sucher.getBeziehungstyp().equals(nutzerrFilter.getBeziehungstyp())) {
                     match.delete(gefunden.get(nutzerIDs.indexOf(nutzerID)));
                     Chat newChat = Chat.chat();
                     chat.save(newChat);
@@ -69,5 +67,13 @@ public class MatchService {
         Match match = Match.match(sucher.getNutzer().getNutzerID(), -1, 0, null);
         this.match.save(match);
         return false;
+    }
+
+    public void nutzerFilterSpeichern(NutzerFilter nutzerFilter) {
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findById(nutzerFilter.getNutzer().getNutzerID())
+                .orElseThrow(() -> new RuntimeException("NutzerProfil not found"));
+        nutzerFilter.setNutzer(nutzerProfil);
+        nutzerFilterRepository.findNutzerFilterByNutzer(nutzerProfil).ifPresent(filterd -> nutzerFilter.setFilterID(filterd.getFilterID()));
+        nutzerFilterRepository.save(nutzerFilter);
     }
 }
