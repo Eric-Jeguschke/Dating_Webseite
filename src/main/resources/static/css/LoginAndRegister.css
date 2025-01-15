@@ -64,3 +64,17 @@ form {
     flex-direction: column;
 }
 
+.error-message {
+    color: red;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 15px ;
+}
+
+.success-message {
+    color: rosybrown;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 15px ;
+}
+
