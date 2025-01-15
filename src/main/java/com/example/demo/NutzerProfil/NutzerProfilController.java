@@ -5,6 +5,7 @@ import com.example.demo.NutzerBild.NutzerBild;
 import com.example.demo.NutzerBild.NutzerBildRepository;
 import com.example.demo.NutzerFilter.NutzerFilter;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -13,7 +14,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.awt.*;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 // von Fabian Düsterhöft
 
@@ -60,5 +65,26 @@ public class NutzerProfilController {
             model.addAttribute("nutzerProfil", newNutzerProfil);
         }
         return "Profil";
+    }
+
+    @GetMapping("/getBild")
+    public ResponseEntity<byte[]> getBild() {
+        System.out.println("Ich wurde auf den Profil geklickt!");
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String userEmail = authentication.getName();
+        if (service.getBild(userEmail).isPresent()) {
+            return ResponseEntity.ok()
+                    .contentType(MediaType.IMAGE_JPEG)  // oder ein anderer Typ, z.B. IMAGE_PNG
+                    .body(service.getBild(userEmail).get().getBild());
+        } else {
+            Path path = Paths.get("src/main/resources/static/images/Profil.png");
+            try {
+                return ResponseEntity.ok()
+                        .contentType(MediaType.IMAGE_JPEG)  // oder ein anderer Typ, z.B. IMAGE_PNG
+                        .body(Files.readAllBytes(path));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 }

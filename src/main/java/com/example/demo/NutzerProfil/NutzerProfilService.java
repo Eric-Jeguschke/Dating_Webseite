@@ -14,6 +14,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class NutzerProfilService {
@@ -90,6 +91,11 @@ public class NutzerProfilService {
             }
         }
         return false;
+    }
+
+    public Optional<NutzerBild> getBild(String userEmail) {
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).get();
+        return nutzerBildRepository.findByNutzer(nutzerProfil);
     }
 }
 
