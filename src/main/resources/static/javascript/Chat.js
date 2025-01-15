@@ -98,7 +98,23 @@ async function updateMessages(chatId, chatpartnerId) {
             messageElement.appendChild(textElement);
             messagesContainer.appendChild(messageElement);
         });
+        updateBlur(chatId);
     } catch (error) {
         alert("nachrichten konnten nicht abgerufen werden");
+    }
+}
+
+async function updateBlur(chatId) {
+    try {
+        const blurResponse = await fetch(`/api/chat/blur/${chatId}`);
+        if (!blurResponse.ok) {
+            console.error("blur konnte nicht abgerufen werden");
+            return;
+        }
+        const blurValue = await blurResponse.json();
+        const profileImage = document.getElementById("blurredProfil");
+        profileImage.style.filter = `blur(${blurValue}px)`;
+    } catch (error) {
+        console.error("fehler beim abrufen des blurs:", error);
     }
 }
