@@ -32,34 +32,34 @@
                 <label for="Beziehungstyp" id="LabelB">Beziehungstyp</label>
                 <select  name="beziehungstyp" id="Beziehungstyp">
                     <option disabled selected>Bitte Auswählen...</option>
-                    <option value="Freunde">Freunde</option>
-                    <option value="Partner">Partner</option>
-                    <option value="Chatten">Chatten</option>
+                    <option value="Freunde" th:selected="${filter.beziehungstyp == 'Freunde'}">Freunde</option>
+                    <option value="Partner" th:selected="${filter.beziehungstyp == 'Partner'}">Partner</option>
+                    <option value="Chatten" th:selected="${filter.beziehungstyp == 'Chatten'}">Chatten</option>
                 </select>
                 <br>
                 <label for="Geschlecht" id="LabelG">Geschlecht</label>
                 <select name="geschlecht" id="Geschlecht">
                     <option disabled selected>Bitte Auswählen...</option>
-                    <option value="Männlich">Männlich</option>
-                    <option value="Weiblich">Weiblich</option>
-                    <option value="Divers">Divers</option>
+                    <option value="Männlich" th:selected="${filter.geschlecht == 'Männlich'}">Männlich</option>
+                    <option value="Weiblich" th:selected="${filter.geschlecht == 'Weiblich'}">Weiblich</option>
+                    <option value="Divers" th:selected="${filter.geschlecht == 'Divers'}">Divers</option>
                 </select>
                 <br>
                 <label for="Ort" id="LabelE">Ort</label>
                 <select name="wohnort" id="Ort">
                     <option disabled selected>Bitte Auswählen...</option>
-                    <option value="Köln">Köln</option>
-                    <option value="Hamburg">Hamburg</option>
-                    <option value="Berlin">Berlin</option>
-                    <option value="Bremen">Bremen</option>
-                    <option value="München">München</option>
+                    <option value="Köln" th:selected="${filter.wohnort == 'Köln'}">Köln</option>
+                    <option value="Hamburg" th:selected="${filter.wohnort == 'Hamburg'}">Hamburg</option>
+                    <option value="Berlin" th:selected="${filter.wohnort == 'Berlin'}">Berlin</option>
+                    <option value="Bremen" th:selected="${filter.wohnort == 'Bremen'}">Bremen</option>
+                    <option value="München" th:selected="${filter.wohnort == 'München'}">München</option>
                 </select>
                 <br>
                 <label for="AlterVon" id="LabelAV">Alter von</label>
-                <input type="text" name="alterVon" id="AlterVon">
+                <input type="text" name="alterVon" id="AlterVon" th:value="${filter.alterVon}">
                 <br>
                 <label for="AlterBis" id="LabelAB">Alter bis</label>
-                <input type="text" name="alterBis" id="AlterBis">
+                <input type="text" name="alterBis" id="AlterBis" th:value="${filter.alterBis}">
             </div>
 
             <div th:if="${Fehler != null}" style="color: red;">
