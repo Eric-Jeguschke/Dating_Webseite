@@ -73,9 +73,9 @@ public class ChatService {
     }
 
     public int getBildenthuellungsstatus(int chatId) {
-        int prozent = 100 - getNachrichtenUnsorted(chatId).size();
-        if (prozent < 0) {
-            prozent = 0;
+        int prozent = getNachrichtenUnsorted(chatId).size();
+        if (prozent > 100) {
+            prozent = 100;
         }
         System.out.println("Bildenthuellungsstatus: " + prozent + "%");
         return prozent;

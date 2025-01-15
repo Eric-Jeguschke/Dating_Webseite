@@ -26,7 +26,7 @@
     height: auto;
     border-radius: 50%;
     cursor: pointer;
-    filter: blur(calc(var(--blur, 0) * 1px));
+    filter: blur(calc((100 - var(--blur, 0)) * 1px));
 }
 
 #blurredProfil:hover {}
