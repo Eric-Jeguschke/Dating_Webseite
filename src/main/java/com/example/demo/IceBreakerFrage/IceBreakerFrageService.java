@@ -88,12 +88,8 @@ public class IceBreakerFrageService {
                 iceBreakerFragen.add(nachricht.getIcebreaker());
             }
         }
+
         return iceBreakerFragen;
     }
-
-
-
-
-
 
 }

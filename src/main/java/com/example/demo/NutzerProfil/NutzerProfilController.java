@@ -1,6 +1,8 @@
 package com.example.demo.NutzerProfil;
 
+import com.example.demo.Chat.Chat;
 import com.example.demo.LogIn.LogIn;
+import com.example.demo.Match.Match;
 import com.example.demo.NutzerBild.NutzerBild;
 import com.example.demo.NutzerBild.NutzerBildRepository;
 import com.example.demo.NutzerFilter.NutzerFilter;
@@ -50,6 +52,14 @@ public class NutzerProfilController {
     @PostMapping("/hasChat")
     public boolean hasChat(@RequestBody NutzerProfil nutzerProfil) {
         return service.hasChat(nutzerProfil.getNutzerID());
+    }
+
+    @GetMapping("/hasChatSession")
+    public ResponseEntity<Boolean> hasChatSession() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String userEmail = authentication.getName();
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
+        return ResponseEntity.ok(service.hasChat(nutzerProfil.getNutzerID()));
     }
 
     @GetMapping("/profil")

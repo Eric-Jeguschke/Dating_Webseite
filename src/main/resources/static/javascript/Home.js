@@ -15,11 +15,11 @@ function updateSlider(slider, sliederValue, anhang) {
 }
 
 function matchSuchen(nutzerID) {
-    const art = document.getElementById("Beziehungstyp").value;
-    const geschlecht = document.getElementById("Geschlecht").value;
-    const ort = document.getElementById("Ort").value;
-    const alterVon = document.getElementById("AlterVon").value;
-    const alterBis = document.getElementById("AlterBis").value;
+    const art = document.getElementById("beziehungstyp").value;
+    const geschlecht = document.getElementById("geschlecht").value;
+    const ort = document.getElementById("wohnort").value;
+    const alterVon = document.getElementById("alterVon").value;
+    const alterBis = document.getElementById("alterBis").value;
     const filter = {
         beziehungstyp: art,
         geschlecht: geschlecht,
@@ -94,4 +94,34 @@ function validateForm() {
 
     startTimer();
     return true;
+}
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    // 2 Sekunden Interval für die Prüfung, ob ein Match vorhanden ist
+    setInterval(() => checkMatchStatus(), 2000);
+
+    document.getElementById("FilterForm").addEventListener("submit", (event) => {
+        if (!validateForm()) {
+            event.preventDefault();
+        }
+    });
+});
+
+async function checkMatchStatus() {
+    try {
+        const response = await fetch("/hasChatSession");
+        if (!response.ok) {
+            console.error("Fehler beim Abrufen des IceBreakers", response);
+            return;
+        }
+        const status = await response.text();
+        if (status === "true") {
+            window.location.href = "/iceBreakerFrage/newIceBreakerHome";
+        }
+
+    } catch (error) {
+        console.error("Fehler beim Überprüfen des Match-Status:", error);
+    }
 }
