@@ -26,6 +26,7 @@ import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -77,6 +78,20 @@ public class IceBreakerFrageService {
     public IceBreakerFrage saveIceBreakerFrage(IceBreakerFrage iceBreakerFrage) {
         return repository.save(iceBreakerFrage);
     }
+
+    public List<IceBreakerFrage> allIceBreakerChat(Chat chat) {
+        List<Nachricht> nachrichten = nachrichtRepository.findAllByChat(chat);
+        List<IceBreakerFrage> iceBreakerFragen = new ArrayList<>();
+
+        for (Nachricht nachricht : nachrichten) {
+            if (nachricht.getIcebreaker() != null) {
+                iceBreakerFragen.add(nachricht.getIcebreaker());
+            }
+        }
+        return iceBreakerFragen;
+    }
+
+
 
 
 
