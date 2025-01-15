@@ -1,6 +1,9 @@
 package com.example.demo.Chat;
 
+import com.example.demo.Match.Match;
+import com.example.demo.Match.MatchRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
+import com.example.demo.NutzerProfil.NutzerProfilRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -9,6 +12,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 // von Paul Kretzschmar
 
@@ -24,13 +29,18 @@ public class ChatController {
     }
 
     @GetMapping("/chat")
-    public String getChat(@RequestParam("id") int chatId, Model model) {
+    public String getChat(Model model) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userEmail = authentication.getName();
         System.out.println(userEmail + " ist der Benutzer");
+        int chatId = service.getChatId(userEmail);
+        if (chatId == -1) {
+            return "redirect:/home";
+        }
         NutzerProfil chatpartner = service.getPartner(chatId, userEmail);
         model.addAttribute("chatpartner", chatpartner);
         model.addAttribute("partnerbild", service.getBild(chatpartner));
+        model.addAttribute("blur", service.getBildenthuellungsstatus(chatId));
         model.addAttribute("chatId", chatId);
         return "Chat";
     }

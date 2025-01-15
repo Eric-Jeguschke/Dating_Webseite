@@ -13,14 +13,11 @@ public class IceBreakerFrage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int iceBreakerFrageID;
 
-    private String frage;
-    private String antwort;
-    private String antwort2;
+    private String frage = "";
+    private String antwort = "";
+    private String antwort2 = "";
 
-    public IceBreakerFrage () {
-
-    }
-
+    public IceBreakerFrage () {}
 
     public String getAntwort2() {
         return antwort2;
