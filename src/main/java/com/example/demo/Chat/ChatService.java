@@ -22,6 +22,7 @@ import java.sql.Time;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 // von Paul Kretzschmar
 
@@ -117,7 +118,15 @@ public class ChatService {
     }
 
     public void deleteMatch(int chatId) {
-
+        Chat chat = chatRepository.findById(chatId).orElseThrow(() -> new NoSuchElementException("chat: " + chatId));
+        List<Nachricht> nachrichten = nachrichtRepository.findAllByChat(chat);
+        if (nachrichten != null && !nachrichten.isEmpty()) {
+            nachrichtRepository.deleteAll(nachrichten);
+        }
+        Match match = matchRepository.findByChat(chat);
+        if (match != null) {
+            matchRepository.delete(match);
+        }
     }
 
     public Tuple<NutzerProfil, NutzerProfil> getPartnerTuple(int chatId, String userEmail) {

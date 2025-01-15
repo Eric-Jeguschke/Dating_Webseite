@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.querySelector('#aufloesenButton')?.addEventListener('click', function (event) {
     event.preventDefault();
-    const chatId = event.target.closest('a').getAttribute('data-chatid');
+    const chatId = document.getElementById("chatId").value;
     if (confirm('Möchten Sie das Match wirklich auflösen?')) {
         fetch(`/api/chat/delete?id=${chatId}`, {
             method: 'DELETE'
@@ -65,6 +65,8 @@ async function sendMessage(event, sendenButton, chatpartnerId) {
             return;
         }
         await updateMessages(chatId, chatpartnerId);
+        const messagesContainer = document.getElementById("Nachrichten");
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
         messageFeld.value = "";
     } catch (error) {
         alert("nachricht konnte nicht gesendet werden");
@@ -97,7 +99,6 @@ async function updateMessages(chatId, chatpartnerId) {
             messageElement.appendChild(textElement);
             messagesContainer.appendChild(messageElement);
         });
-        messagesContainer.scrollTop = messagesContainer.scrollHeight;
     } catch (error) {
         alert("nachrichten konnten nicht abgerufen werden");
     }
