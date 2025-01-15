@@ -3,12 +3,12 @@ package com.example.demo.IceBreakerFrage;
 //Autor: Eric Jeguschke
 
 
-
 import com.example.demo.Chat.Chat;
 import com.example.demo.Chat.ChatService;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import com.example.demo.NutzerProfil.NutzerProfilRepository;
 import com.example.demo.NutzerProfil.NutzerProfilService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -36,37 +36,34 @@ public class IceBreakerFrageController {
     private ChatService chatService;
 
 
-    @PostMapping("/new")
-    public String createNewIceBreaker(Model model) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String userEmail = authentication.getName();
-        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
-        if (nutzerProfil != null && nutzerProfilService.hasChat(nutzerProfil.getNutzerID())) {
-            model.addAttribute("iceBreakerFrage", service.getNewIceBreakerFrage().getFrage());
-            return "IceBreakerFrage";
-        }
-        return "redirect:/home";
-    }
-
-
     @PostMapping("/save")
-    public String saveIceBreakerAnswer(@RequestParam String antwort) {
-        // Hier kannst du die Antwort speichern oder weiterverarbeiten
-        System.out.println("Erhaltene Antwort: " + antwort);
-        return "Antwort erfolgreich gespeichert";
+    public String saveIceBreaker(@RequestParam String antwort, HttpSession session) {
+        IceBreakerFrage iceBreakerFrage = (IceBreakerFrage) session.getAttribute("iceBreakerFrage");
+
+        if (iceBreakerFrage == null) {
+            return "redirect:/home";
+        }
+
+        if (!iceBreakerFrage.getAntwort().isEmpty()) {
+            iceBreakerFrage.setAntwort2(antwort);
+        } else {
+            iceBreakerFrage.setAntwort(antwort);
+        }
+        service.saveIceBreakerFrage(iceBreakerFrage);
+        System.out.println("IceBreaker-Antwort gespeichert: " + antwort);
+
+        return "redirect:/chat";
     }
 
-    @PostMapping("/newIceBreakerFromChat")
+    @GetMapping("/newIceBreaker")
     public String newIceBreakerChat(Model model) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userEmail = authentication.getName();
-        int chat = chatService.getChatId(userEmail);
-        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
-        if (nutzerProfil != null && nutzerProfilService.hasChat(nutzerProfil.getNutzerID())) {
-            model.addAttribute("iceBreakerFrage", service.getNewIceBreakerFrage().getFrage());
-            return "IceBreakerFrage";
-        }
-        return "redirect:/home";
+        Chat chat = chatService.getChatById(chatService.getChatId(userEmail));
+        IceBreakerFrage iceBreakerFrageNew = service.newIceBreakerFrageChat(chat);
+
+        model.addAttribute("iceBreakerFrage", iceBreakerFrageNew);
+        return "IceBreakerFrage";
     }
 
 }

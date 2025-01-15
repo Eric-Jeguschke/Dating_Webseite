@@ -12,6 +12,7 @@ import com.example.demo.IceBreakerFragenPool.IceBreakerFragePoolService;
 import com.example.demo.Match.Match;
 import com.example.demo.Match.MatchRepository;
 import com.example.demo.Nachricht.Nachricht;
+import com.example.demo.Nachricht.NachrichtRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -38,7 +39,7 @@ public class IceBreakerFrageService {
     // PoolService wird erst bei Bedarf erstellt
 
     @Autowired
-    private MatchRepository matchRepository;
+    private NachrichtRepository nachrichtRepository;
 
 
     public IceBreakerFrageService(IceBreakerFrageRepository repository, ApplicationContext context) {
@@ -61,11 +62,23 @@ public class IceBreakerFrageService {
     }
 
 
-
-    public String newIceBreakerFrageChat(int matchId, Chat chat) {
-        Match match = matchRepository.findById(matchId).orElseThrow(() -> new IllegalArgumentException("Match nicht gefunden"));
-
-    return "";
+    public IceBreakerFrage newIceBreakerFrageChat(Chat chat) {
+        IceBreakerFrage frage = getNewIceBreakerFrage();
+        nachrichtRepository.save(Nachricht.chatnachrichten(
+                Time.valueOf(LocalTime.now()),
+                Date.valueOf(LocalDate.now()),
+                0,
+                chat,
+                null,
+                frage));
+        return frage;
     }
+
+    public IceBreakerFrage saveIceBreakerFrage(IceBreakerFrage iceBreakerFrage) {
+        return repository.save(iceBreakerFrage);
+    }
+
+
+
 
 }

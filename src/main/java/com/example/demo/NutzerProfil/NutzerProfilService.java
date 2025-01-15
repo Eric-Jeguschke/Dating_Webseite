@@ -54,20 +54,22 @@ public class NutzerProfilService {
         }
         nutzerProfilRepository.save(profil);
         System.out.println("Profil saved");
-        try {
-            byte[] bildBytes = file.getBytes();
-            NutzerBild bild = NutzerBild.nutzerBild(bildBytes, profil);
-            int bildID = -1;
-            if (nutzerBildRepository.findByNutzer(profil).isPresent()) {
-                bildID = nutzerBildRepository.findByNutzer(profil).get().getBildID();
+        if (!file.isEmpty()) {
+            try {
+                byte[] bildBytes = file.getBytes();
+                NutzerBild bild = NutzerBild.nutzerBild(bildBytes, profil);
+                int bildID = -1;
+                if (nutzerBildRepository.findByNutzer(profil).isPresent()) {
+                    bildID = nutzerBildRepository.findByNutzer(profil).get().getBildID();
+                }
+                if (bildID != -1) {
+                    bild.setBildID(bildID);
+                }
+                nutzerBildRepository.save(bild);
+                System.out.println("Bild saved");
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-            if (bildID != -1) {
-                bild.setBildID(bildID);
-            }
-            nutzerBildRepository.save(bild);
-            System.out.println("Bild saved");
-        } catch (IOException e) {
-            e.printStackTrace();
         }
     }
 

@@ -26,11 +26,11 @@
         </div>
 
         <div id="popUpIceBreaker-Frage" class="popup">
-            <h1 th:text="${iceBreakerFrage}">Kein IceBreaker gefunden</h1>
+            <h1 th:text="${iceBreakerFrage.frage}"/>
             <input type="text" class="form-control" id="icebreakerAntwort"
                    placeholder="Gib deine Antwort ein">
-            <a href="Chat.html" th:href="@{/chat?id=1}">
-                <button class="button">Bestätigen</button>
+            <a href="Chat.html" th:href="@{iceBreakerFrage/save}">
+                <button id="ChatButton"><span>Bestätigen</span></button>
             </a>
         </div>
     </div>
