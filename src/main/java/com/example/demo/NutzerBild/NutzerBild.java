@@ -22,6 +22,14 @@ public class NutzerBild {
 
     public NutzerBild() {}
 
+    public void setBildID(int bildID) {
+        this.bildID = bildID;
+    }
+
+    public int getBildID() {
+        return bildID;
+    }
+
     public byte[] getBild() {
         return bild;
     }

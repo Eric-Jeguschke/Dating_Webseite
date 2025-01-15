@@ -30,6 +30,10 @@ public class NutzerProfil {
         return nutzerID;
     }
 
+    public void setNutzerID(int nutzerID) {
+        this.nutzerID = nutzerID;
+    }
+
     public String getVorname() {
         return vorname;
     }
