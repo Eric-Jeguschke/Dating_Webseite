@@ -26,10 +26,10 @@ public class Nachricht {
     @JoinColumn(name = "chatID_fk")
     private Chat chat;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.REMOVE)
     private ChatNachricht chatnachricht;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.REMOVE)
     private IceBreakerFrage icebreaker;
 
     public Nachricht() {}
