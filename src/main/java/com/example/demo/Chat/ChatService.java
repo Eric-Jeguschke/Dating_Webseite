@@ -12,10 +12,17 @@ import com.example.demo.Nachricht.NachrichtRepository;
 import com.example.demo.NutzerBild.NutzerBildRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import com.example.demo.NutzerProfil.NutzerProfilRepository;
+import com.example.demo.NutzerProfil.NutzerProfilService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.yaml.snakeyaml.util.Tuple;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.Date;
 import java.sql.Time;
 import java.time.LocalDate;
@@ -47,29 +54,39 @@ public class ChatService {
     private final NutzerProfilRepository nutzerProfilRepository;
 
     @Autowired
-    private final NutzerBildRepository nutzerBildRepository;
+    private final NutzerProfilService nutzerProfilService;
 
     public ChatService(ChatRepository chatRepository, NachrichtRepository nachrichtRepository,
                        IceBreakerFrageRepository iceBreakerFrageRepository,
                        ChatNachrichtRepository chatNachrichtRepository, MatchRepository matchRepository,
-                       NutzerProfilRepository nutzerProfilRepository, NutzerBildRepository nutzerBildRepository) {
+                       NutzerProfilRepository nutzerProfilRepository, NutzerProfilService nutzerProfilService) {
         this.chatRepository = chatRepository;
         this.nachrichtRepository = nachrichtRepository;
         this.iceBreakerFrageRepository = iceBreakerFrageRepository;
         this.chatNachrichtRepository = chatNachrichtRepository;
         this.matchRepository = matchRepository;
         this.nutzerProfilRepository = nutzerProfilRepository;
-        this.nutzerBildRepository = nutzerBildRepository;
+        this.nutzerProfilService = nutzerProfilService;
     }
 
     public NutzerProfil getPartner(int chatId, String userEmail) {
         return getPartnerTuple(chatId, userEmail)._2();
     }
 
-    public String getBild(NutzerProfil chatpartner) {
-        // bild = nutzerBildRepository.findByNutzerProfil(chatpartner);
-        // Logik für Bild ist noch nicht implementiert. deshalb default
-        return "/images/Profil.png";
+    public ResponseEntity<byte[]> getBild(int partnerId) {
+        NutzerProfil chatpartner = nutzerProfilRepository.findById(partnerId).get();
+        String email = chatpartner.geteMail().getEmail();
+        if (nutzerProfilService.getBild(email).isPresent()) {
+            return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG)
+                    .body(nutzerProfilService.getBild(email).get().getBild());
+        } else {
+            Path path = Paths.get("src/main/resources/static/images/Profil.png");
+            try {
+                return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG).body(Files.readAllBytes(path));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
     public int getBildenthuellungsstatus(int chatId) {
