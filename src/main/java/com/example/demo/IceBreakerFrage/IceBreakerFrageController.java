@@ -3,34 +3,49 @@ package com.example.demo.IceBreakerFrage;
 //Autor: Eric Jeguschke
 
 
+import com.example.demo.Nachricht.Nachricht;
+import com.example.demo.Nachricht.NachrichtMinimal;
+import com.example.demo.NutzerFilter.NutzerFilterRepository;
+import com.example.demo.NutzerProfil.NutzerProfil;
+import com.example.demo.NutzerProfil.NutzerProfilRepository;
+import com.example.demo.NutzerProfil.NutzerProfilService;
+import org.checkerframework.checker.units.qual.A;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @CrossOrigin
 @Controller
 @RequestMapping("/iceBreakerFrage")
 public class IceBreakerFrageController {
 
-    IceBreakerFrageService service;
+    @Autowired
+    private IceBreakerFrageService service;
 
     @Autowired
-    public IceBreakerFrageController(IceBreakerFrageService service) {
-        this.service = service;
-    }
+    private NutzerProfilService nutzerProfilService;
+
+    @Autowired
+    private NutzerProfilRepository nutzerProfilRepository;
 
 
     @GetMapping("/new")
     public String createNewIceBreaker(Model model) {
-        model.addAttribute("iceBreakerFrage", service.getNewIceBreakerFrage());
-        return "IceBreakerFrage";
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String userEmail = authentication.getName();
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
+        if (nutzerProfilService.hasChat(nutzerProfil.getNutzerID())) {
+            model.addAttribute("iceBreakerFrage", service.getNewIceBreakerFrage());
+            return "IceBreakerFrage";
+        }
+        return "Home";
     }
 
-    @PostMapping("/get")
-    public void getIceBreakerAnswers(@RequestBody int id) {
-        service.getAnswers(id);
-    }
 
     @PostMapping("/save")
     public String saveIceBreakerAnswer(@RequestParam String antwort) {

@@ -25,20 +25,20 @@ public class HomeController {
 
 
     @GetMapping("/home")
-    public String showHome(HttpSession session, Model model) {
+    public String showHome(Model model) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userEmail = authentication.getName();
-        System.out.println("Der User " + userEmail + " ist eingeloggt!!");
+        System.out.println("Der User " + userEmail + " ist eingeloggt!");
         NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
+        System.out.println(nutzerProfil);
         if (nutzerProfil != null) {
-            NutzerFilter filter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerProfil).orElse(null);
-            if (filter != null && filter.getNutzer() == null) {
-                NutzerFilter newFilter = NutzerFilter.filter("default", "default", "default", 18, 99, nutzerProfil);
-                nutzerFilterRepository.save(newFilter);
-                model.addAttribute(newFilter);
-            } else {
-                model.addAttribute("filter", filter);
-            }
+            NutzerFilter userFilter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerProfil).orElse(null);
+            model.addAttribute("filter", userFilter);
+            model.addAttribute("filter", userFilter);
+        } else {
+            NutzerFilter newFilter = NutzerFilter.filter(null, null, null, 18, 99, nutzerProfil);
+            model.addAttribute("filter", newFilter);
+            nutzerFilterRepository.save(newFilter);
         }
         return "Home";
     }
