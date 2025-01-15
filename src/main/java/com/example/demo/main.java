@@ -87,7 +87,7 @@ public class main {
 
             MatchRepository matchRepository = applicationContext.getBean(MatchRepository.class);
 
-            matchRepository.save(Match.match(1, 3, 50, chat1));
+            matchRepository.save(Match.match(1, 3, 0, chat1));
 
 
             ChatNachricht chatNachricht1 = ChatNachricht.chatNachricht("Hallo");
