@@ -8,7 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("Form").addEventListener("submit", (event) => {
         sendMessage(event, sendenButton, chatpartnerId);
     });
-    // Websocket, um Nachrichten direkt zu empfangen
+    // einfache lösung mit intervallen
+    setInterval(() => updateMessages(chatId, chatpartnerId), 2000);
+    // coolere lösung mit websocket, um nachrichten direkt zu empfangen (funktioniert noch nicht)
     const socket = new WebSocket(`ws://localhost:8080/chat/${chatId}`);
     socket.addEventListener("message", (event) => {
         updateMessages(chatId, chatpartnerId);

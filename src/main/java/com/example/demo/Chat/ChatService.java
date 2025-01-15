@@ -101,12 +101,24 @@ public class ChatService {
                 .map(nachricht -> NachrichtMinimal.fromNachricht(nachricht, chatId)).toList();
     }
 
-    public Nachricht makeNachricht(int chatId, String message) {
+    public Nachricht makeNachricht(int chatId, String message, String userEmail) {
+        int sender;
         Chat chat = getChatById(chatId);
+        Match match = matchRepository.findByChat(chat);
+        NutzerProfil eins = nutzerProfilRepository.findById(match.getNutzerID1()).orElseThrow();
+        NutzerProfil zwei = nutzerProfilRepository.findById(match.getNutzerID2()).orElseThrow();
+        String ersteEmail = eins.geteMail().getEmail();
+        if (ersteEmail.equals(userEmail)) {
+            System.out.println(eins.getVorname() + " ist der sender");
+            sender = eins.getNutzerID();
+        } else {
+            System.out.println(zwei.getVorname() + " ist der sender");
+            sender = zwei.getNutzerID();
+        }
         ChatNachricht chatNachricht = ChatNachricht.chatNachricht(message);
         saveChatNachricht(chatNachricht);
         return Nachricht.chatnachrichten(Time.valueOf(LocalTime.now()),
-                Date.valueOf(LocalDate.now()), 1, chat, chatNachricht, null);
+                Date.valueOf(LocalDate.now()), sender, chat, chatNachricht, null);
     }
 
     public void saveNachricht(Nachricht nachricht) {
