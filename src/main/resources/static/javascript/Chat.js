@@ -67,7 +67,7 @@ async function updateMessages(chatId, chatpartnerId) {
             const messageElement = document.createElement("div");
             if (nachricht.sender === 0) {
                 messageElement.className = "nachricht-center";
-            } else if (nachricht.sender === chatpartnerId) {
+            } else if (nachricht.sender == chatpartnerId) {
                 messageElement.className = "nachricht-left";
             } else {
                 messageElement.className = "nachricht-right";
