@@ -17,6 +17,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+document.querySelector('#aufloesenButton')?.addEventListener('click', function (event) {
+    event.preventDefault();
+    const chatId = event.target.closest('a').getAttribute('data-chatid');
+    if (confirm('Möchten Sie das Match wirklich auflösen?')) {
+        fetch(`/api/chat/delete?id=${chatId}`, {
+            method: 'DELETE'
+        }).then(response => {
+            if (response.ok) {
+                alert('match erfolgreich aufgelöst');
+                window.location.href = '/home';
+            } else {
+                alert('fehler beim auflösen des matches');
+            }
+        }).catch(error => {
+            console.error(error);
+        });
+    }
+});
+
 async function sendMessage(event, sendenButton, chatpartnerId) {
     event.preventDefault();
     sendenButton.disabled = true;
@@ -41,15 +60,14 @@ async function sendMessage(event, sendenButton, chatpartnerId) {
             body: new URLSearchParams({ id: chatId, message: message })
         });
         if (!response.ok) {
-            console.error("Fehler beim Senden:", response.status);
-            alert(`Nachricht konnte nicht gesendet werden. Status: ${response.status}`);
+            alert(`nachricht konnte nicht gesendet werden, status: ${response.status}`);
             sendenButton.disabled = false;
             return;
         }
         await updateMessages(chatId, chatpartnerId);
         messageFeld.value = "";
     } catch (error) {
-        alert("Nachricht konnte nicht gesendet werden.");
+        alert("nachricht konnte nicht gesendet werden");
     } finally {
         sendenButton.disabled = false;
     }

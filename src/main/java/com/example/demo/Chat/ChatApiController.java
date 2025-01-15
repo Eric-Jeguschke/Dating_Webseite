@@ -36,4 +36,9 @@ public class ChatApiController {
     public List<NachrichtMinimal> getChatNachrichten(@RequestParam("id") int chatId) {
         return service.getNachrichtenMinimal(chatId);
     }
+
+    @DeleteMapping("/delete")
+    public void deleteMatch(@RequestParam("id") int chatId) {
+        service.deleteMatch(chatId);
+    }
 }
