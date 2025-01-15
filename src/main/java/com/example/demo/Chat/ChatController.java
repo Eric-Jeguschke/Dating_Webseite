@@ -24,15 +24,15 @@ public class ChatController {
     private final ChatService service;
 
     @Autowired
-    public ChatController(ChatService chatService) {
-        this.service = chatService;
-    }
-
-    @Autowired
     public NutzerProfilRepository nutzerProfilRepository;
 
     @Autowired
     public MatchRepository matchRepository;
+
+    @Autowired
+    public ChatController(ChatService chatService) {
+        this.service = chatService;
+    }
 
     @GetMapping("/chat")
     public String getChat(Model model) {
