@@ -3,6 +3,7 @@ C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Chat\ChatApiCo
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Chat\ChatController.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Chat\ChatRepository.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Chat\ChatService.java
+C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Chat\ChatWebSocketHandler.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\ChatNachricht\ChatNachricht.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\ChatNachricht\ChatNachrichtRepository.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Home\HomeController.java
@@ -27,6 +28,7 @@ C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Nachricht\Nach
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Nachricht\NachrichtMinimal.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Nachricht\NachrichtRepository.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\NutzerBild\NutzerBild.java
+C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\NutzerBild\NutzerBildController.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\NutzerBild\NutzerBildRepository.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\NutzerFilter\NutzerFilter.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\NutzerFilter\NutzerFilterController.java
@@ -39,3 +41,4 @@ C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\NutzerProfil\N
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Security\CustomUserDetailsService.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\Security\SecurityConfig.java
 C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\VerwischungsFilter\VerwischungsFilterController.java
+C:\Users\phili\IdeaProjects\SWE5.0\src\main\java\com\example\demo\WebSocket\WebSocketConfig.java

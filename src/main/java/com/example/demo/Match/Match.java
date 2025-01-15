@@ -18,7 +18,7 @@ public class Match {
     private int nutzerID2;
     private int bildenthüllungsStatus;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.REMOVE)
     @JoinColumn(name = "chat_fk")
     private Chat chat;
 

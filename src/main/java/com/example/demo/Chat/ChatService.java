@@ -15,6 +15,7 @@ import com.example.demo.NutzerProfil.NutzerProfil;
 import com.example.demo.NutzerProfil.NutzerProfilRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.yaml.snakeyaml.util.Tuple;
 
 import java.sql.Date;
 import java.sql.Time;
@@ -62,18 +63,7 @@ public class ChatService {
     }
 
     public NutzerProfil getPartner(int chatId, String userEmail) {
-        Chat chat = getChatById(chatId);
-        Match match = matchRepository.findByChat(chat);
-        NutzerProfil eins = nutzerProfilRepository.findById(match.getNutzerID1()).orElseThrow();
-        NutzerProfil zwei = nutzerProfilRepository.findById(match.getNutzerID2()).orElseThrow();
-        String ersteEmail = eins.geteMail().getEmail();
-        if (ersteEmail.equals(userEmail)) {
-            System.out.println(zwei.getVorname() + " ist der Partner");
-            return zwei;
-        } else {
-            System.out.println(eins.getVorname() + " ist der Partner");
-            return eins;
-        }
+        return getPartnerTuple(chatId, userEmail)._2();
     }
 
     public String getBild(NutzerProfil chatpartner) {
@@ -102,19 +92,8 @@ public class ChatService {
     }
 
     public Nachricht makeNachricht(int chatId, String message, String userEmail) {
-        int sender;
         Chat chat = getChatById(chatId);
-        Match match = matchRepository.findByChat(chat);
-        NutzerProfil eins = nutzerProfilRepository.findById(match.getNutzerID1()).orElseThrow();
-        NutzerProfil zwei = nutzerProfilRepository.findById(match.getNutzerID2()).orElseThrow();
-        String ersteEmail = eins.geteMail().getEmail();
-        if (ersteEmail.equals(userEmail)) {
-            System.out.println(eins.getVorname() + " ist der sender");
-            sender = eins.getNutzerID();
-        } else {
-            System.out.println(zwei.getVorname() + " ist der sender");
-            sender = zwei.getNutzerID();
-        }
+        int sender = getPartnerTuple(chatId, userEmail)._1().getNutzerID();
         ChatNachricht chatNachricht = ChatNachricht.chatNachricht(message);
         saveChatNachricht(chatNachricht);
         return Nachricht.chatnachrichten(Time.valueOf(LocalTime.now()),
@@ -135,5 +114,24 @@ public class ChatService {
 
     public Chat getChatById(int chatId) {
         return chatRepository.findById(chatId).orElseThrow();
+    }
+
+    public void deleteMatch(int chatId) {
+
+    }
+
+    public Tuple<NutzerProfil, NutzerProfil> getPartnerTuple(int chatId, String userEmail) {
+        Chat chat = getChatById(chatId);
+        Match match = matchRepository.findByChat(chat);
+        NutzerProfil eins = nutzerProfilRepository.findById(match.getNutzerID1()).orElseThrow();
+        NutzerProfil zwei = nutzerProfilRepository.findById(match.getNutzerID2()).orElseThrow();
+        String ersteEmail = eins.geteMail().getEmail();
+        if (ersteEmail.equals(userEmail)) {
+            System.out.println(zwei.getVorname() + " ist der Partner");
+            return new Tuple<>(eins, zwei);
+        } else {
+            System.out.println(eins.getVorname() + " ist der Partner");
+            return new Tuple<>(zwei, eins);
+        }
     }
 }
