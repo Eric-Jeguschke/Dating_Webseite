@@ -4,7 +4,6 @@ import com.example.demo.ChatNachricht.ChatNachricht;
 import com.example.demo.ChatNachricht.ChatNachrichtRepository;
 import com.example.demo.IceBreakerFrage.IceBreakerFrage;
 import com.example.demo.IceBreakerFrage.IceBreakerFrageRepository;
-import com.example.demo.LogIn.LogIn;
 import com.example.demo.Match.Match;
 import com.example.demo.Match.MatchRepository;
 import com.example.demo.Nachricht.Nachricht;
@@ -74,12 +73,16 @@ public class ChatService {
     }
 
     public int getBildenthuellungsstatus(int chatId) {
-        return getMatchByChat(chatId).getBildenthüllungsStatus();
+        int prozent = getNachrichtenUnsorted(chatId).size();
+        if (prozent > 100) {
+            prozent = 100;
+        }
+        System.out.println("Bildenthuellungsstatus: " + prozent + "%");
+        return prozent;
     }
 
     public List<Nachricht> getNachrichten(int chatId) {
-        Chat chat = getChatById(chatId);
-        List<Nachricht> nachrichten = nachrichtRepository.findAllByChat(chat);
+        List<Nachricht> nachrichten = getNachrichtenUnsorted(chatId);
         nachrichten.sort((n1, n2) -> {
             int datumVergleich = n1.getDatum().compareTo(n2.getDatum());
             if (datumVergleich != 0) {
@@ -89,6 +92,11 @@ public class ChatService {
             }
         });
         return nachrichten;
+    }
+
+    public List<Nachricht> getNachrichtenUnsorted(int chatId) {
+        Chat chat = getChatById(chatId);
+        return nachrichtRepository.findAllByChat(chat);
     }
 
     public List<NachrichtMinimal> getNachrichtenMinimal(int chatId) {
@@ -149,8 +157,7 @@ public class ChatService {
 
     public Match getMatchByChat(int chatId) {
         Chat chat = getChatById(chatId);
-        Match match = matchRepository.findByChat(chat);
-        return match;
+        return matchRepository.findByChat(chat);
     }
 
     public int getChatId(String userEmail) {
