@@ -45,14 +45,21 @@ public class LogInController {
     }
 
     @PostMapping("/register")
-    public String registerUser(@ModelAttribute("user") LogIn user, Model model) {
-        if (service.register(user)) {
-            return "redirect:/Login";
+    public String registerUser(
+            @RequestParam(required = false) String eMail,
+            @RequestParam(required = false) String password,
+            @RequestParam(required = false) String password2,
+            Model model) {
+        if (eMail.isEmpty() || password.isEmpty() || password2.isEmpty()) {
+            model.addAttribute("error", "Bitte fülle alle Felder aus!");
+            return "Register";
+        } else if (!eMail.contains("@")) {
+            model.addAttribute("error", "Ist das wirklich eine E-Mail Adresse? GANZ SICHER?");
+            return "Register";
+        } else if (service.register(eMail, password, password2, model)) {
+            return "LogIn";
         } else {
-            model.addAttribute("error", "E-Mail bereits registriert");
             return "Register";
         }
     }
-
-
 }

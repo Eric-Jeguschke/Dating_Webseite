@@ -5,6 +5,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.ui.Model;
+
+import java.util.Objects;
+import java.util.Optional;
 
 @Service
 public class LogInService {
@@ -12,19 +16,20 @@ public class LogInService {
     @Autowired
     private LogInRepository repository; // Repository für die Datenbankinteraktion
 
-    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder(); // Passwort-Encoder
+    public boolean register(String eMail,String password,String password2, Model model) {
 
-    public boolean register(LogIn user) {
-
-        if (repository.existsById(user.getEmail())) {
+        if (repository.existsById(eMail)) {
+            model.addAttribute("error", "E-Mail bereits registriert!");
+            return false;
+        } else if(!password.equals(password2)){
+            model.addAttribute("error", "Die Passwörter sind nicht gleich!");
             return false;
         }
-        user.setPasswort(passwordEncoder.encode(user.getPasswort()));
-
-        repository.save(user);
+        LogIn logIn = LogIn.logInDaten(eMail, password);
+        repository.save(logIn);
+        model.addAttribute("success", "Jetzt wird es Zeit deine IceBreaker-Karriere anzufangen!");
         return true;
     }
-
 
 
 }

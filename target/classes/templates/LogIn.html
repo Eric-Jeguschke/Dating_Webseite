@@ -40,6 +40,10 @@
                            placeholder="Gib dein Passwort ein">
                 </div>
 
+                <div th:if="${success}" class="success-message">
+                    <p th:text="${success}"></p>
+                </div>
+
                 <button type="submit">Einloggen</button>
 
                 <a href="Register.html" th:href="@{/register}">
