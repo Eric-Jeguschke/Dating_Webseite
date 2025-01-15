@@ -5,10 +5,11 @@ function bildInDatenbank(nutzerID) {
     if (fileInput.files.length > 0) {
         formData.append("file", fileInput.files[0]);
     }
+    formData.append("nutzerID", nutzerID); // NutzerID hinzufügen
 
     fetch("http://localhost:8080/upload/nutzerBild", {
         method: "POST",
-        body: formData, nutzerID // Sende das FormData-Objekt
+        body: formData // Sende das FormData-Objekt
     })
         .then(response => response.json())
         .then(data => {
