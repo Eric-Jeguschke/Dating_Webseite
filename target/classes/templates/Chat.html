@@ -24,7 +24,6 @@
             </a>
             <div id="Partnerprofil">
                 <img id="blurredProfil" th:src="@{'/img/' + ${chatpartner.nutzerID}}" alt="Profil">
-                <!-- th:style="@{'filter: blur(' + ${blur} + 'px);'}" -->
                 <p id="Name" th:text="${chatpartner.getVorname()} + ', ' + ${chatpartner.getNutzerAlter()} + ', ' +
                                                         ${chatpartner.getGeschlecht()}">Name, Alter, Geschlecht</p>
             </div>

@@ -43,17 +43,11 @@ public class MatchService {
                 System.out.println("FEHLER: Optinal is empty");
                 return false;
             }
-            if (nutzerr.getGeschlecht().equals(sucher.getGeschlecht()) &&
-                    nutzerr.getNutzerAlter() >= sucher.getAlterVon() &&
-                    nutzerr.getNutzerAlter() <= sucher.getAlterBis() &&
-                    nutzerr.getWohnort().equals(sucher.getWohnort())) {
+            if (vergleicheFilterMitNutzerProfil(sucher, nutzerr)) {
 
                 NutzerFilter nutzerrFilter = nutzerFilterRepository.findNutzerFilterByNutzer(nutzerr).get();
                 NutzerProfil sucherProfil = sucher.getNutzer();
-                if (sucherProfil.getGeschlecht().equals(nutzerrFilter.getGeschlecht()) &&
-                        sucherProfil.getNutzerAlter() >= nutzerrFilter.getAlterVon() &&
-                        sucherProfil.getNutzerAlter() <= nutzerrFilter.getAlterBis() &&
-                        sucherProfil.getWohnort().equals(nutzerrFilter.getWohnort()) &&
+                if (vergleicheFilterMitNutzerProfil(nutzerrFilter, sucherProfil) &&
                         sucher.getBeziehungstyp().equals(nutzerrFilter.getBeziehungstyp())) {
                     match.delete(gefunden.get(nutzerIDs.indexOf(nutzerID)));
                     Chat newChat = Chat.chat();
@@ -68,6 +62,15 @@ public class MatchService {
         this.match.save(match);
         return false;
     }
+
+    public boolean vergleicheFilterMitNutzerProfil(NutzerFilter filter, NutzerProfil profil) {
+        return profil.getGeschlecht().equals(filter.getGeschlecht()) &&
+                profil.getNutzerAlter() >= filter.getAlterVon() &&
+                profil.getNutzerAlter() <= filter.getAlterBis() &&
+                profil.getWohnort().equals(filter.getWohnort());
+    }
+
+
 
     public void nutzerFilterSpeichern(NutzerFilter nutzerFilter) {
         NutzerProfil nutzerProfil = nutzerProfilRepository.findById(nutzerFilter.getNutzer().getNutzerID())
