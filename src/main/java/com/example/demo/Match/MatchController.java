@@ -22,15 +22,9 @@ public class MatchController {
     @PostMapping("/find")
     public ResponseEntity<String> findMatch(@RequestBody NutzerFilter sucher) {
         try {
-            System.out.println("Angekommen");
             matchService.nutzerFilterSpeichern(sucher);
-            System.out.println("Filter gespeichert");
-
-            System.out.println(!nutzerProfilService.hasChat(sucher.getNutzer().getNutzerID()));
-            System.out.println(!nutzerProfilService.isInQueue(sucher.getNutzer().getNutzerID()));
             if (!nutzerProfilService.hasChat(sucher.getNutzer().getNutzerID()) &&
                     !nutzerProfilService.isInQueue(sucher.getNutzer().getNutzerID())) {
-                System.out.println("hat keinen Chat");
                 Boolean matchGefunden = matchService.findMatch(sucher);
                 if (matchGefunden) {
                     return ResponseEntity.ok("Ein Match wurde gefunden und gespeichert.");
