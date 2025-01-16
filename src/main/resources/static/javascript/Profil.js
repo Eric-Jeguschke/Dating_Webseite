@@ -8,7 +8,7 @@ function validateForm() {
     let geschlecht = document.getElementById("geschlecht").value;
     let fileInput = document.getElementById("file");
 
-    if (!vorname || !nachname || !alter || !wohnort || !geschlecht) {
+    if (!vorname || !nachname || !alter || !wohnort || !geschlecht || wohnort === "Bitte Auswählen..." || geschlecht === "Bitte Auswählen...") {
         alert("Bitte füllen Sie alle Felder aus!");
         return false;
     }

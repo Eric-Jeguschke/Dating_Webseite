@@ -71,7 +71,7 @@ function validateForm() {
     let alterVon = document.getElementById("AlterVon").value;
     let alterBis = document.getElementById("AlterBis").value;
 
-    if (!beziehungstyp || !geschlecht || !wohnort || !alterVon || !alterBis) {
+    if (!beziehungstyp || !geschlecht || !wohnort || !alterVon || !alterBis || wohnort === "Bitte Auswählen..."|| beziehungstyp === "Bitte Auswählen..."|| geschlecht === "Bitte Auswählen...") {
         alert("Bitte füllen Sie alle Felder aus!");
         return false;
     }
