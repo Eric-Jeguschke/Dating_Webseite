@@ -99,6 +99,8 @@ async function updateMessages(chatId, chatpartnerId) {
             messagesContainer.appendChild(messageElement);
         });
         updateBlur(chatId);
+
+        checkIceBreakerStatus();
     } catch (error) {
         alert("nachrichten konnten nicht abgerufen werden");
     }
@@ -116,5 +118,26 @@ async function updateBlur(chatId) {
         profileImage.style.filter = `blur(${blurValue}px)`;
     } catch (error) {
         console.error("fehler beim abrufen des blurs:", error);
+    }
+}
+
+async function checkIceBreakerStatus() {
+    try {
+        const response = await fetch("/iceBreakerFrage/checkIceBreakerNew");
+
+        if (!response.ok) {
+            console.error("Fehler beim Abrufen des IceBreakers", response);
+            return;
+        }
+
+        const iceBreakerStatus = await response.text();
+        if (iceBreakerStatus === "IceBreakerFrage") {
+            window.location.href = "/iceBreakerFrage/show";
+        } else if (iceBreakerStatus === "/home") {
+            window.location.href = "/home";
+        }
+
+    } catch (error) {
+        console.error("Fehler bei der Anfrage zu checkIceBreakerNew:", error);
     }
 }
