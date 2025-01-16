@@ -41,6 +41,10 @@
                     <input type="password" class="form-control" id="password2" name="password2" placeholder="Bestätige dein Passwort">
                 </div>
 
+                <div th:if="${error}" class="error-message">
+                    <p th:text="${error}"></p>
+                </div>
+
                 <button type="submit">Einloggen</button>
 
                 <a href="LogIn.html" th:href="@{/login}">
