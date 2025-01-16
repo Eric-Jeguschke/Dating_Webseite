@@ -41,6 +41,9 @@ public class IceBreakerFrageController {
     @Autowired
     private MatchRepository matchRepository;
 
+    @Autowired
+    private IceBreakerFrageRepository iceBreakerFrageRepository;
+
     @GetMapping("/show")
     public String showIceBreaker(Model model, HttpSession session) {
         IceBreakerFrage iceBreakerFrage = (IceBreakerFrage) session.getAttribute("iceBreakerFrage");
@@ -63,9 +66,14 @@ public class IceBreakerFrageController {
             return "redirect:/home";
         }
 
+
         if (match.getNutzerID1() == nutzerProfil.getNutzerID()) {
+            iceBreakerFrage = iceBreakerFrageRepository.findById(iceBreakerFrage.getIceBreakerFrageID()).orElse(null);
+            assert iceBreakerFrage != null;
             iceBreakerFrage.setAntwort(antwort);
         } else {
+            iceBreakerFrage = iceBreakerFrageRepository.findById(iceBreakerFrage.getIceBreakerFrageID()).orElse(null);
+            assert iceBreakerFrage != null;
             iceBreakerFrage.setAntwort2(antwort);
         }
         service.saveIceBreakerFrage(iceBreakerFrage);

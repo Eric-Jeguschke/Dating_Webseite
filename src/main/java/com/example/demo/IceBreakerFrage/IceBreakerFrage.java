@@ -9,6 +9,7 @@ import jakarta.persistence.*;
 @Table(name = "iceBreakerFrage")
 public class IceBreakerFrage {
 
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int iceBreakerFrageID;
@@ -18,6 +19,10 @@ public class IceBreakerFrage {
     private String antwort2 = "";
 
     public IceBreakerFrage () {}
+
+    public int getIceBreakerFrageID() {
+        return iceBreakerFrageID;
+    }
 
     public String getAntwort2() {
         return antwort2;

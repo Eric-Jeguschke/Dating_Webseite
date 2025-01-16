@@ -1,6 +1,7 @@
 package com.example.demo.NutzerProfil;
 
 import com.example.demo.Chat.Chat;
+import com.example.demo.IceBreakerFrage.IceBreakerFrageService;
 import com.example.demo.LogIn.LogIn;
 import com.example.demo.Match.Match;
 import com.example.demo.NutzerBild.NutzerBild;
@@ -33,8 +34,8 @@ public class NutzerProfilController {
 
     @Autowired
     private NutzerProfilRepository nutzerProfilRepository;
-
-
+    @Autowired
+    private IceBreakerFrageService iceBreakerFrageService;
 
 
     @PostMapping("/profilSave")
@@ -54,12 +55,14 @@ public class NutzerProfilController {
         return service.hasChat(nutzerProfil.getNutzerID());
     }
 
-    @GetMapping("/hasChatSession")
-    public ResponseEntity<Boolean> hasChatSession() {
+    @GetMapping("/hasChatSessionNew")
+    public ResponseEntity<Boolean> hasChatSessionNew() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userEmail = authentication.getName();
         NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
-        return ResponseEntity.ok(service.hasChat(nutzerProfil.getNutzerID()));
+        boolean status = service.hasChat(nutzerProfil.getNutzerID());
+        boolean chatNewIceBreakerStatus = iceBreakerFrageService.chatNewIceBreaker(nutzerProfil.getNutzerID(), status);
+        return ResponseEntity.ok(chatNewIceBreakerStatus);
     }
 
     @GetMapping("/profil")

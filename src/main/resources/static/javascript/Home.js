@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function checkMatchStatus() {
     try {
-        const response = await fetch("/hasChatSession");
+        const response = await fetch("/hasChatSessionNew");
         if (!response.ok) {
             console.error("Fehler beim Abrufen des IceBreakers", response);
             return;
