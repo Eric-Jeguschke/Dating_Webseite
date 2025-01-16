@@ -25,7 +25,7 @@ class MatchTest {
 
         assertEquals(nutzerID1, match.getNutzerID1());
         assertEquals(nutzerID2, match.getNutzerID2());
-        assertEquals(bildStatus, match.getBildenthüllungsStatus());
+        assertEquals(bildStatus, match.getBildenthuellungsStatus());
         assertSame(mockedChat, match.getChat());
     }
 
@@ -35,7 +35,7 @@ class MatchTest {
         Match match = new Match();
         match.setNutzerID1(nutzerID1);
         match.setNutzerID2(nutzerID2);
-        match.setBildenthüllungsStatus(bildStatus);
+        match.setBildenthuellungsStatus(bildStatus);
         match.setChat(mockedChat);
 
         String result = "ID: " + 0 + " \n" +

@@ -1,3 +1,4 @@
+// von Eric Jeguschke
 window.onload = function () {
     var oldUrl = document.referrer;
 

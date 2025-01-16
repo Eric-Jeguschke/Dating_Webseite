@@ -23,7 +23,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-// von Fabian Düsterhöft
+// von Eric Jeguschke und Philip Neugebauer
 
 @CrossOrigin
 @Controller
@@ -61,7 +61,7 @@ public class NutzerProfilController {
         String userEmail = authentication.getName();
         NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
         boolean status = service.hasChat(nutzerProfil.getNutzerID());
-        boolean chatNewIceBreakerStatus = iceBreakerFrageService.chatNewIceBreaker(nutzerProfil.getNutzerID(), status);
+        boolean chatNewIceBreakerStatus = iceBreakerFrageService.chatNewIceBreakerService(nutzerProfil.getNutzerID(), status);
         return ResponseEntity.ok(chatNewIceBreakerStatus);
     }
 

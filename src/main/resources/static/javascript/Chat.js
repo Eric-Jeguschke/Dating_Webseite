@@ -10,11 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     // einfache lösung mit intervallen
     setInterval(() => updateMessages(chatId, chatpartnerId), 2000);
-    // coolere lösung mit websocket, um nachrichten direkt zu empfangen (funktioniert noch nicht)
-    const socket = new WebSocket(`ws://localhost:8080/chat/${chatId}`);
-    socket.addEventListener("message", (event) => {
-        updateMessages(chatId, chatpartnerId);
-    });
+    // coolere lösung mit websocket, um nachrichten direkt zu empfangen
 });
 
 document.querySelector('#aufloesenButton')?.addEventListener('click', function (event) {

@@ -8,6 +8,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+
+// von Eric Jeguschke und Philip Neugebauer
+
 @CrossOrigin
 @Controller
 @RequestMapping("/nutzerFilter")

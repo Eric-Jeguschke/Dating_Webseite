@@ -9,7 +9,6 @@ import com.example.demo.Match.MatchRepository;
 import com.example.demo.Nachricht.Nachricht;
 import com.example.demo.Nachricht.NachrichtMinimal;
 import com.example.demo.Nachricht.NachrichtRepository;
-import com.example.demo.NutzerBild.NutzerBildRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
 import com.example.demo.NutzerProfil.NutzerProfilRepository;
 import com.example.demo.NutzerProfil.NutzerProfilService;

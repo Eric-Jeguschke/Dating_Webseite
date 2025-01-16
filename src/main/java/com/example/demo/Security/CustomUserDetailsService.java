@@ -9,6 +9,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+// von Eric Jeguschke
+
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 

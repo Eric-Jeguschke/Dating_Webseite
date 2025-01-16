@@ -1,3 +1,5 @@
+// von Philip Neugebauer und Eric Jeguschke
+
 function getChat() {
     if (hasChat()) {
 

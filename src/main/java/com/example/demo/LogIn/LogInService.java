@@ -10,6 +10,9 @@ import org.springframework.ui.Model;
 import java.util.Objects;
 import java.util.Optional;
 
+
+// von Eric Jeguschke
+
 @Service
 public class LogInService {
 

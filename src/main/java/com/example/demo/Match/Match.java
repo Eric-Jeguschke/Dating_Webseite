@@ -16,7 +16,7 @@ public class Match {
 
     private int nutzerID1;
     private int nutzerID2;
-    private int bildenthüllungsStatus;
+    private int bildenthuellungsStatus;
 
     @OneToOne(cascade = CascadeType.REMOVE)
     @JoinColumn(name = "chat_fk")
@@ -40,12 +40,12 @@ public class Match {
         this.nutzerID2 = nutzerID2;
     }
 
-    public int getBildenthüllungsStatus() {
-        return bildenthüllungsStatus;
+    public int getBildenthuellungsStatus() {
+        return bildenthuellungsStatus;
     }
 
-    public void setBildenthüllungsStatus(int bildenthüllungsStatus) {
-        this.bildenthüllungsStatus = bildenthüllungsStatus;
+    public void setBildenthuellungsStatus(int bildenthüllungsStatus) {
+        this.bildenthuellungsStatus = bildenthüllungsStatus;
     }
 
     public Chat getChat() {
@@ -62,14 +62,14 @@ public class Match {
                 "NutzerID1: %s \n" +
                 "NutzerID2: %s \n" +
                 "Bildenthüllungsstatus: %s \n" +
-                "chat: %s \n", matchID, nutzerID1, nutzerID2, bildenthüllungsStatus, chat);
+                "chat: %s \n", matchID, nutzerID1, nutzerID2, bildenthuellungsStatus, chat);
     }
 
-    public static Match match(int nutzerID1, int nutzerID2, int bildenthüllungsStatus, Chat chat) {
+    public static Match match(int nutzerID1, int nutzerID2, int bildenthuellungsStatus, Chat chat) {
         Match match = new Match();
         match.setNutzerID1(nutzerID1);
         match.setNutzerID2(nutzerID2);
-        match.setBildenthüllungsStatus(bildenthüllungsStatus);
+        match.setBildenthuellungsStatus(bildenthuellungsStatus);
         match.setChat(chat);
         return match;
     }

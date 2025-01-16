@@ -15,6 +15,8 @@ import com.example.demo.Match.MatchRepository;
 import com.example.demo.Nachricht.Nachricht;
 import com.example.demo.Nachricht.NachrichtRepository;
 import com.example.demo.NutzerProfil.NutzerProfil;
+import com.example.demo.NutzerProfil.NutzerProfilRepository;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.security.core.Authentication;
@@ -22,6 +24,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.ui.Model;
 
 import java.sql.Date;
 import java.sql.Time;
@@ -37,10 +40,8 @@ public class IceBreakerFrageService {
 
     private final IceBreakerFrageRepository repository;
     private final ApplicationContext context;
-    // Context für Lazy Initialization
 
     private IceBreakerFragePoolRepository poolRepository;
-    // PoolService wird erst bei Bedarf erstellt
 
     @Autowired
     private NachrichtRepository nachrichtRepository;
@@ -51,6 +52,8 @@ public class IceBreakerFrageService {
     @Autowired
     private MatchRepository matchRepository;
 
+    @Autowired
+    private NutzerProfilRepository nutzerProfilRepository;
 
     public IceBreakerFrageService(IceBreakerFrageRepository repository, ApplicationContext context) {
         this.repository = repository;
@@ -101,7 +104,7 @@ public class IceBreakerFrageService {
         return iceBreakerFragen;
     }
 
-    public boolean chatNewIceBreaker(int nutzerID, boolean status) {
+    public boolean chatNewIceBreakerService(int nutzerID, boolean status) {
         if(!status) {
             return false;
         }
@@ -132,5 +135,112 @@ public class IceBreakerFrageService {
             }
         }
         return false;
+    }
+
+    public IceBreakerFrage saveIceBreakerService(String antwort, HttpSession session, String userEmail) {
+        Chat chat = chatService.getChatById(chatService.getChatId(userEmail));
+        Match match = matchRepository.findByChat(chat);
+        IceBreakerFrage iceBreakerFrage = (IceBreakerFrage) session.getAttribute("iceBreakerFrage");
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
+
+        if (iceBreakerFrage == null || match == null || nutzerProfil == null) {
+            return null;
+        }
+
+        if (match.getNutzerID1() == nutzerProfil.getNutzerID()) {
+            iceBreakerFrage = repository.findById(iceBreakerFrage.getIceBreakerFrageID()).orElse(null);
+            assert iceBreakerFrage != null;
+            iceBreakerFrage.setAntwort(antwort);
+        } else {
+            iceBreakerFrage = repository.findById(iceBreakerFrage.getIceBreakerFrageID()).orElse(null);
+            assert iceBreakerFrage != null;
+            iceBreakerFrage.setAntwort2(antwort);
+        }
+        return saveIceBreakerFrage(iceBreakerFrage);
+    }
+
+    public IceBreakerFrage newIceBreakerChatService(String userEmail, Model model, HttpSession session) {
+        Chat chat = chatService.getChatById(chatService.getChatId(userEmail));
+        IceBreakerFrage iceBreakerFrageNew = newIceBreakerFrageChat(chat);
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
+
+        model.addAttribute("iceBreakerFrage", iceBreakerFrageNew);
+        session.setAttribute("iceBreakerFrage", iceBreakerFrageNew);
+
+        if (nutzerProfil != null) {
+            session.setAttribute("nutzerProfilID", nutzerProfil.getNutzerID());
+        }
+
+        return iceBreakerFrageNew;
+    }
+
+    public String checkIceBreakerNewService(Model model, HttpSession session, String userEmail) {
+        Chat chat = chatService.getChatById(chatService.getChatId(userEmail));
+        Match match = matchRepository.findByChat(chat);
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
+
+        if (chat == null || nutzerProfil == null || match == null) {
+            return "/home";
+        }
+
+        List<IceBreakerFrage> iceBreakerFragen = allIceBreakerChat(chat);
+
+        if (match.getNutzerID1() == nutzerProfil.getNutzerID()) {
+            for (IceBreakerFrage frage : iceBreakerFragen) {
+                if (frage.getAntwort().isEmpty()) {
+                    model.addAttribute("iceBreakerFrage", frage.getFrage());
+                    session.setAttribute("iceBreakerFrage", frage);
+                    return "IceBreakerFrage";
+                }
+            }
+        } else {
+            for (IceBreakerFrage frage : iceBreakerFragen) {
+                if (frage.getAntwort2().isEmpty()) {
+                    model.addAttribute("iceBreakerFrage", frage.getFrage());
+                    session.setAttribute("iceBreakerFrage", frage);
+                    return "IceBreakerFrage";
+                }
+            }
+        }
+
+        return "/chat";
+    }
+
+    public IceBreakerFrage newIceBreakerHomeService(String userEmail, Model model, HttpSession session) {
+        Chat chat = chatService.getChatById(chatService.getChatId(userEmail));
+        Match match = matchRepository.findByChat(chat);
+        NutzerProfil nutzerProfil = nutzerProfilRepository.findByeMail_Email(userEmail).orElse(null);
+
+        if (chat == null || nutzerProfil == null || match == null) {
+            return null;
+        }
+
+        List<IceBreakerFrage> iceBreakerFragen = allIceBreakerChat(chat);
+        IceBreakerFrage existingIceBreakerFrage = null;
+
+        if (match.getNutzerID1() == nutzerProfil.getNutzerID()) {
+            for (IceBreakerFrage frage : iceBreakerFragen) {
+                if (frage.getAntwort().isEmpty()) {
+                    existingIceBreakerFrage = frage;
+                }
+            }
+        } else {
+            for (IceBreakerFrage frage : iceBreakerFragen) {
+                if (frage.getAntwort2().isEmpty()) {
+                    existingIceBreakerFrage = frage;
+                }
+            }
+        }
+
+        if (existingIceBreakerFrage != null) {
+            model.addAttribute("iceBreakerFrage", existingIceBreakerFrage.getFrage());
+            session.setAttribute("iceBreakerFrage", existingIceBreakerFrage);
+            return existingIceBreakerFrage;
+        } else {
+            IceBreakerFrage newIceBreakerFrage = newIceBreakerFrageChat(chat);
+            model.addAttribute("iceBreakerFrage", newIceBreakerFrage);
+            session.setAttribute("iceBreakerFrage", newIceBreakerFrage);
+            return newIceBreakerFrage;
+        }
     }
 }

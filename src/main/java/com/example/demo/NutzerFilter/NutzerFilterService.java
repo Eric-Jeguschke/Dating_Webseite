@@ -6,6 +6,8 @@ import com.example.demo.NutzerProfil.NutzerProfil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+// von Eric Jeguschke und Philip Neugebauer
+
 @Service
 public class NutzerFilterService {
 

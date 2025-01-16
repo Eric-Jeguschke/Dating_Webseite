@@ -1,3 +1,5 @@
+// von Eric Jeguschke
+
 function validateForm() {
     let vorname = document.getElementById("vorname").value;
     let nachname = document.getElementById("nachname").value;

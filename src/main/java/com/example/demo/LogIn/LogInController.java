@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
 
+
+// von Eric Jeguschke
+
 @CrossOrigin
 @Controller
 public class LogInController {

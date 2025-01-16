@@ -2,6 +2,8 @@ package com.example.demo.ChatNachricht;
 
 import jakarta.persistence.*;
 
+
+// von Philip Neugebauer
 @Entity
 @Table(name = "chatNachrichten")
 public class ChatNachricht {
