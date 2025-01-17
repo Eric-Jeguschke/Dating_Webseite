@@ -50,7 +50,6 @@ public class HomeController {
         } else {
             NutzerFilter newFilter = NutzerFilter.filter(null, null, null, 18, 99, nutzerProfil);
             model.addAttribute("filter", newFilter);
-            nutzerFilterRepository.save(newFilter);
             model.addAttribute("hasMatch", false);
             return "redirect:/profil";
         }

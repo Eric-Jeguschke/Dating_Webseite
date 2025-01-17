@@ -188,6 +188,11 @@ public class ChatService {
         if (byNutzerID1.isEmpty()) {
             return -1;
         }
-        return byNutzerID1.get(0).getChat().getChatID();
+        System.out.println(byNutzerID1);
+        Chat chat = byNutzerID1.get(0).getChat();
+        if(chat == null) {
+            return -1;
+        }
+        return chat.getChatID();
     }
 }

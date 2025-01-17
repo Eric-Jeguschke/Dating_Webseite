@@ -18,19 +18,16 @@
 <div id="GrundDesign">
     <span></span>
     <div id="Content">
-        <a href="Chat.html" th:href="@{/chat}">
+        <a href="Chat.html" th:href="@{/chat}" th:if="${hasMatch}">
             <button id="ChatButton"><span>Hier geht es zum chat</span></button>
         </a>
 
-        <div id="timerContainer">
-            <span id="timer">00:00</span>
-        </div>
 
-        <form name="Filter" onsubmit="return validateForm();">
+        <form onsubmit="return validateForm();">
             <div id="Filter">
                 <h1 id="FilterText">Filter</h1>
                 <label for="beziehungstyp" id="LabelB">Beziehungstyp</label>
-                <select  name="beziehungstyp" id="beziehungstyp">
+                <select name="beziehungstyp" id="beziehungstyp">
                     <option disabled selected>Bitte Auswählen...</option>
                     <option value="Freunde" th:selected="${filter.beziehungstyp == 'Freunde'}">Freunde</option>
                     <option value="Partner" th:selected="${filter.beziehungstyp == 'Partner'}">Partner</option>
@@ -60,9 +57,13 @@
                 <br>
                 <label for="AlterBis" id="LabelAB">Alter bis</label>
                 <input type="text" name="alterBis" id="alterBis" th:value="${filter.alterBis}">
+
+
+                <input type="hidden" id="nutzerProfilID" name="nutzerProfilID" th:value="${nutzerProfilID}">
+
             </div>
 
-            <input type="submit" class="button" th:if="${not hasMatch}"  th:onclick="|matchSuchen(${nutzerProfilID})|"  id="MatchSuchen" value="Match suchen">
+            <input type="submit" class="button" th:if="${not hasMatch}"  id="MatchSuchen" value="Match suchen">
         </form>
     </div>
     <span></span>

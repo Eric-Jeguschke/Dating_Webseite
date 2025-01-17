@@ -42,34 +42,14 @@ function matchSuchen(nutzerID) {
     })
 }
 
-function startTimer() {
-    let timerInterval;
-    let seconds = 0;
-
-    document.getElementById("MatchSuchen").style.display = "none";
-    document.getElementById("timerContainer").style.display = "block";
-
-    timerInterval = setInterval(function() {
-        seconds++;
-        // Variablen definieren
-        let minutes = Math.floor(seconds / 60);
-        let remainingSeconds = seconds % 60;
-
-        // Formatierung auf "00:00"
-        let formattedMinutes = minutes < 10 ? "0" + minutes : minutes;
-        let formattedSeconds = remainingSeconds < 10 ? "0" + remainingSeconds : remainingSeconds;
-
-        // Timer aktualisieren
-        document.getElementById("timer").textContent = formattedMinutes + ":" + formattedSeconds;
-    }, 1000); // Alle 1000ms (1 Sekunde) wird der Timer aktualisiert
-}
 
 function validateForm() {
-    let beziehungstyp = document.getElementById("Beziehungstyp").value;
-    let geschlecht = document.getElementById("Geschlecht").value;
-    let wohnort = document.getElementById("Ort").value;
-    let alterVon = document.getElementById("AlterVon").value;
-    let alterBis = document.getElementById("AlterBis").value;
+    let beziehungstyp = document.getElementById("beziehungstyp").value;
+    let geschlecht = document.getElementById("geschlecht").value;
+    let wohnort = document.getElementById("wohnort").value;
+    let alterVon = document.getElementById("alterVon").value;
+    let alterBis = document.getElementById("alterBis").value;
+    let nutzerProfilID = document.getElementById("nutzerProfilID").value;
 
     if (!beziehungstyp || !geschlecht || !wohnort || !alterVon || !alterBis || wohnort === "Bitte Auswählen..."|| beziehungstyp === "Bitte Auswählen..."|| geschlecht === "Bitte Auswählen...") {
         alert("Bitte füllen Sie alle Felder aus!");
@@ -94,8 +74,9 @@ function validateForm() {
         return false;
     }
 
-    startTimer();
-    return true;
+    matchSuchen(nutzerProfilID);
+
+    return false;
 }
 
 
